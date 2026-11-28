@@ -1590,6 +1590,33 @@
     shuffle(); paint();
   }
 
+  /* ------------------------------------------------------------ fillin: fill fields, get a ready file or prompt
+     cfg: { title, intro, file, fields: [{ k, label, ph, ex, multi }], template: {en,he} with {k} placeholders }
+     "Fill an example" puts each field's ex in. Empty fields show as [label]. */
+  const FI_T = { en: { example: 'Fill an example', clear: 'Clear', result: 'Your result', copy: 'Copy', copied: 'Copied' }, he: { example: 'מלאו דוגמה', clear: 'ניקוי', result: 'התוצאה שלכם', copy: 'העתקה', copied: 'הועתק' } };
+  function fillinHTML(b, ctx) {
+    const c = b.cfg || {};
+    return `<div class="widget fillin" data-w="fillin"><div class="w-head">${icon('edit')}<b>${esc(ctx.tx(c.title) || '')}</b></div><div class="w-body fi-body"></div></div>`;
+  }
+  function fillinMount(el, b, ctx) {
+    const c = b.cfg || {}; const T = FI_T[ctx.L] || FI_T.en; const box = $('.fi-body', el);
+    const F = c.fields || []; const v = {};
+    const build = () => (ctx.tx(c.template) || '').replace(/\{(\w+)\}/g, (m, k) => { const f = F.find((x) => x.k === k); return (v[k] || '').trim() || (f ? '[' + ctx.tx(f.label) + ']' : m); });
+    function paint() {
+      box.innerHTML = `${c.intro ? `<p class="muted fi-intro">${ctx.md(ctx.tx(c.intro))}</p>` : ''}
+        <div class="fi-fields">${F.map((f) => `<label class="imgp-f"><span>${esc(ctx.tx(f.label))}</span>${f.multi ? `<textarea data-k="${f.k}" rows="3" dir="auto" placeholder="${esc(ctx.tx(f.ph) || '')}">${esc(v[f.k] || '')}</textarea>` : `<input type="text" data-k="${f.k}" dir="auto" placeholder="${esc(ctx.tx(f.ph) || '')}" value="${esc(v[f.k] || '')}">`}</label>`).join('')}</div>
+        <div class="row"><button type="button" class="btn small fi-ex">${icon('spark')}${esc(T.example)}</button><button type="button" class="btn small fi-clear">${icon('reset')}${esc(T.clear)}</button></div>
+        <div class="imgp-result"><div class="imgp-rh"><span class="eyebrow">${esc(c.file || T.result)}</span><button type="button" class="btn small fi-copy">${icon('copy')}${esc(T.copy)}</button></div><pre class="fi-out" dir="auto"></pre></div>`;
+      const out = () => { $('.fi-out', box).textContent = build(); };
+      $$('[data-k]', box).forEach((inp) => inp.addEventListener('input', () => { v[inp.dataset.k] = inp.value; out(); }));
+      $('.fi-ex', box).addEventListener('click', () => { F.forEach((f) => { v[f.k] = ctx.tx(f.ex) || ''; }); paint(); });
+      $('.fi-clear', box).addEventListener('click', () => { F.forEach((f) => { v[f.k] = ''; }); paint(); });
+      $('.fi-copy', box).addEventListener('click', async () => { const ok = await ctx.copyText(build()); ctx.toast(ok ? T.copied : '—'); });
+      out();
+    }
+    paint();
+  }
+
   const REG = {
     terminal: [terminalHTML, (el, b, ctx) => Terminal(el, b.cfg || {}, ctx)],
     nextword: [nextwordHTML, nextwordMount],
@@ -1611,7 +1638,8 @@
     imgprompt: [imgpromptHTML, imgpromptMount],
     decide: [decideHTML, decideMount],
     flipcards: [flipcardsHTML, flipcardsMount],
-    order: [orderHTML, orderMount]
+    order: [orderHTML, orderMount],
+    fillin: [fillinHTML, fillinMount]
   };
   window.W = {
     html(b, ctx) { const r = REG[b.name]; return r ? r[0](b, ctx) : `<div class="card muted">Unknown widget: ${esc(b.name)}</div>`; },

@@ -775,3 +775,8 @@ label.btn { cursor: pointer; }
 .or-btns .iconbtn { width: 40px; height: 40px; }
 .or-btns .iconbtn[disabled] { opacity: .3; }
 .or-up { transform: rotate(180deg); }
+.fi-body { display: grid; gap: 12px; }
+.fi-intro { margin: 0; font-size: .92rem; }
+.fi-fields { display: grid; gap: 10px; }
+.fi-fields textarea { min-height: 70px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--ground); color: var(--ink); font: inherit; font-weight: 400; font-size: .94rem; resize: vertical; }
+.fi-out { margin: 0; white-space: pre-wrap; font-family: var(--f-mono); font-size: .84rem; line-height: 1.6; color: var(--ink); }
