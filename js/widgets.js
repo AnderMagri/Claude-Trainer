@@ -1394,6 +1394,114 @@
     paint();
   }
 
+  /* ------------------------------------------------------------ image prompt builder */
+  // Each option: [label EN, label HE, text added to the (English) prompt]
+  const IMGP = {
+    shot: { en: 'Shot', he: 'סוג צילום', opts: [
+      ['Close-up', 'תקריב', 'close-up shot'], ['Medium shot', 'צילום בינוני', 'medium shot, waist up'], ['Wide shot', 'צילום רחב', 'wide shot showing the whole scene'],
+      ['Extreme wide', 'רחב מאוד', 'extreme wide establishing shot'], ['Macro', 'מאקרו', 'macro shot, tiny details filling the frame'], ['Top-down', 'מלמעלה', 'top-down flat lay, shot from directly above']] },
+    angle: { en: 'Camera angle', he: 'זווית מצלמה', opts: [
+      ['Eye level', 'גובה העיניים', 'eye-level angle'], ['Low angle', 'זווית נמוכה', 'low angle looking up, subject feels strong'], ['High angle', 'זווית גבוהה', 'high angle looking down'],
+      ['Over the shoulder', 'מעבר לכתף', 'over-the-shoulder view'], ['Drone / aerial', 'רחפן', 'aerial drone view']] },
+    lens: { en: 'Lens', he: 'עדשה', opts: [
+      ['24mm wide', '24 מ״מ רחבה', 'shot on a 24mm wide-angle lens, deep perspective'], ['35mm everyday', '35 מ״מ', 'shot on a 35mm lens, natural documentary feel'],
+      ['50mm natural', '50 מ״מ', 'shot on a 50mm lens, close to how the eye sees'], ['85mm portrait', '85 מ״מ פורטרט', 'shot on an 85mm portrait lens at f/1.8, soft blurred background (bokeh)'],
+      ['100mm macro', '100 מ״מ מאקרו', 'shot on a 100mm macro lens, razor-thin focus'], ['200mm telephoto', '200 מ״מ טלפוטו', 'shot on a 200mm telephoto lens, compressed background']] },
+    film: { en: 'Film / look', he: 'פילם / מראה', opts: [
+      ['Kodak Portra 400', 'Kodak Portra 400', 'Kodak Portra 400 film look, warm natural skin tones, soft grain'], ['Kodak Ektar 100', 'Kodak Ektar 100', 'Kodak Ektar 100 film look, vivid saturated colours, fine grain'],
+      ['Fujifilm Pro 400H', 'Fujifilm Pro 400H', 'Fujifilm Pro 400H film look, pastel greens and cool soft tones'], ['Fujifilm Velvia 50', 'Fujifilm Velvia 50', 'Fujifilm Velvia 50 slide film look, deep blues and rich greens, high contrast'],
+      ['CineStill 800T', 'CineStill 800T', 'CineStill 800T film look, night tungsten light, red halation around lights'], ['Ilford HP5 (B&W)', 'Ilford HP5 (שחור-לבן)', 'Ilford HP5 black-and-white film, strong grain, classic contrast'],
+      ['Clean digital', 'דיגיטלי נקי', 'clean modern digital photo, sharp, no grain']] },
+    light: { en: 'Light', he: 'תאורה', opts: [
+      ['Golden hour', 'שעת זהב', 'golden hour sunlight, long warm shadows'], ['Soft overcast', 'מעונן ורך', 'soft overcast daylight, no harsh shadows'], ['Window light', 'אור מחלון', 'soft window light from the side'],
+      ['Studio softbox', 'סטודיו', 'studio softbox lighting, clean white background'], ['Blue hour', 'שעה כחולה', 'blue hour after sunset, cool tones and city lights'], ['Neon night', 'ניאון בלילה', 'neon signs at night, wet reflective street'],
+      ['Hard noon sun', 'שמש צהריים', 'harsh midday sun, strong contrast']] },
+    style: { en: 'Style', he: 'סגנון', opts: [
+      ['Photo', 'צילום', 'photorealistic photograph'], ['Editorial', 'מגזין', 'editorial magazine photograph'], ['Cinematic still', 'פריים מסרט', 'cinematic film still, anamorphic, 2.39:1 framing'],
+      ['Watercolour', 'צבעי מים', 'loose watercolour illustration'], ['Flat vector', 'וקטור שטוח', 'flat vector illustration, simple shapes, limited palette'], ['3D render', 'תלת-ממד', 'soft 3D render, clay-like materials'],
+      ['Sticker', 'מדבקה', 'cute sticker illustration, thick clean outline']] },
+    ratio: { en: 'Aspect ratio', he: 'יחס תמונה', opts: [
+      ['1:1 square', '1:1 ריבוע', 'square 1:1 format'], ['4:5 social', '4:5 רשתות', 'vertical 4:5 format'], ['9:16 story', '9:16 סטורי', 'vertical 9:16 format'], ['16:9 wide', '16:9 רחב', 'horizontal 16:9 format'], ['3:2 photo', '3:2 צילום', 'horizontal 3:2 format']] }
+  };
+  const IMGP_EX = {
+    subject: 'a young baker with flour on her apron holding a tray of fresh sourdough loaves',
+    action: 'smiling and looking at the bread',
+    fg: 'a wooden counter with scattered flour and a knife',
+    mg: 'the baker',
+    bg: 'warm shop shelves full of bread, softly out of focus',
+    mood: 'warm, honest, early-morning calm',
+    avoid: 'text, logos, extra fingers, plastic-looking skin'
+  };
+  const IMGP_T = {
+    en: { title: 'Image prompt builder', what: 'What (subject)', action: 'Doing what', planes: 'The scene in planes', fg: 'Foreground (closest)', mg: 'Middle ground (the subject)', bg: 'Background (farthest)', mood: 'Mood and colours', avoid: 'Avoid', example: 'Fill an example', clear: 'Clear', result: 'Your prompt (in English, which image models follow best)', copy: 'Copy', copied: 'Copied', none: 'None', hint: 'Fill the fields and pick options. The prompt is built in a clear order: subject → scene → camera → light → look → limits.', strength: 'Prompt detail' },
+    he: { title: 'בונה פרומפט לתמונה', what: 'מה (הנושא)', action: 'מה הוא עושה', planes: 'הסצנה בשכבות', fg: 'קדמה (הכי קרוב)', mg: 'אמצע (הנושא)', bg: 'רקע (הכי רחוק)', mood: 'אווירה וצבעים', avoid: 'בלי', example: 'מלאו דוגמה', clear: 'ניקוי', result: 'הפרומפט שלכם (באנגלית, שמודלי תמונות מבינים הכי טוב)', copy: 'העתקה', copied: 'הועתק', none: 'בלי', hint: 'ממלאים שדות ובוחרים אפשרויות. הפרומפט נבנה בסדר ברור: נושא ← סצנה ← מצלמה ← אור ← מראה ← גבולות.', strength: 'רמת הפירוט' }
+  };
+  function imgpromptHTML(b, ctx) {
+    const T = IMGP_T[ctx.L] || IMGP_T.en;
+    return `<div class="widget imgp" data-w="imgprompt"><div class="w-head">${icon('wand')}<b>${esc(T.title)}</b></div><div class="w-body imgp-body"></div></div>`;
+  }
+  function imgpromptMount(el, b, ctx) {
+    const T = IMGP_T[ctx.L] || IMGP_T.en; const he = ctx.L === 'he';
+    const box = $('.imgp-body', el);
+    const st = { subject: '', action: '', fg: '', mg: '', bg: '', mood: '', avoid: '', pick: {} };
+    const field = (k, label, ph) => `<label class="imgp-f"><span>${esc(label)}</span><input type="text" dir="ltr" data-k="${k}" placeholder="${esc(ph || '')}" value="${esc(st[k])}"></label>`;
+    const group = (k) => {
+      const g = IMGP[k];
+      return `<div class="imgp-g"><span class="imgp-gl">${esc(he ? g.he : g.en)}</span><div class="imgp-chips">${g.opts.map((o, i) => `<button type="button" data-g="${k}" data-i="${i}" aria-pressed="${st.pick[k] === i}">${esc(he ? o[1] : o[0])}</button>`).join('')}</div></div>`;
+    };
+    function build() {
+      const p = [];
+      const pk = (k) => (st.pick[k] != null ? IMGP[k].opts[st.pick[k]][2] : '');
+      const style = pk('style');
+      p.push([style, st.subject].filter(Boolean).join(' of '));
+      if (st.action) p.push(st.action);
+      const planes = [st.fg && 'in the foreground, ' + st.fg, st.mg && 'in the middle ground, ' + st.mg, st.bg && 'in the background, ' + st.bg].filter(Boolean);
+      if (planes.length) p.push(planes.join('; '));
+      ['shot', 'angle', 'lens'].forEach((k) => { const v = pk(k); if (v) p.push(v); });
+      if (pk('light')) p.push(pk('light'));
+      if (pk('film')) p.push(pk('film'));
+      if (st.mood) p.push('mood: ' + st.mood);
+      if (pk('ratio')) p.push(pk('ratio'));
+      // one short sentence per layer: easier to read and to edit
+      let out = p.filter(Boolean).map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join('. ');
+      if (out) out += '.';
+      if (st.avoid) out += (out ? '\n' : '') + 'Avoid: ' + st.avoid + '.';
+      return out;
+    }
+    function score() {
+      const n = ['subject', 'action', 'fg', 'mg', 'bg', 'mood', 'avoid'].filter((k) => st[k].trim()).length + Object.keys(st.pick).length;
+      return Math.min(100, Math.round(n / 12 * 100));
+    }
+    function paintOut() {
+      const out = build();
+      $('.imgp-out', box).textContent = out || '…';
+      const s = score(); $('.imgp-bar i', box).style.width = s + '%';
+    }
+    function paint() {
+      box.innerHTML = `<p class="muted imgp-hint">${esc(T.hint)}</p>
+        <div class="imgp-row">${field('subject', T.what, IMGP_EX.subject)}${field('action', T.action, IMGP_EX.action)}</div>
+        <fieldset class="imgp-planes"><legend>${esc(T.planes)}</legend>${field('fg', T.fg, IMGP_EX.fg)}${field('mg', T.mg, IMGP_EX.mg)}${field('bg', T.bg, IMGP_EX.bg)}</fieldset>
+        ${['shot', 'angle', 'lens', 'film', 'light', 'style', 'ratio'].map(group).join('')}
+        <div class="imgp-row">${field('mood', T.mood, IMGP_EX.mood)}${field('avoid', T.avoid, IMGP_EX.avoid)}</div>
+        <div class="row"><button type="button" class="btn small imgp-ex">${icon('spark')}${esc(T.example)}</button><button type="button" class="btn small imgp-clear">${icon('reset')}${esc(T.clear)}</button></div>
+        <div class="imgp-result"><div class="imgp-rh"><span class="eyebrow">${esc(T.result)}</span><button type="button" class="btn small imgp-copy">${icon('copy')}${esc(T.copy)}</button></div>
+          <pre class="imgp-out" dir="ltr"></pre>
+          <div class="imgp-meter"><span>${esc(T.strength)}</span><span class="imgp-bar"><i></i></span></div></div>`;
+      $$('input[data-k]', box).forEach((inp) => inp.addEventListener('input', () => { st[inp.dataset.k] = inp.value; paintOut(); }));
+      $$('[data-g]', box).forEach((btn) => btn.addEventListener('click', () => {
+        const k = btn.dataset.g, i = +btn.dataset.i;
+        if (st.pick[k] === i) delete st.pick[k]; else st.pick[k] = i;
+        $$(`[data-g="${k}"]`, box).forEach((x) => x.setAttribute('aria-pressed', String(st.pick[k] === +x.dataset.i)));
+        paintOut();
+      }));
+      $('.imgp-ex', box).addEventListener('click', () => { Object.assign(st, IMGP_EX); st.pick = { shot: 1, angle: 0, lens: 3, film: 0, light: 2, style: 0, ratio: 1 }; paint(); });
+      $('.imgp-clear', box).addEventListener('click', () => { Object.keys(IMGP_EX).forEach((k) => { st[k] = ''; }); st.pick = {}; paint(); });
+      $('.imgp-copy', box).addEventListener('click', async () => { const ok = await ctx.copyText(build()); ctx.toast(ok ? T.copied : '—'); });
+      paintOut();
+    }
+    paint();
+  }
+
   const REG = {
     terminal: [terminalHTML, (el, b, ctx) => Terminal(el, b.cfg || {}, ctx)],
     nextword: [nextwordHTML, nextwordMount],
@@ -1411,7 +1519,8 @@
     eliminate: [elimHTML, elimMount],
     examsim: [examsimHTML, examsimMount],
     filetree: [filetreeHTML, filetreeMount],
-    market: [marketHTML, marketMount]
+    market: [marketHTML, marketMount],
+    imgprompt: [imgpromptHTML, imgpromptMount]
   };
   window.W = {
     html(b, ctx) { const r = REG[b.name]; return r ? r[0](b, ctx) : `<div class="card muted">Unknown widget: ${esc(b.name)}</div>`; },

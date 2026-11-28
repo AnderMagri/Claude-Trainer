@@ -2215,7 +2215,7 @@ CT.modules.push({
     },
     {
       "id": "m8-l9",
-      "minutes": 12,
+      "minutes": 20,
       "domains": [],
       "title": {
         "en": "Image generation: Krea, ChatGPT, Midjourney and more",
@@ -2416,6 +2416,386 @@ CT.modules.push({
               ]
             ]
           }
+        },
+        {
+          "t": "h",
+          "en": "How to write a strong image prompt",
+          "he": "איך כותבים פרומפט חזק לתמונה"
+        },
+        {
+          "t": "p",
+          "en": "An image model cannot ask you questions. Every detail you leave out, it guesses, and guesses look generic. A strong prompt describes the picture the way a photographer or director would: **what** is in it, **where** things are, **how** the camera sees it, **what light** falls on it, and **what it should feel like**.",
+          "he": "מודל תמונות לא יכול לשאול אתכם שאלות. כל פרט שלא כתבתם, הוא מנחש, וניחושים נראים גנריים. פרומפט חזק מתאר את התמונה כמו צלם או במאי: **מה** יש בה, **איפה** כל דבר נמצא, **איך** המצלמה רואה, **איזה אור** נופל עליה, ו**איזו תחושה** היא צריכה לתת."
+        },
+        {
+          "t": "flow",
+          "en": {
+            "title": "The order that works",
+            "steps": [
+              {
+                "t": "Subject",
+                "d": "Who or what, with 2–3 concrete details (age, clothes, material, colour)."
+              },
+              {
+                "t": "Action",
+                "d": "What is happening: holding, running, steam rising."
+              },
+              {
+                "t": "Scene in planes",
+                "d": "Foreground, middle ground, background."
+              },
+              {
+                "t": "Camera",
+                "d": "Shot size, angle and lens."
+              },
+              {
+                "t": "Light",
+                "d": "Time of day, direction, soft or hard."
+              },
+              {
+                "t": "Look",
+                "d": "Film stock or style, colours, mood."
+              },
+              {
+                "t": "Limits",
+                "d": "Aspect ratio and what to avoid."
+              }
+            ]
+          },
+          "he": {
+            "title": "הסדר שעובד",
+            "steps": [
+              {
+                "t": "נושא",
+                "d": "מי או מה, עם 2–3 פרטים מוחשיים (גיל, בגדים, חומר, צבע)."
+              },
+              {
+                "t": "פעולה",
+                "d": "מה קורה: מחזיק, רץ, אדים עולים."
+              },
+              {
+                "t": "סצנה בשכבות",
+                "d": "קדמה, אמצע, רקע."
+              },
+              {
+                "t": "מצלמה",
+                "d": "סוג צילום, זווית ועדשה."
+              },
+              {
+                "t": "אור",
+                "d": "שעה ביום, כיוון, רך או חזק."
+              },
+              {
+                "t": "מראה",
+                "d": "סוג פילם או סגנון, צבעים, אווירה."
+              },
+              {
+                "t": "גבולות",
+                "d": "יחס תמונה ומה להימנע ממנו."
+              }
+            ]
+          }
+        },
+        {
+          "t": "h3",
+          "en": "Describe the scene in planes",
+          "he": "מתארים את הסצנה בשכבות"
+        },
+        {
+          "t": "p",
+          "en": "Think of the picture as three layers, from the camera outwards. Saying what is in each layer gives the image depth and stops the model from cluttering it. Example: **foreground**, a wooden counter with scattered flour; **middle ground**, the baker holding the tray; **background**, shelves of bread, softly out of focus.",
+          "he": "חושבים על התמונה כשלוש שכבות, מהמצלמה והלאה. כשאומרים מה יש בכל שכבה, התמונה מקבלת עומק והמודל לא מעמיס עליה. דוגמה: **קדמה**, דלפק עץ עם קמח מפוזר; **אמצע**, האופה מחזיקה את המגש; **רקע**, מדפים עם לחם, מטושטשים ברכות."
+        },
+        {
+          "t": "h3",
+          "en": "Lenses: how close and how deep",
+          "he": "עדשות: כמה קרוב וכמה עמוק"
+        },
+        {
+          "t": "table",
+          "en": {
+            "head": [
+              "Lens",
+              "What it does",
+              "Use it for"
+            ],
+            "rows": [
+              [
+                "**24mm** wide",
+                "Shows a lot, stretches perspective",
+                "Rooms, landscapes, dramatic architecture"
+              ],
+              [
+                "**35mm**",
+                "Natural, a little wide, “being there”",
+                "Street, documentary, everyday scenes"
+              ],
+              [
+                "**50mm**",
+                "Close to how the eye sees",
+                "Honest, simple product and people shots"
+              ],
+              [
+                "**85mm** portrait (f/1.8)",
+                "Flattering faces, very blurred background",
+                "Portraits, team photos, headshots"
+              ],
+              [
+                "**100mm** macro",
+                "Tiny details, very thin focus",
+                "Food texture, jewellery, plants"
+              ],
+              [
+                "**200mm** telephoto",
+                "Flattens and compresses the background",
+                "Sport, wildlife, a subject against a city or mountain"
+              ]
+            ]
+          },
+          "he": {
+            "head": [
+              "עדשה",
+              "מה היא עושה",
+              "משתמשים בשביל"
+            ],
+            "rows": [
+              [
+                "**24 מ״מ** רחבה",
+                "מראה הרבה, מותחת פרספקטיבה",
+                "חדרים, נופים, אדריכלות דרמטית"
+              ],
+              [
+                "**35 מ״מ**",
+                "טבעית, קצת רחבה, \"להיות שם\"",
+                "רחוב, תיעוד, סצנות יומיומיות"
+              ],
+              [
+                "**50 מ״מ**",
+                "קרובה למה שהעין רואה",
+                "צילומי מוצר ואנשים פשוטים וכנים"
+              ],
+              [
+                "**85 מ״מ** פורטרט (f/1.8)",
+                "מחמיאה לפנים, רקע מטושטש מאוד",
+                "פורטרטים, צילומי צוות"
+              ],
+              [
+                "**100 מ״מ** מאקרו",
+                "פרטים קטנים, פוקוס דק מאוד",
+                "מרקם של אוכל, תכשיטים, צמחים"
+              ],
+              [
+                "**200 מ״מ** טלפוטו",
+                "משטיחה ודוחסת את הרקע",
+                "ספורט, טבע, נושא מול עיר או הר"
+              ]
+            ]
+          }
+        },
+        {
+          "t": "h3",
+          "en": "Film stocks: a shortcut to a look",
+          "he": "סוגי פילם: קיצור דרך למראה"
+        },
+        {
+          "t": "p",
+          "en": "Naming a real film tells the model a whole set of colours, contrast and grain in two words. You do not need a film camera: the model has seen millions of photos shot on these films.",
+          "he": "כששמים שם של פילם אמיתי, המודל מקבל בשתי מילים סט שלם של צבעים, ניגודיות וגרעיניות. לא צריך מצלמת פילם: המודל ראה מיליוני תמונות שצולמו על הפילמים האלה."
+        },
+        {
+          "t": "table",
+          "en": {
+            "head": [
+              "Film",
+              "The look",
+              "Good for"
+            ],
+            "rows": [
+              [
+                "**Kodak Portra 400**",
+                "Warm, natural skin, soft grain",
+                "People, weddings, lifestyle"
+              ],
+              [
+                "**Kodak Ektar 100**",
+                "Vivid, saturated colours, fine grain",
+                "Travel, landscapes, bright products"
+              ],
+              [
+                "**Fujifilm Pro 400H**",
+                "Pastel, airy, cool greens",
+                "Fashion, soft outdoor portraits"
+              ],
+              [
+                "**Fujifilm Velvia 50**",
+                "Deep blues and greens, strong contrast",
+                "Nature, sky, dramatic landscapes"
+              ],
+              [
+                "**CineStill 800T**",
+                "Night, tungsten light, red glow around lights",
+                "City at night, moody scenes"
+              ],
+              [
+                "**Ilford HP5**",
+                "Black and white, strong grain",
+                "Classic, timeless, documentary"
+              ]
+            ]
+          },
+          "he": {
+            "head": [
+              "פילם",
+              "המראה",
+              "מתאים ל"
+            ],
+            "rows": [
+              [
+                "**Kodak Portra 400**",
+                "חם, עור טבעי, גרעיניות רכה",
+                "אנשים, חתונות, לייפסטייל"
+              ],
+              [
+                "**Kodak Ektar 100**",
+                "צבעים חיים ורוויים, גרעין עדין",
+                "טיולים, נופים, מוצרים צבעוניים"
+              ],
+              [
+                "**Fujifilm Pro 400H**",
+                "פסטלי, אוורירי, ירוקים קרירים",
+                "אופנה, פורטרטים רכים בחוץ"
+              ],
+              [
+                "**Fujifilm Velvia 50**",
+                "כחולים וירוקים עמוקים, ניגודיות חזקה",
+                "טבע, שמיים, נופים דרמטיים"
+              ],
+              [
+                "**CineStill 800T**",
+                "לילה, אור טונגסטן, הילה אדומה סביב אורות",
+                "עיר בלילה, סצנות עם אווירה"
+              ],
+              [
+                "**Ilford HP5**",
+                "שחור-לבן, גרעיניות חזקה",
+                "קלאסי, על-זמני, תיעודי"
+              ]
+            ]
+          }
+        },
+        {
+          "t": "h3",
+          "en": "Light changes everything",
+          "he": "האור משנה הכול"
+        },
+        {
+          "t": "list",
+          "en": [
+            "**Golden hour:** warm, low sun, long shadows; friendly and nostalgic.",
+            "**Soft overcast or window light:** gentle, even, flattering; good for food and people.",
+            "**Studio softbox:** clean and controlled; products on a plain background.",
+            "**Blue hour and neon:** cool tones and city lights; modern and moody.",
+            "**Hard noon sun:** strong contrast and dark shadows; bold, summery, graphic.",
+            "**Say the direction too:** “light from the left window”, “backlit by the sun”."
+          ],
+          "he": [
+            "**שעת זהב:** שמש נמוכה וחמה, צללים ארוכים; ידידותי ונוסטלגי.",
+            "**מעונן רך או אור מחלון:** עדין, אחיד ומחמיא; טוב לאוכל ולאנשים.",
+            "**סטודיו:** נקי ומבוקר; מוצרים על רקע חלק.",
+            "**שעה כחולה וניאון:** גוונים קרירים ואורות עיר; מודרני ועם אווירה.",
+            "**שמש צהריים:** ניגודיות חזקה וצללים כהים; נועז, קיצי וגרפי.",
+            "**אומרים גם את הכיוון:** \"אור מהחלון משמאל\", \"מוארת מאחור בשמש\"."
+          ]
+        },
+        {
+          "t": "compare",
+          "en": {
+            "badT": "Weak prompt",
+            "bad": [
+              "“A baker with bread in a nice bakery, high quality.”",
+              "No camera, no light, no layers: the model fills every gap with an average stock photo."
+            ],
+            "goodT": "Strong prompt",
+            "good": [
+              "“Photorealistic photograph of a young baker with flour on her apron holding a tray of fresh sourdough loaves, smiling at the bread; in the foreground, a wooden counter with scattered flour; in the background, warm shelves of bread, softly out of focus; medium shot at eye level, 85mm lens at f/1.8; soft window light from the left; Kodak Portra 400 film look; mood: warm, honest, early morning; vertical 4:5. Avoid: text, logos, extra fingers.”"
+            ]
+          },
+          "he": {
+            "badT": "פרומפט חלש",
+            "bad": [
+              "\"אופה עם לחם במאפייה יפה, איכות גבוהה.\"",
+              "אין מצלמה, אין אור, אין שכבות: המודל ממלא כל חור בתמונת סטוק ממוצעת."
+            ],
+            "goodT": "פרומפט חזק",
+            "good": [
+              "הגרסה החזקה (באנגלית): נושא עם פרטים, פעולה, קדמה ורקע, צילום בינוני בגובה העיניים, עדשת 85 מ״מ, אור רך מחלון משמאל, מראה של Kodak Portra 400, אווירה חמה של בוקר, יחס 4:5, ובלי טקסט ולוגואים. בנו אותה בכלי למטה עם \"מלאו דוגמה\"."
+            ]
+          }
+        },
+        {
+          "t": "widget",
+          "name": "imgprompt",
+          "cfg": {}
+        },
+        {
+          "t": "table",
+          "en": {
+            "head": [
+              "Tool",
+              "How to use your prompt"
+            ],
+            "rows": [
+              [
+                "**ChatGPT Images**",
+                "Paste the prompt, then edit by talking: “warmer light”, “move her to the left”. Comment on a spot to change only that area."
+              ],
+              [
+                "**Krea**",
+                "Pick the model first (some are better at photos, some at illustration or text), paste the prompt, and add reference images for faces, products or style."
+              ],
+              [
+                "**Midjourney**",
+                "Shorter, comma-separated prompts work well; set the shape with its aspect-ratio setting and try several variations."
+              ],
+              [
+                "**Any tool**",
+                "Write the prompt in English, keep the order, and change one thing per round so you can see what each change did."
+              ]
+            ]
+          },
+          "he": {
+            "head": [
+              "כלי",
+              "איך משתמשים בפרומפט"
+            ],
+            "rows": [
+              [
+                "**ChatGPT Images**",
+                "מדביקים את הפרומפט, ואז עורכים בשיחה: \"אור חם יותר\", \"תזיז אותה שמאלה\". מגיבים על נקודה כדי לשנות רק אותה."
+              ],
+              [
+                "**Krea**",
+                "קודם בוחרים מודל (יש שטובים בצילום, יש באיור או בטקסט), מדביקים את הפרומפט, ומוסיפים תמונות ייחוס לפנים, למוצרים או לסגנון."
+              ],
+              [
+                "**Midjourney**",
+                "פרומפטים קצרים יותר, מופרדים בפסיקים, עובדים טוב; קובעים צורה בהגדרת יחס התמונה ומנסים כמה וריאציות."
+              ],
+              [
+                "**כל כלי**",
+                "כותבים את הפרומפט באנגלית, שומרים על הסדר, ומשנים דבר אחד בכל סבב כדי לראות מה כל שינוי עשה."
+              ]
+            ]
+          }
+        },
+        {
+          "t": "prompt",
+          "label": {
+            "en": "Let Claude write the image prompt for you",
+            "he": "נותנים ל-Claude לכתוב את פרומפט התמונה"
+          },
+          "en": "Act as a photographer and art director. I need an image of [what it is for].\nAsk me up to 5 short questions first (subject, mood, where it will be used, brand colours, what to avoid).\nThen write one image prompt in English in this order: subject with concrete details, action, foreground / middle ground / background, shot size and angle, lens, light (time, direction, quality), film stock or style, mood and colours, aspect ratio, and an “Avoid:” line.\nFinally give me 2 variations: one with a different lens and light, one with a different style.",
+          "he": "תהיה צלם וארט דיירקטור. אני צריך תמונה בשביל [למה היא].\nתשאל אותי קודם עד 5 שאלות קצרות (נושא, אווירה, איפה ישתמשו בה, צבעי מותג, ממה להימנע).\nאחר כך תכתוב פרומפט אחד באנגלית בסדר הזה: נושא עם פרטים מוחשיים, פעולה, קדמה / אמצע / רקע, סוג צילום וזווית, עדשה, אור (שעה, כיוון, איכות), פילם או סגנון, אווירה וצבעים, יחס תמונה, ושורת \"Avoid:\".\nבסוף תיתן לי 2 וריאציות: אחת עם עדשה ואור אחרים, ואחת בסגנון אחר."
         },
         {
           "t": "h",

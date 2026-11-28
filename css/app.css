@@ -716,3 +716,23 @@ label.btn { cursor: pointer; }
 .mc-go { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--ink); }
 .mc-go svg { width: 18px; height: 18px; }
 .market-card:hover .mc-go { background: var(--ink); color: var(--ground); }
+/* image prompt builder */
+.imgp-body { display: grid; gap: 14px; }
+.imgp-hint { font-size: .9rem; margin: 0; }
+.imgp-row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.imgp-f { display: grid; gap: 4px; font-size: .84rem; color: var(--ink-2); font-weight: 600; }
+.imgp-f input { min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--ground); color: var(--ink); font: inherit; font-weight: 400; font-size: .94rem; }
+.imgp-f input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.imgp-planes { border: 1px dashed var(--rule); border-radius: 12px; padding: 10px 12px 12px; margin: 0; display: grid; gap: 8px; }
+.imgp-planes legend { padding: 0 6px; font-size: .84rem; font-weight: 600; color: var(--accent-ink); }
+.imgp-g { display: grid; gap: 6px; }
+.imgp-gl { font-size: .84rem; font-weight: 600; color: var(--ink-2); }
+.imgp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.imgp-chips button { border: 1px solid var(--rule); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 5px 12px; min-height: 36px; font: inherit; font-size: .86rem; }
+.imgp-chips button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.imgp-result { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: var(--surface-2); }
+.imgp-rh { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.imgp-out { margin: 0; white-space: pre-wrap; font-family: var(--f-body); font-size: .92rem; line-height: 1.6; color: var(--ink); min-height: 3em; text-align: left; }
+.imgp-meter { display: flex; align-items: center; gap: 10px; font-size: .8rem; color: var(--ink-3); }
+.imgp-bar { flex: 1; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.imgp-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
