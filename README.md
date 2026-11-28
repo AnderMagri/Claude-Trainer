@@ -244,3 +244,10 @@ Rows sort by score, company or model, and open to a short description and a link
 - Data: `content/market.js` (`CT.market`): `checked` date, sources, tabs and items, with blurbs in both languages.
 - Logos: `assets/logos/` (company marks, shown only to identify each company). Items without a logo show an initial.
 - The monthly check refreshes the scores, the best model of each company and the `checked` date.
+
+## Interactive widgets added for deeper, hands-on lessons
+
+- `decide` — answer a few questions and get a recommended solution (apps, steps). Config: `questions` with options that add
+  points to `results`; the result with most points wins. Used in [[m7-l7]] to choose how to deliver a team pipeline.
+- `imgprompt` — builds an image prompt from subject, scene planes, shot, angle, lens, film stock, light, style and ratio.
+- `market` — the AI market map (data in `content/market.js`).

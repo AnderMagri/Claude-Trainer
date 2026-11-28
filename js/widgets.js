@@ -1502,6 +1502,52 @@
     paint();
   }
 
+  /* ------------------------------------------------------------ decide: answer a few questions, get a recommended solution
+     cfg: { title, questions: [{ q, opts: [{ label, add: { A: 2, B: 1 } }] }], results: { A: { title, body, apps: [..], steps: [..], ref } } }
+     every text is { en, he }. The result with the most points wins; ties go to the first listed. */
+  const DEC_T = {
+    en: { q: 'Question {n} of {of}', back: 'Back', again: 'Start again', rec: 'Recommended for you', apps: 'What you will use', steps: 'How to build it', also: 'Also worth a look', open: 'Open the lesson' },
+    he: { q: 'שאלה {n} מתוך {of}', back: 'חזרה', again: 'מתחילים מחדש', rec: 'ההמלצה בשבילכם', apps: 'במה תשתמשו', steps: 'איך בונים', also: 'שווה לבדוק גם', open: 'לשיעור' }
+  };
+  function decideHTML(b, ctx) {
+    const c = b.cfg || {};
+    return `<div class="widget decide" data-w="decide"><div class="w-head">${icon('branch')}<b>${esc(ctx.tx(c.title) || 'Find your solution')}</b></div><div class="w-body dec-body"></div></div>`;
+  }
+  function decideMount(el, b, ctx) {
+    const c = b.cfg || {}; const Q = c.questions || []; const RES = c.results || {};
+    const T = DEC_T[ctx.L] || DEC_T.en; const box = $('.dec-body', el);
+    let i = 0; const ans = [];
+    const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
+    function result() {
+      const pts = {}; Object.keys(RES).forEach((k) => { pts[k] = 0; });
+      ans.forEach((a, qi) => { const add = (Q[qi].opts[a] || {}).add || {}; Object.keys(add).forEach((k) => { pts[k] = (pts[k] || 0) + add[k]; }); });
+      const order = Object.keys(RES).sort((x, y) => pts[y] - pts[x]);
+      return order;
+    }
+    function paint() {
+      if (i >= Q.length) {
+        const [best, second] = result(); const r = RES[best]; const r2 = RES[second];
+        box.innerHTML = `<div class="dec-result">
+          <span class="eyebrow">${esc(T.rec)}</span><h3>${esc(ctx.tx(r.title))}</h3><p>${ctx.md(ctx.tx(r.body))}</p>
+          ${r.apps ? `<b class="dec-sub">${esc(T.apps)}</b><ul class="dec-apps">${ctx.tx(r.apps).map((x) => `<li>${ctx.md(x)}</li>`).join('')}</ul>` : ''}
+          ${r.steps ? `<b class="dec-sub">${esc(T.steps)}</b><ol class="dec-steps">${ctx.tx(r.steps).map((x) => `<li>${ctx.md(x)}</li>`).join('')}</ol>` : ''}
+          ${r2 ? `<p class="muted dec-also">${esc(T.also)}: <b>${esc(ctx.tx(r2.title))}</b></p>` : ''}
+          <div class="row"><button type="button" class="btn small dec-again">${icon('reset')}${esc(T.again)}</button></div></div>`;
+        $('.dec-again', box).addEventListener('click', () => { i = 0; ans.length = 0; paint(); });
+        return;
+      }
+      const q = Q[i];
+      box.innerHTML = `<div class="dec-q"><span class="eyebrow">${esc(fill(T.q, { n: i + 1, of: Q.length }))}</span>
+        <div class="dec-prog"><i style="width:${(i / Q.length) * 100}%"></i></div>
+        <h3>${esc(ctx.tx(q.q))}</h3>
+        <div class="dec-opts">${q.opts.map((o, k) => `<button type="button" class="dec-opt" data-k="${k}">${esc(ctx.tx(o.label))}</button>`).join('')}</div>
+        ${i ? `<button type="button" class="btn ghost small dec-back">${icon('back', 'flip')}${esc(T.back)}</button>` : ''}</div>`;
+      $$('.dec-opt', box).forEach((bt) => bt.addEventListener('click', () => { ans[i] = +bt.dataset.k; i++; paint(); }));
+      const bk = $('.dec-back', box); if (bk) bk.addEventListener('click', () => { i--; ans.length = i; paint(); });
+    }
+    paint();
+  }
+
   const REG = {
     terminal: [terminalHTML, (el, b, ctx) => Terminal(el, b.cfg || {}, ctx)],
     nextword: [nextwordHTML, nextwordMount],
@@ -1520,7 +1566,8 @@
     examsim: [examsimHTML, examsimMount],
     filetree: [filetreeHTML, filetreeMount],
     market: [marketHTML, marketMount],
-    imgprompt: [imgpromptHTML, imgpromptMount]
+    imgprompt: [imgpromptHTML, imgpromptMount],
+    decide: [decideHTML, decideMount]
   };
   window.W = {
     html(b, ctx) { const r = REG[b.name]; return r ? r[0](b, ctx) : `<div class="card muted">Unknown widget: ${esc(b.name)}</div>`; },
