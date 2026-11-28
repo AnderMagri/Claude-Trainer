@@ -2218,8 +2218,8 @@ CT.modules.push({
       "minutes": 12,
       "domains": [],
       "title": {
-        "en": "Image generation: Krea, Midjourney and more",
-        "he": "יצירת תמונות: Krea, ‏Midjourney ועוד"
+        "en": "Image generation: Krea, ChatGPT, Midjourney and more",
+        "he": "יצירת תמונות: Krea, ‏ChatGPT, ‏Midjourney ועוד"
       },
       "tldr": {
         "en": "Claude reads images and designs layouts, but photos and illustrations come from image models. Let Claude plan the set and write the prompts, generate in a tool such as Krea or Midjourney, and iterate with reference images. Check rights and privacy before you publish.",
@@ -2419,6 +2419,39 @@ CT.modules.push({
         },
         {
           "t": "h",
+          "en": "Images in ChatGPT",
+          "he": "תמונות ב-ChatGPT"
+        },
+        {
+          "t": "p",
+          "en": "If ChatGPT is your second assistant, it can make images too. **ChatGPT Images** (version 2.6, the model at the top of the image leaderboard in November 2026) is included in every ChatGPT plan in supported countries, on the web, desktop and phone. How many images you can make depends on the plan.",
+          "he": "אם ChatGPT הוא העוזר השני שלכם, הוא יכול גם ליצור תמונות. **ChatGPT Images** (גרסה 2.6, המודל שבראש דירוג התמונות בנובמבר 2026) כלול בכל תוכניות ChatGPT במדינות נתמכות, באתר, במחשב ובטלפון. כמה תמונות אפשר ליצור תלוי בתוכנית."
+        },
+        {
+          "t": "steps",
+          "en": [
+            "**Create:** describe the image in a chat, or open **Images** and type the prompt. Choose an aspect ratio from the menu or in the prompt.",
+            "**Edit one spot:** open the image, select **Comment**, click the spot and write the change (“make the butterfly blue”), then **Send**. Edits can spread beyond the spot, so check the whole image.",
+            "**Remove things (phone):** select **Remove**, brush over the object and send.",
+            "**Transparent background:** ask for it in the prompt, then check that it is really transparent (put it on a dark and a light background).",
+            "**Keep a person or mascot consistent:** with memory turned on, upload a photo and ask ChatGPT to save it as a reference."
+          ],
+          "he": [
+            "**יוצרים:** מתארים את התמונה בשיחה, או פותחים את **Images** וכותבים את הפרומפט. בוחרים יחס גובה-רוחב מהתפריט או בפרומפט.",
+            "**עורכים נקודה אחת:** פותחים את התמונה, בוחרים **Comment**, לוחצים על המקום וכותבים את השינוי (\"תצבע את הפרפר בכחול\"), ואז **Send**. העריכה יכולה להתפשט מעבר לנקודה, אז בודקים את כל התמונה.",
+            "**מוחקים דברים (בטלפון):** בוחרים **Remove**, מעבירים מברשת על החפץ ושולחים.",
+            "**רקע שקוף:** מבקשים בפרומפט, ואז בודקים שהוא באמת שקוף (על רקע כהה ועל רקע בהיר).",
+            "**שומרים על אותה דמות:** כשהזיכרון דולק, מעלים תמונה ומבקשים מ-ChatGPT לשמור אותה כייחוס."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "tip",
+          "en": "A good split: plan the set and write the prompts with Claude, generate in ChatGPT Images, Krea or another tool, and come back to Claude to review the results against the brief.",
+          "he": "חלוקה טובה: מתכננים את הסט וכותבים את הפרומפטים עם Claude, יוצרים ב-ChatGPT Images, ב-Krea או בכלי אחר, וחוזרים ל-Claude לבדוק את התוצאות מול התדריך."
+        },
+        {
+          "t": "h",
           "en": "Case study: the stickers in this course",
           "he": "מקרה בוחן: המדבקות בקורס הזה"
         },
@@ -2524,6 +2557,89 @@ CT.modules.push({
           "he": {
             "title": "Claude מתכנן, מודל התמונות מצייר, אתם בוחרים",
             "body": "Claude לתדריך, לפרומפטים ולבדיקה, כלי תמונות לפיקסלים, והטעם שלכם לבחירה הסופית."
+          }
+        }
+      ]
+    },
+    {
+      "id": "m8-l11",
+      "minutes": 8,
+      "domains": [],
+      "title": {
+        "en": "AI market map: who’s who",
+        "he": "מפת שוק ה-AI: מי זה מי"
+      },
+      "tldr": {
+        "en": "A map of today’s AI market: the main players and the others, their best model, and an independent score. Tabs for chat AI, images, video and building tools. Tap a row for a short description and a link.",
+        "he": "מפה של שוק ה-AI היום: השחקנים המרכזיים והאחרים, המודל הכי טוב של כל אחד, וציון עצמאי. לשוניות לצ׳אט AI, תמונות, וידאו וכלי בנייה. לוחצים על שורה לתיאור קצר ולקישור."
+      },
+      "goals": {
+        "en": [
+          "Know the main AI companies and what each is known for",
+          "Read an independent benchmark score, and know its limits",
+          "Pick candidates to test for your own task"
+        ],
+        "he": [
+          "להכיר את חברות ה-AI המרכזיות ובמה כל אחת ידועה",
+          "לקרוא ציון ממבחן עצמאי, ולהכיר את המגבלות שלו",
+          "לבחור מועמדים לבדיקה במשימה שלכם"
+        ]
+      },
+      "terms": [
+        [
+          "Benchmark",
+          "מבחן השוואה: סט משימות קבוע שבודק מודלים."
+        ],
+        [
+          "Elo",
+          "ציון שמחושב מהשוואות: אנשים בוחרים את התוצאה הטובה מבין שתיים, והציון עולה או יורד."
+        ],
+        [
+          "Open weights",
+          "משקלים פתוחים: אפשר להוריד את המודל ולהריץ בעצמכם."
+        ]
+      ],
+      "blocks": [
+        {
+          "t": "p",
+          "en": "Claude is the focus of this course, but an AI expert knows the whole market. The list below shows each company’s best model and a score from **Artificial Analysis**, an independent site that tests models. Sort by score, company or model, filter the main players, and tap a row to read more.",
+          "he": "Claude במרכז הקורס, אבל מומחה AI מכיר את כל השוק. הרשימה למטה מראה את המודל הכי טוב של כל חברה וציון מ-**Artificial Analysis**, אתר עצמאי שבודק מודלים. ממיינים לפי ציון, חברה או מודל, מסננים את השחקנים המרכזיים, ולוחצים על שורה כדי לקרוא עוד."
+        },
+        {
+          "t": "widget",
+          "name": "market",
+          "cfg": {}
+        },
+        {
+          "t": "list",
+          "en": [
+            "**Chat AI:** the Intelligence Index combines several hard tests (reasoning, coding, knowledge, agent tasks) into one number.",
+            "**Images and video:** Elo scores come from blind votes: people pick the better of two results without knowing which model made them.",
+            "**Not on the list** does not mean bad: some tools are not tested by this site.",
+            "**Updated monthly** by the same check that keeps this course current."
+          ],
+          "he": [
+            "**צ׳אט AI:** מדד האינטליגנציה מחבר כמה מבחנים קשים (חשיבה, קוד, ידע, משימות סוכן) למספר אחד.",
+            "**תמונות ווידאו:** ציוני Elo מגיעים מהצבעות עיוורות: אנשים בוחרים את התוצאה הטובה מבין שתיים בלי לדעת איזה מודל יצר אותה.",
+            "**לא ברשימה** לא אומר רע: יש כלים שהאתר הזה לא בודק.",
+            "**מתעדכן כל חודש** באותה בדיקה ששומרת את הקורס עדכני."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "warn",
+          "en": "A leaderboard tells you which models are strong in general, not which is best for your task, price or privacy needs. Use it to pick two or three candidates, then test them on 20 real examples of your own work ([[m3-l7]]).",
+          "he": "דירוג אומר אילו מודלים חזקים באופן כללי, לא מה הכי טוב למשימה, למחיר או לפרטיות שלכם. משתמשים בו כדי לבחור שניים-שלושה מועמדים, ואז בודקים אותם על 20 דוגמאות אמיתיות מהעבודה שלכם ([[m3-l7]])."
+        },
+        {
+          "t": "key",
+          "en": {
+            "title": "Know the map, test the road",
+            "body": "The market changes every month. Know the main players, use independent scores to shortlist, and let your own tests decide."
+          },
+          "he": {
+            "title": "מכירים את המפה, בודקים את הדרך",
+            "body": "השוק משתנה כל חודש. מכירים את השחקנים המרכזיים, משתמשים בציונים עצמאיים כדי לצמצם, ונותנים לבדיקות שלכם להחליט."
           }
         }
       ]

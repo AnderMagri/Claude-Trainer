@@ -233,3 +233,14 @@ add a `name: 'file-name'` pair to `MAP` in `scripts/build-icons.mjs`, and run `n
   The last update date is `CT.meta.lastUpdate` in `content/ui.js`; the monthly check updates it.
 - **Stickers (secret):** in Settings, tap anywhere in the "About this course" box 7 times to turn the stickers on; a "Show stickers" switch then appears in that box to turn them off.
   It is saved per reader.
+
+## AI market map (Extras)
+
+The "AI market map: who's who" station shows the main AI companies and the others, in four tabs (chat AI, images,
+video, build & code), with each company's best model and an independent score from Artificial Analysis
+(Intelligence Index for chat models, arena Elo for images and video; build tools have no shared score).
+Rows sort by score, company or model, and open to a short description and a link.
+
+- Data: `content/market.js` (`CT.market`): `checked` date, sources, tabs and items, with blurbs in both languages.
+- Logos: `assets/logos/` (company marks, shown only to identify each company). Items without a logo show an initial.
+- The monthly check refreshes the scores, the best model of each company and the `checked` date.

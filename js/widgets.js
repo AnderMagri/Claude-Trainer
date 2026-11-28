@@ -1317,6 +1317,83 @@
   }
 
   /* ======================================================== registry */
+  /* ------------------------------------------------------------ AI market map (data: CT.market) */
+  const MK = {
+    en: { company: 'Company', model: 'Best model', score: 'Score', all: 'All', major: 'Main players', other: 'Others', open: 'Open', notRanked: 'not ranked', visit: 'Visit site', noScore: 'There is no shared benchmark for these tools, so there is no score. Sorted by name.', srcA: 'Scores: ', srcB: '. Checked {date}. Higher is better. Scores in different tabs are not comparable.', modelLabel: 'Best model', openNote: 'Open weights: you can download and run it yourself.', title: 'AI market map' },
+    he: { company: 'חברה', model: 'המודל הכי טוב', score: 'ציון', all: 'הכול', major: 'השחקנים המרכזיים', other: 'אחרים', open: 'פתוח', notRanked: 'לא מדורג', visit: 'לאתר', noScore: 'לכלים האלה אין מבחן משותף, אז אין ציון. ממוין לפי שם.', srcA: 'ציונים: ', srcB: '. נבדק ב-{date}. גבוה יותר = טוב יותר. אי אפשר להשוות ציונים בין לשוניות.', modelLabel: 'המודל הכי טוב', openNote: 'משקלים פתוחים: אפשר להוריד ולהריץ בעצמכם.', title: 'מפת שוק ה-AI' }
+  };
+  function marketHTML(b, ctx) {
+    const T = MK[ctx.L] || MK.en;
+    return `<div class="widget market" data-w="market"><div class="w-head">${icon('globe')}<b>${esc(T.title)}</b></div><div class="w-body mk-body"></div></div>`;
+  }
+  function marketMount(el, b, ctx) {
+    const M = window.CT && window.CT.market; const box = $('.mk-body', el);
+    if (!M) { box.textContent = '—'; return; }
+    const T = MK[ctx.L] || MK.en;
+    const st = { tab: M.tabs[0].id, sort: 'score', dir: -1, tier: 'all', open: null };
+    const fmt = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString(ctx.L === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const logo = (it) => (it.logo ? `<span class="mk-logo"><img src="assets/logos/${esc(it.logo)}" alt="" loading="lazy"></span>` : `<span class="mk-logo mono">${esc(it.product.slice(0, 1))}</span>`);
+    function rows() {
+      const list = M.items.filter((it) => it.tab === st.tab && (st.tier === 'all' || it.tier === st.tier));
+      const noScores = list.every((it) => it.score == null);
+      const sort = noScores && st.sort === 'score' ? 'name' : st.sort;
+      const dir = noScores && st.sort === 'score' ? 1 : st.dir;
+      const nameOf = (x) => x.product + ' ' + x.company;
+      list.sort((a, c) => {
+        if (sort === 'score') {
+          if (a.score == null && c.score == null) return nameOf(a).localeCompare(nameOf(c));
+          if (a.score == null) return 1;
+          if (c.score == null) return -1;
+          return (a.score - c.score) * dir;
+        }
+        const ka = sort === 'model' ? (a.model || a.product) : nameOf(a);
+        const kc = sort === 'model' ? (c.model || c.product) : nameOf(c);
+        return ka.localeCompare(kc) * dir;
+      });
+      return { list, noScores, sort, dir };
+    }
+    function paint() {
+      const tab = M.tabs.find((x) => x.id === st.tab);
+      const { list, noScores, sort, dir } = rows();
+      const arrow = (k) => (sort === k ? `<span class="mk-arrow">${dir > 0 ? '↑' : '↓'}</span>` : '');
+      const scoreName = (ctx.L === 'he' ? tab.scoreHe : tab.scoreEn) || T.score;
+      const src = M.sources[st.tab];
+      const foot = noScores ? esc(T.noScore)
+        : `${esc(T.srcA)}<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.name)}</a>${esc(T.srcB.replace('{date}', fmt(M.checked)))}`;
+      box.innerHTML = `
+        <div class="mk-tabs" role="tablist">${M.tabs.map((x) => `<button type="button" role="tab" data-tab="${x.id}" aria-selected="${x.id === st.tab}">${esc(ctx.L === 'he' ? x.he : x.en)}</button>`).join('')}</div>
+        <div class="mk-tiers">${['all', 'major', 'other'].map((k) => `<button type="button" data-tier="${k}" aria-pressed="${st.tier === k}">${esc(T[k])}</button>`).join('')}</div>
+        <div class="mk-table">
+          <div class="mk-row mk-headrow">
+            <button type="button" class="mk-h" data-sort="name">${esc(T.company)}${arrow('name')}</button>
+            <button type="button" class="mk-h mk-hmodel" data-sort="model">${esc(T.model)}${arrow('model')}</button>
+            ${noScores ? '<span></span>' : `<button type="button" class="mk-h mk-hscore" data-sort="score">${esc(scoreName)}${arrow('score')}</button>`}
+          </div>
+          ${list.map((it) => {
+            const id = st.tab + ':' + it.company + ':' + it.product; const open = st.open === id;
+            return `<div class="mk-item${open ? ' open' : ''}">
+              <button type="button" class="mk-row mk-main" data-open="${esc(id)}" aria-expanded="${open}">
+                <span class="mk-name">${logo(it)}<span class="mk-names"><b>${esc(it.product)}</b><small>${esc(it.company)}${it.open ? ` · <span class="mk-open">${esc(T.open)}</span>` : ''}</small></span></span>
+                <span class="mk-model">${esc(it.model || '')}</span>
+                <span class="mk-score tnum">${it.score == null ? (noScores ? '' : `<small>${esc(T.notRanked)}</small>`) : esc(String(it.score))}${icon('down', 'mk-chev')}</span>
+              </button>
+              ${open ? `<div class="mk-more">${it.model ? `<p class="mk-mmodel"><small>${esc(T.modelLabel)}:</small> <b>${esc(it.model)}</b></p>` : ''}<p>${esc(ctx.L === 'he' ? it.he : it.en)}</p>${it.open ? `<p class="muted mk-small">${esc(T.openNote)}</p>` : ''}<a class="btn small" href="${esc(it.url)}" target="_blank" rel="noopener">${icon('external')}${esc(T.visit)}</a></div>` : ''}
+            </div>`;
+          }).join('')}
+        </div>
+        <p class="muted mk-small">${foot}</p>`;
+      $$('[data-tab]', box).forEach((x) => x.addEventListener('click', () => { st.tab = x.dataset.tab; st.open = null; st.sort = 'score'; st.dir = -1; paint(); }));
+      $$('[data-tier]', box).forEach((x) => x.addEventListener('click', () => { st.tier = x.dataset.tier; st.open = null; paint(); }));
+      $$('[data-sort]', box).forEach((x) => x.addEventListener('click', () => {
+        const k = x.dataset.sort;
+        if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = k === 'score' ? -1 : 1; }
+        paint();
+      }));
+      $$('[data-open]', box).forEach((x) => x.addEventListener('click', () => { st.open = st.open === x.dataset.open ? null : x.dataset.open; paint(); }));
+    }
+    paint();
+  }
+
   const REG = {
     terminal: [terminalHTML, (el, b, ctx) => Terminal(el, b.cfg || {}, ctx)],
     nextword: [nextwordHTML, nextwordMount],
@@ -1333,7 +1410,8 @@
     tokens: [tokensHTML, tokensMount],
     eliminate: [elimHTML, elimMount],
     examsim: [examsimHTML, examsimMount],
-    filetree: [filetreeHTML, filetreeMount]
+    filetree: [filetreeHTML, filetreeMount],
+    market: [marketHTML, marketMount]
   };
   window.W = {
     html(b, ctx) { const r = REG[b.name]; return r ? r[0](b, ctx) : `<div class="card muted">Unknown widget: ${esc(b.name)}</div>`; },
