@@ -751,3 +751,27 @@ label.btn { cursor: pointer; }
 .dec-sub { font-size: .88rem; font-weight: 600; }
 .dec-apps, .dec-steps { margin: 0; padding-inline-start: 1.3em; display: grid; gap: 4px; line-height: 1.5; }
 .dec-also { font-size: .88rem; }
+.mk-updated { display: inline-flex; align-items: center; gap: 6px; justify-self: start; margin: 0; padding: 4px 12px; border-radius: 999px; background: var(--good-soft); color: var(--good); font-size: .84rem; font-weight: 600; }
+.mk-updated svg { width: 15px; height: 15px; }
+.status-card .st-what { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 2px; font-size: .9rem; color: var(--ink-2); }
+.status-card .st-what-t { font-size: .84rem; font-weight: 600; }
+/* flip cards */
+.fl-hint, .or-hint { margin: 0 0 10px; font-size: .9rem; }
+.fl-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); margin-bottom: 10px; }
+.fl-card { position: relative; min-height: 120px; padding: 16px; border-radius: 14px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font: inherit; text-align: start; line-height: 1.45; cursor: pointer; display: grid; align-items: center; }
+.fl-card .fl-front { font-weight: 600; font-size: 1.02rem; }
+.fl-card .fl-back { display: none; font-size: .94rem; color: var(--ink-2); }
+.fl-card[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.fl-card[aria-pressed="true"] .fl-front { display: none; }
+.fl-card[aria-pressed="true"] .fl-back { display: block; color: var(--ink); }
+.fl-card::after { content: "↻"; position: absolute; top: 8px; inset-inline-end: 10px; font-size: .8rem; color: var(--ink-3); }
+/* order the steps */
+.or-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.or-list li { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; padding: 8px 8px 8px 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
+.or-list li.ok { border-color: var(--good); background: var(--good-soft); }
+.or-n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-size: .82rem; font-weight: 600; }
+.or-t { line-height: 1.4; font-size: .95rem; }
+.or-btns { display: flex; }
+.or-btns .iconbtn { width: 40px; height: 40px; }
+.or-btns .iconbtn[disabled] { opacity: .3; }
+.or-up { transform: rotate(180deg); }

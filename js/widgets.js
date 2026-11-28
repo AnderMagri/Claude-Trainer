@@ -1319,8 +1319,8 @@
   /* ======================================================== registry */
   /* ------------------------------------------------------------ AI market map (data: CT.market) */
   const MK = {
-    en: { company: 'Company', model: 'Best model', score: 'Score', all: 'All', major: 'Main players', other: 'Others', open: 'Open', notRanked: 'not ranked', visit: 'Visit site', noScore: 'There is no shared benchmark for these tools, so there is no score. Sorted by name.', srcA: 'Scores: ', srcB: '. Checked {date}. Higher is better. Scores in different tabs are not comparable.', modelLabel: 'Best model', openNote: 'Open weights: you can download and run it yourself.', title: 'AI market map' },
-    he: { company: 'חברה', model: 'המודל הכי טוב', score: 'ציון', all: 'הכול', major: 'השחקנים המרכזיים', other: 'אחרים', open: 'פתוח', notRanked: 'לא מדורג', visit: 'לאתר', noScore: 'לכלים האלה אין מבחן משותף, אז אין ציון. ממוין לפי שם.', srcA: 'ציונים: ', srcB: '. נבדק ב-{date}. גבוה יותר = טוב יותר. אי אפשר להשוות ציונים בין לשוניות.', modelLabel: 'המודל הכי טוב', openNote: 'משקלים פתוחים: אפשר להוריד ולהריץ בעצמכם.', title: 'מפת שוק ה-AI' }
+    en: { company: 'Company', model: 'Best model', score: 'Score', all: 'All', major: 'Main players', other: 'Others', open: 'Open', notRanked: 'not ranked', visit: 'Visit site', noScore: 'There is no shared benchmark for these tools, so there is no score. Sorted by name.', srcA: 'Scores: ', srcB: '. Checked {date}. Higher is better. Scores in different tabs are not comparable.', modelLabel: 'Best model', openNote: 'Open weights: you can download and run it yourself.', title: 'AI market map', updated: 'Benchmark data updated {date}' },
+    he: { company: 'חברה', model: 'המודל הכי טוב', score: 'ציון', all: 'הכול', major: 'השחקנים המרכזיים', other: 'אחרים', open: 'פתוח', notRanked: 'לא מדורג', visit: 'לאתר', noScore: 'לכלים האלה אין מבחן משותף, אז אין ציון. ממוין לפי שם.', srcA: 'ציונים: ', srcB: '. נבדק ב-{date}. גבוה יותר = טוב יותר. אי אפשר להשוות ציונים בין לשוניות.', modelLabel: 'המודל הכי טוב', openNote: 'משקלים פתוחים: אפשר להוריד ולהריץ בעצמכם.', title: 'מפת שוק ה-AI', updated: 'נתוני הדירוג עודכנו ב-{date}' }
   };
   function marketHTML(b, ctx) {
     const T = MK[ctx.L] || MK.en;
@@ -1361,6 +1361,7 @@
       const foot = noScores ? esc(T.noScore)
         : `${esc(T.srcA)}<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.name)}</a>${esc(T.srcB.replace('{date}', fmt(M.checked)))}`;
       box.innerHTML = `
+        <p class="mk-updated">${icon('clock')}<span>${esc(T.updated.replace('{date}', fmt(M.checked)))}</span></p>
         <div class="mk-tabs" role="tablist">${M.tabs.map((x) => `<button type="button" role="tab" data-tab="${x.id}" aria-selected="${x.id === st.tab}">${esc(ctx.L === 'he' ? x.he : x.en)}</button>`).join('')}</div>
         <div class="mk-tiers">${['all', 'major', 'other'].map((k) => `<button type="button" data-tier="${k}" aria-pressed="${st.tier === k}">${esc(T[k])}</button>`).join('')}</div>
         <div class="mk-table">
@@ -1548,6 +1549,47 @@
     paint();
   }
 
+  /* ------------------------------------------------------------ flipcards: tap a card to see the answer
+     cfg: { title, cards: [{ front: {en,he}, back: {en,he} }] } */
+  const FL_T = { en: { tap: 'Tap a card to turn it over.', all: 'Show all', hide: 'Hide all' }, he: { tap: 'לוחצים על כרטיס כדי להפוך אותו.', all: 'להראות הכול', hide: 'להסתיר הכול' } };
+  function flipcardsHTML(b, ctx) {
+    const c = b.cfg || {}; const T = FL_T[ctx.L] || FL_T.en;
+    return `<div class="widget flips" data-w="flipcards"><div class="w-head">${icon('layers')}<b>${esc(ctx.tx(c.title) || '')}</b></div><div class="w-body"><p class="muted fl-hint">${esc(T.tap)}</p>
+      <div class="fl-grid">${(c.cards || []).map((cd, i) => `<button type="button" class="fl-card" data-i="${i}" aria-pressed="false"><span class="fl-front">${ctx.md(ctx.tx(cd.front))}</span><span class="fl-back">${ctx.md(ctx.tx(cd.back))}</span></button>`).join('')}</div>
+      <div class="row"><button type="button" class="btn small fl-all">${esc(T.all)}</button></div></div></div>`;
+  }
+  function flipcardsMount(el, b, ctx) {
+    const T = FL_T[ctx.L] || FL_T.en; let all = false;
+    $$('.fl-card', el).forEach((c) => c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'))));
+    $('.fl-all', el).addEventListener('click', (e) => { all = !all; $$('.fl-card', el).forEach((c) => c.setAttribute('aria-pressed', String(all))); e.currentTarget.textContent = all ? T.hide : T.all; });
+  }
+
+  /* ------------------------------------------------------------ order: put the steps in the right order
+     cfg: { title, steps: [{en,he}, ...] in the CORRECT order, why: {en,he} } — shown shuffled */
+  const OR_T = { en: { hint: 'Use the arrows to put the steps in order, then check.', check: 'Check', right: 'Right order!', wrong: '{n} in the right place. Keep going.', again: 'Shuffle again', up: 'Move up', down: 'Move down' }, he: { hint: 'מסדרים את הצעדים עם החצים, ואז בודקים.', check: 'בדיקה', right: 'הסדר נכון!', wrong: '{n} במקום הנכון. ממשיכים.', again: 'לערבב שוב', up: 'למעלה', down: 'למטה' } };
+  function orderHTML(b, ctx) {
+    const c = b.cfg || {};
+    return `<div class="widget order" data-w="order"><div class="w-head">${icon('sort')}<b>${esc(ctx.tx(c.title) || '')}</b></div><div class="w-body or-body"></div></div>`;
+  }
+  function orderMount(el, b, ctx) {
+    const c = b.cfg || {}; const steps = (c.steps || []).map((s, i) => ({ i, s })); const T = OR_T[ctx.L] || OR_T.en; const box = $('.or-body', el);
+    let cur, msg = '';
+    const shuffle = () => { do { cur = steps.slice().sort(() => Math.random() - 0.5); } while (steps.length > 2 && cur.every((x, k) => x.i === k)); msg = ''; };
+    function paint() {
+      box.innerHTML = `<p class="muted or-hint">${esc(T.hint)}</p><ol class="or-list">${cur.map((x, k) => `<li class="${msg && x.i === k ? 'ok' : ''}"><span class="or-n">${k + 1}</span><span class="or-t">${ctx.md(ctx.tx(x.s))}</span><span class="or-btns"><button type="button" class="iconbtn" data-up="${k}" aria-label="${esc(T.up)}" ${k ? '' : 'disabled'}>${icon('down', 'or-up')}</button><button type="button" class="iconbtn" data-down="${k}" aria-label="${esc(T.down)}" ${k < cur.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+        <div class="row"><button type="button" class="btn small primary or-check">${icon('check')}${esc(T.check)}</button><button type="button" class="btn small or-again">${icon('reset')}${esc(T.again)}</button></div>${msg}`;
+      $$('[data-up]', box).forEach((bt) => bt.addEventListener('click', () => { const k = +bt.dataset.up; [cur[k - 1], cur[k]] = [cur[k], cur[k - 1]]; msg = ''; paint(); }));
+      $$('[data-down]', box).forEach((bt) => bt.addEventListener('click', () => { const k = +bt.dataset.down; [cur[k + 1], cur[k]] = [cur[k], cur[k + 1]]; msg = ''; paint(); }));
+      $('.or-check', box).addEventListener('click', () => {
+        const n = cur.filter((x, k) => x.i === k).length;
+        msg = n === cur.length ? `<div class="feedback ok"><b>${esc(T.right)}</b>${c.why ? ` ${ctx.md(ctx.tx(c.why))}` : ''}</div>` : `<div class="feedback no"><b>${esc(T.wrong.replace('{n}', n))}</b></div>`;
+        paint();
+      });
+      $('.or-again', box).addEventListener('click', () => { shuffle(); paint(); });
+    }
+    shuffle(); paint();
+  }
+
   const REG = {
     terminal: [terminalHTML, (el, b, ctx) => Terminal(el, b.cfg || {}, ctx)],
     nextword: [nextwordHTML, nextwordMount],
@@ -1567,7 +1609,9 @@
     filetree: [filetreeHTML, filetreeMount],
     market: [marketHTML, marketMount],
     imgprompt: [imgpromptHTML, imgpromptMount],
-    decide: [decideHTML, decideMount]
+    decide: [decideHTML, decideMount],
+    flipcards: [flipcardsHTML, flipcardsMount],
+    order: [orderHTML, orderMount]
   };
   window.W = {
     html(b, ctx) { const r = REG[b.name]; return r ? r[0](b, ctx) : `<div class="card muted">Unknown widget: ${esc(b.name)}</div>`; },

@@ -1495,7 +1495,7 @@
     return `<section class="card status-card ${fresh ? 'ok' : 'due'}">
       <span class="st-badge">${icon(fresh ? 'check' : 'clock')}<span>${esc(t(fresh ? 'statusFresh' : 'statusDue'))}</span></span>
       <dl><div><dt>${esc(t('lastUpdate'))}</dt><dd>${last ? esc(f(last)) : '—'}</dd></div><div><dt>${esc(t('nextUpdate'))}</dt><dd>${esc(f(next))}</dd></div></dl>
-      <p class="muted" style="font-size:.88rem">${esc(t('statusD'))}</p></section>`;
+      <span class="st-what-t">${esc(t('statusWhatT'))}</span><ul class="st-what">${t('statusWhat').map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
   }
   function viewPrefs() {
     const sizes = [[0.9, 'A−'], [1, 'A'], [1.12, 'A+'], [1.25, 'A++']];
