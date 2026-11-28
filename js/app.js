@@ -1519,7 +1519,7 @@
         <div class="row"><button type="button" class="btn" id="bkRestore">${icon('upload')}${esc(t('restore'))}</button><label class="btn" for="bkFileIn">${icon('upload')}${esc(t('restoreFile'))}</label><input type="file" id="bkFileIn" accept=".json,application/json,.txt" class="sr"></div><div id="bkMsg"></div></section>
       <section class="card" style="display:grid;gap:12px"><b>${esc(t('tourAgain'))}</b><div class="row"><button type="button" class="btn" id="tourBtn">${icon('map')}${esc(t('showTour'))}</button><a class="btn" href="#finish">${icon('award')}${esc(t('seeCompletion'))}</a></div></section>
       <section class="card" style="display:grid;gap:12px;border-color:var(--bad)"><b>${esc(t('resetTitle'))}</b><p class="muted" style="font-size:.94rem">${esc(t('resetD'))}</p><div id="resetZone"><button type="button" class="btn" id="resetBtn" style="color:var(--bad)">${icon('trash')}${esc(t('resetBtn'))}</button></div></section>
-      <section class="card" style="display:grid;gap:8px"><b id="aboutTitle" class="secret">${esc(t('aboutTitle'))}</b>${(CT.ui[L].about || CT.ui.en.about).map((p) => `<p class="muted" style="font-size:.94rem">${md(p)}</p>`).join('')}</section>
+      <section class="card secret" id="aboutCard" style="display:grid;gap:8px"><b>${esc(t('aboutTitle'))}</b>${(CT.ui[L].about || CT.ui.en.about).map((p) => `<p class="muted" style="font-size:.94rem">${md(p)}</p>`).join('')}${S.stickers ? `<label class="switch-row"><span>${esc(t('stickersLabel'))}</span><input type="checkbox" role="switch" id="stickerSwitch" checked><span class="switch" aria-hidden="true"></span></label>` : ''}</section>
     </div>`;
   }
   MOUNT.prefs = (root) => {
@@ -1540,11 +1540,15 @@
     $$('input[name="palette"]', root).forEach((r) => r.addEventListener('change', () => { S.palette = r.value; persist(); applyTheme(); }));
     // secret switch: tap the About title 7 times to show or hide the stickers
     let taps = 0, tapT = 0;
-    $('#aboutTitle', root).addEventListener('click', () => {
+    // secret: 7 taps anywhere in the About card turn the stickers on; then a switch appears there to turn them off
+    $('#aboutCard', root).addEventListener('click', (e) => {
+      if (e.target.closest('a, label, input')) return;
       clearTimeout(tapT); tapT = setTimeout(() => { taps = 0; }, 2500);
-      if (++taps < 7) return;
-      taps = 0; S.stickers = !S.stickers; persist(); toast(t(S.stickers ? 'stickersOn' : 'stickersOff'));
+      if (++taps < 7 || S.stickers) return;
+      taps = 0; S.stickers = true; persist(); toast(t('stickersOn')); render({ keepScroll: true });
     });
+    const sw = $('#stickerSwitch', root);
+    if (sw) sw.addEventListener('change', () => { S.stickers = sw.checked; persist(); toast(t(S.stickers ? 'stickersOn' : 'stickersOff')); if (!S.stickers) setTimeout(() => render({ keepScroll: true }), 250); });
     const nameIn = $('#bkName', root);
     const bkName = () => (nameIn.value || '').trim() || t('bkDefaultName', { date: fmtDate(Date.now()) });
     $('#bkSave', root).addEventListener('click', async (ev) => {

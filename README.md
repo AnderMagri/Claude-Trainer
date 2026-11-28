@@ -231,5 +231,5 @@ add a `name: 'file-name'` pair to `MAP` in `scripts/build-icons.mjs`, and run `n
   (text ≥ 4.5:1 on its tinted background and on the page, line colours ≥ 3:1 on the page, in both modes).
 - **Update status:** the top of Settings shows "Up to date", the last update and the next monthly check.
   The last update date is `CT.meta.lastUpdate` in `content/ui.js`; the monthly check updates it.
-- **Stickers (secret):** in Settings, tap the "About this course" title 7 times to turn the stickers on or off.
+- **Stickers (secret):** in Settings, tap anywhere in the "About this course" box 7 times to turn the stickers on; a "Show stickers" switch then appears in that box to turn them off.
   It is saved per reader.
