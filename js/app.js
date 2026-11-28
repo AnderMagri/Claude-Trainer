@@ -320,8 +320,14 @@
 
   /* --------------------------------------------------------------- HOME */
   // Extras are not part of the metro map: a plain list of topics.
+  const MARKET_ID = 'm8-l11'; // the AI market map gets its own card at the very end of the home page
+  function marketCardHTML() {
+    const l = LBY[MARKET_ID]; if (!l) return '';
+    const n = (CT.market && CT.market.items || []).length;
+    return `<a class="market-card" href="#${l.id}"><span class="mc-icon">${icon('globe')}</span><span class="mc-text"><span class="mc-eyebrow">${esc(t('marketEyebrow'))}</span><b>${esc(tx(l.title))}</b><span class="mc-sub">${esc(t('marketSub', { n }))}</span></span><span class="mc-go" aria-hidden="true">${icon('next', 'flip')}</span></a>`;
+  }
   function topicsHTML(m) {
-    return `<ul class="topics">${m.lessons.map((l) => `<li class="${S.done[l.id] ? 'done' : ''}"><a href="#${l.id}"><span class="t-dot">${S.done[l.id] ? icon('check') : ''}</span><span class="st-title">${esc(tx(l.title))}</span><span class="st-meta">${l.minutes || 5} ${esc(t('min'))}</span></a></li>`).join('')}</ul>`;
+    return `<ul class="topics">${m.lessons.filter((l) => l.id !== MARKET_ID).map((l) => `<li class="${S.done[l.id] ? 'done' : ''}"><a href="#${l.id}"><span class="t-dot">${S.done[l.id] ? icon('check') : ''}</span><span class="st-title">${esc(tx(l.title))}</span><span class="st-meta">${l.minutes || 5} ${esc(t('min'))}</span></a></li>`).join('')}</ul>`;
   }
   function stationsHTML(m, curId) {
     if (m.extra) return topicsHTML(m);
@@ -391,6 +397,7 @@
         <a class="terminus" href="#exam"><span class="big"></span><span><span class="eyebrow">${esc(t('terminus'))}</span><h2>${esc(t('examStation'))}</h2><span class="muted" style="font-size:.92rem">${esc(t('examStationSub'))}</span></span></a>
       </div>
       ${extras}
+      ${marketCardHTML()}
       <div class="legend"><span><i></i>${esc(t('legendTodo'))}</span><span><i class="f"></i>${esc(t('legendDone'))}</span><span style="color:var(--lx)">${icon('bookmarkOn').replace('<svg', '<svg style="width:14px;height:14px"')}${esc(t('bookmarked'))}</span></div>
       <div class="home-grid">
         <a class="card tile" href="#notebook">${icon('book')}<b class="tnum">${S.hl.length + S.saved.length + Object.keys(S.notes).filter((k) => S.notes[k] && S.notes[k].text).length + S.journal.length}</b><span class="muted">${esc(t('tileNotebook'))}</span></a>

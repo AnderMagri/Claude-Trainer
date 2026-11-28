@@ -702,3 +702,17 @@ label.btn { cursor: pointer; }
   .mk-hmodel, .mk-model { display: none; }
   .mk-mmodel { display: block; }
 }
+/* AI market map: its own card at the end of the home page */
+.market-card { display: grid; grid-template-columns: 52px 1fr 40px; gap: 14px; align-items: center; margin-top: 28px; padding: 18px; border-radius: 18px; text-decoration: none; color: var(--ink);
+  background: linear-gradient(135deg, var(--l1-soft), var(--l4-soft) 55%, var(--lx-soft)); border: 1px solid var(--rule); position: relative; overflow: hidden; }
+.market-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--sunset); }
+.mc-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--surface); color: var(--l3-ink); box-shadow: var(--shadow); }
+.mc-icon svg { width: 26px; height: 26px; }
+.mc-text { display: grid; gap: 3px; min-width: 0; }
+.mc-eyebrow { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+:root[lang="he"] .mc-eyebrow { letter-spacing: 0; }
+.mc-text b { font-family: var(--f-display); font-size: 1.15rem; font-weight: 600; line-height: 1.25; }
+.mc-sub { font-size: .88rem; color: var(--ink-2); line-height: 1.4; }
+.mc-go { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--ink); }
+.mc-go svg { width: 18px; height: 18px; }
+.market-card:hover .mc-go { background: var(--ink); color: var(--ground); }
