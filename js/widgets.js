@@ -922,13 +922,14 @@
   function chatMount(el, b, ctx) {
     const cfg = b.cfg || {}; const log = $('.chatlog', el); const ta = $('.ch-in', el); const msgs = [];
     const open = $('.ch-open', el);
-    const upd = () => { open.href = 'https://claude.ai/new?q=' + encodeURIComponent(ta.value || ctx.tx(cfg.starter) || ''); $('.ch-status', el).textContent = ctx.Ext.sample ? ws(ctx, 'liveOn') : ws(ctx, 'liveOff'); };
+    let last = '';
+    const upd = () => { open.href = 'https://claude.ai/new?q=' + encodeURIComponent(ta.value || last || ctx.tx(cfg.starter) || ''); $('.ch-status', el).textContent = ctx.Ext.sample ? ws(ctx, 'liveOn') : ws(ctx, 'liveOff'); };
     ta.addEventListener('input', upd); upd(); setTimeout(upd, 1500); setTimeout(upd, 5000);
     const add = (cls, text) => { const d = document.createElement('div'); d.className = 'msg ' + cls; d.setAttribute('dir', 'auto'); d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
     $('.ch-clear', el).addEventListener('click', () => { msgs.length = 0; log.innerHTML = ''; });
     $('form', el).addEventListener('submit', async (e) => {
       e.preventDefault(); const text = ta.value.trim(); if (!text) return;
-      add('u', text); ta.value = ''; upd();
+      add('u', text); last = text; ta.value = ''; upd();
       const bubble = add('a thinking', ws(ctx, 'thinking'));
       if (!ctx.Ext.sample) {
         setTimeout(() => { bubble.classList.remove('thinking'); bubble.textContent = ctx.tx(cfg.demo) || '…'; add('sys', ws(ctx, 'liveOff')); }, 700);

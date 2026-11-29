@@ -881,6 +881,17 @@
       hideSelbar();
     }
   });
+  // "Open in Claude" links: copy the prompt first (claude.ai does not always fill it in), then open a new tab.
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="https://claude.ai/new"]');
+    if (!a) return;
+    e.preventDefault();
+    let q = ''; try { q = new URL(a.href).searchParams.get('q') || ''; } catch (_) {}
+    const copied = q ? await copyText(q).catch(() => false) : false;
+    let w = null; try { w = window.open(a.href, '_blank', 'noopener'); } catch (_) {}
+    toast(copied ? t('openCopied') : t('openPlain'));
+    if (!w && !copied) toast(t('openBlocked'));
+  });
   document.addEventListener('click', (e) => {
     const m = e.target.closest && e.target.closest('mark.hl');
     if (m && !window.getSelection().toString()) openHlSheet(m.dataset.hl);
@@ -968,8 +979,18 @@
       input.addEventListener('input', grow);
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#askForm', sh).requestSubmit(); } });
       let busy = false;
+      // A message with a button that asks for permission again and resends the question.
+      function askRetry(q) {
+        input.value = q; grow();
+        box.insertAdjacentHTML('beforeend', `<div class="msg ai err"><p>${esc(t('askNeedAllow'))}</p><button type="button" class="btn small primary">${esc(t('askAllow'))}</button></div>`);
+        const m = box.lastElementChild; down();
+        $('button', m).addEventListener('click', async () => { Ext.sample = await use('sample'); m.remove(); send(input.value); });
+      }
       async function send(q) {
         q = (q || '').trim(); if (!q || busy) return;
+        // Inside Claude but no access yet (the reader closed or refused the permission box): ask again.
+        if (!Ext.sample && hasClaude()) { busy = true; Ext.sample = await use('sample'); busy = false; }
+        if (!Ext.sample && hasClaude()) { askRetry(q); return; }
         if (!Ext.sample) { // outside claude.ai: open the question in Claude instead
           const url = 'https://claude.ai/new?q=' + encodeURIComponent(t('askOpenPrefix', { title: tx(l.title) }) + '\n\n' + q);
           window.open(url, '_blank', 'noopener'); return;
@@ -989,8 +1010,8 @@
           out.classList.remove('pending'); out.classList.add('fmt'); out.innerHTML = mdBlock(answer); log.push({ role: 'assistant', content: answer });
         } catch (e) {
           log.pop();
-          if (e && e.code === 'not_granted') Ext.sample = null;
           out.classList.remove('pending'); out.classList.add('err');
+          if (e && (e.code === 'not_granted' || e.code === 'capability_disabled' || e.code === 'revoked')) { Ext.sample = null; out.remove(); box.lastElementChild && box.lastElementChild.remove(); busy = false; askRetry(q); return; }
           out.textContent = e && e.code === 'rate_limited' ? t('askBusy') : t('askFail');
         }
         busy = false; down();
