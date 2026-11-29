@@ -324,7 +324,7 @@
   function marketCardHTML() {
     const l = LBY[MARKET_ID]; if (!l) return '';
     const n = (CT.market && CT.market.items || []).length;
-    return `<a class="market-card" href="#${l.id}"><span class="mc-icon">${icon('globe')}</span><span class="mc-text"><span class="mc-eyebrow">${esc(t('marketEyebrow'))}</span><b>${esc(tx(l.title))}</b><span class="mc-sub">${esc(t('marketSub', { n }))}</span></span><span class="mc-go" aria-hidden="true">${icon('next', 'flip')}</span></a>`;
+    return `<a class="market-card" href="#${l.id}"><span class="mc-robot" aria-hidden="true"><img src="assets/illustrations/robot/medal.webp" alt="" loading="lazy"></span><span class="mc-text"><span class="mc-eyebrow">${esc(t('marketEyebrow'))}</span><b>${esc(tx(l.title))}</b><span class="mc-sub">${esc(t('marketSub', { n }))}</span></span><span class="mc-go" aria-hidden="true">${icon('next', 'flip')}</span></a>`;
   }
   function topicsHTML(m) {
     return `<ul class="topics">${m.lessons.filter((l) => l.id !== MARKET_ID).map((l) => `<li class="${S.done[l.id] ? 'done' : ''}"><a href="#${l.id}"><span class="t-dot">${S.done[l.id] ? icon('check') : ''}</span><span class="st-title">${esc(tx(l.title))}</span><span class="st-meta">${l.minutes || 5} ${esc(t('min'))}</span></a></li>`).join('')}</ul>`;
@@ -386,7 +386,7 @@
         ${showArt() ? `<img class="hero-art" src="assets/stickers/chat-robot.webp" width="720" height="589" alt="${esc(t('heroArtAlt'))}">` : ''}<img${showArt() ? ' hidden' : ''} class="cover" src="assets/cover.webp" width="1200" height="917" alt="${esc(t('coverAlt'))}">
         <span class="eyebrow">${esc(t('homeEyebrow'))}</span>
         <h1>${esc(t('homeTitle'))}</h1>
-        <p>${md(t('homeIntro'))}</p>
+        <div class="clampbox"><p class="clamp" id="homeIntro">${md(t('homeIntro'))}</p><button type="button" class="btn ghost small clamp-tg" aria-expanded="false" aria-controls="homeIntro" onclick="const o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);this.previousElementSibling.classList.toggle('open',o);this.querySelector('span').textContent=o?this.dataset.less:this.dataset.more" data-more="${esc(t('homeMore'))}" data-less="${esc(t('homeLess'))}"><span>${esc(t('homeMore'))}</span>${icon('next')}</button></div>
       </section>
       <div class="card overall">
         <svg class="ring" viewBox="0 0 76 76" role="img" aria-label="${pct}%"><defs><linearGradient id="sunGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--l1)"/><stop offset=".5" style="stop-color:var(--l3)"/><stop offset="1" style="stop-color:var(--l5)"/></linearGradient></defs><circle class="bg" cx="38" cy="38" r="${R}"/><circle class="fg" cx="38" cy="38" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" transform="rotate(-90 38 38)"/><text x="38" y="45" text-anchor="middle">${pct}%</text></svg>
