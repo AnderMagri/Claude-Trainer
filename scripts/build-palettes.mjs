@@ -7,10 +7,10 @@ import { writeFileSync, readFileSync } from 'node:fs';
 
 // name → hues for Line 1 … Line 7 (OKLCH hue angles) and chroma
 const PALETTES = {
-  ocean: { label: 'Ocean', hues: [175, 192, 210, 228, 245, 262, 280], chroma: 0.13 },
-  forest: { label: 'Forest', hues: [95, 118, 138, 152, 165, 180, 198], chroma: 0.12 }
+  ocean: { label: 'Ocean', hues: [175, 192, 210, 228, 245, 262, 280, 253], chroma: 0.13 },
+  forest: { label: 'Forest', hues: [95, 118, 138, 152, 165, 180, 198, 172], chroma: 0.12 }
 };
-const LINES = ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'lx'];
+const LINES = ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'lx', 'l7'];  // l7 sits between l5 and l6 on the map
 const GROUND = { light: '#F8F8FF', dark: '#0B0B0C' };
 const SURFACE = { light: '#FFFFFF', dark: '#161617' };
 

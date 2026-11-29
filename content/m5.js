@@ -1,7 +1,7 @@
 /* Line 5 — Exam simulation: know the exam, answer scenario questions, review every domain,
    and sit a full 60-question, 120-minute simulation with a review screen. */
 CT.modules.push({
-  id: 'm5', n: 7,
+  id: 'm5', n: 8,
   title: { en: 'Exam simulation', he: 'סימולציית מבחן' },
   subtitle: { en: 'Strategy, domain review and a full timed simulation', he: 'אסטרטגיה, חזרה על הנושאים וסימולציה מלאה בזמן' },
   intro: {

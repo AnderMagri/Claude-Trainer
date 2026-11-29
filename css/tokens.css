@@ -20,10 +20,11 @@
   --l4: #C9434F;  --l4-ink: #9C2636; --l4-soft: #F5DFE1;
   --l5: #BD4377;  --l5-ink: #96275A; --l5-soft: #F4DFE8;
   --l6: #9649AB;  --l6-ink: #78308C; --l6-soft: #EEE1F3;
+  --l7: #A9468F;  --l7-ink: #86296E; --l7-soft: #F3E0EC;
   --lx: #6450C4;  --lx-ink: #4C38AA; --lx-soft: #E6E2F6;
   --le: #6E6E7A;  --le-ink: #4E4E59; --le-soft: #E8E8F0;   /* extras: silver, the night after the sunset */
   /* text colour that reads on each line colour */
-  --on-l1: #1A1204; --on-l2: #1E0F02; --on-l3: #1F0A03; --on-l4: #FFFFFF; --on-l5: #FFFFFF; --on-l6: #FFFFFF; --on-lx: #FFFFFF; --on-le: #FFFFFF;
+  --on-l1: #1A1204; --on-l2: #1E0F02; --on-l3: #1F0A03; --on-l4: #FFFFFF; --on-l5: #FFFFFF; --on-l6: #FFFFFF; --on-l7: #FFFFFF; --on-lx: #FFFFFF; --on-le: #FFFFFF;
   --on-accent: var(--on-l2);
   --sunset: linear-gradient(90deg, var(--l1), var(--l2), var(--l3), var(--l4), var(--l5), var(--l6), var(--lx));
   --mark: rgba(242, 179, 61, .45);
@@ -51,10 +52,10 @@
     --l3: #E87B5C; --l3-ink: #EF9F88; --l3-soft: #281915;
     --l4: #E26A70; --l4-ink: #EC9398; --l4-soft: #281718;
     --l5: #DA6C9C; --l5-ink: #E797BA; --l5-soft: #27171F;
-    --l6: #B87BD2; --l6-ink: #CFA2E2; --l6-soft: #221829;
+    --l6: #B87BD2; --l6-ink: #CFA2E2; --l6-soft: #221829; --l7: #CC75B4; --l7-ink: #E0A0CE; --l7-soft: #261724;
     --lx: #9189EA; --lx-ink: #B3ADF2; --lx-soft: #1A192C;
     --le: #B9B9C4; --le-ink: #D2D2DA; --le-soft: #22222A;
-    --on-l1: #1A1204; --on-l2: #1E0F02; --on-l3: #1F0A03; --on-l4: #1F0607; --on-l5: #22071A; --on-l6: #1C0722; --on-lx: #0F0A2A; --on-le: #111116;
+    --on-l1: #1A1204; --on-l2: #1E0F02; --on-l3: #1F0A03; --on-l4: #1F0607; --on-l5: #22071A; --on-l6: #1C0722; --on-l7: #200719; --on-lx: #0F0A2A; --on-le: #111116;
     --mark: rgba(242, 179, 61, .32); --mark-strong: #E0A030;
     --good: #4CD493; --good-soft: #0F2E20; --bad: #FF8A80; --bad-soft: #3A1614; --warn: #F5C063; --warn-soft: #36280E;
     --term-bg: #050505;
@@ -70,10 +71,10 @@
   --l3: #E87B5C; --l3-ink: #EF9F88; --l3-soft: #281915;
   --l4: #E26A70; --l4-ink: #EC9398; --l4-soft: #281718;
   --l5: #DA6C9C; --l5-ink: #E797BA; --l5-soft: #27171F;
-  --l6: #B87BD2; --l6-ink: #CFA2E2; --l6-soft: #221829;
+  --l6: #B87BD2; --l6-ink: #CFA2E2; --l6-soft: #221829; --l7: #CC75B4; --l7-ink: #E0A0CE; --l7-soft: #261724;
   --lx: #9189EA; --lx-ink: #B3ADF2; --lx-soft: #1A192C;
     --le: #B9B9C4; --le-ink: #D2D2DA; --le-soft: #22222A;
-  --on-l1: #1A1204; --on-l2: #1E0F02; --on-l3: #1F0A03; --on-l4: #1F0607; --on-l5: #22071A; --on-l6: #1C0722; --on-lx: #0F0A2A; --on-le: #111116;
+  --on-l1: #1A1204; --on-l2: #1E0F02; --on-l3: #1F0A03; --on-l4: #1F0607; --on-l5: #22071A; --on-l6: #1C0722; --on-l7: #200719; --on-lx: #0F0A2A; --on-le: #111116;
   --mark: rgba(242, 179, 61, .32); --mark-strong: #E0A030;
   --good: #4CD493; --good-soft: #0F2E20; --bad: #FF8A80; --bad-soft: #3A1614; --warn: #F5C063; --warn-soft: #36280E;
   --term-bg: #050505;

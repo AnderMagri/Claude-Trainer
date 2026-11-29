@@ -24,7 +24,7 @@
   const dir = () => (L === 'he' ? 'rtl' : 'ltr');
 
   /* ------------------------------------------------------------- indexing */
-  const LINE = { m1: 'l1', m2: 'l2', m6: 'l3', m3: 'l4', m4: 'l5', m7: 'l6', m5: 'lx', m8: 'le', exam: 'lx' };
+  const LINE = { m1: 'l1', m2: 'l2', m6: 'l3', m3: 'l4', m4: 'l5', m9: 'l7', m7: 'l6', m5: 'lx', m8: 'le', exam: 'lx' };
   // Hebrew edition: one character sticker per line (assets/stickers/lines/)
   const LINE_ART = { m1: 'learn', m2: 'power', m6: 'agents', m3: 'build', m4: 'design', m7: 'work', m5: 'exam', m8: 'extras' };
   // English edition: the robot on its own (assets/stickers/robot/)
@@ -1511,7 +1511,7 @@
       <section class="card" style="display:grid;gap:14px"><b>${esc(t('paletteTitle'))}</b><p class="muted" style="font-size:.94rem">${esc(t('paletteD'))}</p>
         <div class="palettes" role="radiogroup" aria-label="${esc(t('paletteTitle'))}">${PALETTES.map((p) => `<label class="pal" data-pal="${p}"><input type="radio" name="palette" value="${p}" ${(S.palette || 'sunset') === p ? 'checked' : ''}>
           <span class="pal-top"><span class="dot"></span><b>${esc(t('pal_' + p))}</b></span>
-          <span class="swatches" aria-hidden="true">${['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'lx'].map((k) => `<i style="background:var(--${k})"></i>`).join('')}</span>
+          <span class="swatches" aria-hidden="true">${['l1', 'l2', 'l3', 'l4', 'l5', 'l7', 'l6', 'lx'].map((k) => `<i style="background:var(--${k})"></i>`).join('')}</span>
           <span class="pal-sample" aria-hidden="true"><span class="linebadge" style="background:var(--l2);color:var(--on-l2)">1</span><span style="color:var(--l3-ink);background:var(--l3-soft)">Aa</span><span style="color:var(--lx-ink);background:var(--lx-soft)">Aa</span></span>
         </label>`).join('')}</div></section>
       <section class="card" style="display:grid;gap:12px" id="bkCard"><b>${esc(t('bkSaveTitle'))}</b><p class="muted" style="font-size:.94rem">${esc(t('bkSaveD'))}</p>

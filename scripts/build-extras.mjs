@@ -273,7 +273,7 @@ const lessons = [
 ];
 
 const mod = {
-  id: 'm8', n: 8, extra: true,
+  id: 'm8', n: 9, extra: true,
   title: { en: 'Real-world builds', he: 'פרויקטים מהעולם האמיתי' },
   subtitle: { en: 'Simple, efficient solutions to copy: artifacts, pipelines and small web apps', he: 'פתרונות פשוטים ויעילים להעתקה: Artifacts, תהליכים אוטומטיים ואפליקציות קטנות' },
   intro: { en: 'Bonus recipes for after the course. Each one is a real, small solution: what it is for, how long it takes, what it costs, the architecture, the steps, ready-to-use prompts or code, and how to keep it safe. Start with the no-code ones; move to Git and Vercel when you are ready.', he: 'מתכוני בונוס לאחרי הקורס. כל אחד הוא פתרון אמיתי וקטן: למה הוא מתאים, כמה זמן לוקח, כמה עולה, המבנה, הצעדים, פרומפטים או קוד מוכנים, ואיך שומרים על בטיחות. מתחילים מהמתכונים בלי קוד, ועוברים ל-Git ו-Vercel כשמוכנים.' },

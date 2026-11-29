@@ -1507,8 +1507,8 @@
      cfg: { title, questions: [{ q, opts: [{ label, add: { A: 2, B: 1 } }] }], results: { A: { title, body, apps: [..], steps: [..], ref } } }
      every text is { en, he }. The result with the most points wins; ties go to the first listed. */
   const DEC_T = {
-    en: { q: 'Question {n} of {of}', back: 'Back', again: 'Start again', rec: 'Recommended for you', apps: 'What you will use', steps: 'How to build it', also: 'Also worth a look', open: 'Open the lesson' },
-    he: { q: 'שאלה {n} מתוך {of}', back: 'חזרה', again: 'מתחילים מחדש', rec: 'ההמלצה בשבילכם', apps: 'במה תשתמשו', steps: 'איך בונים', also: 'שווה לבדוק גם', open: 'לשיעור' }
+    en: { q: 'Question {n} of {of}', back: 'Back', again: 'Start again', rec: 'Recommended for you', apps: 'What you will use', steps: 'What to do', also: 'Also worth a look', open: 'Open the lesson' },
+    he: { q: 'שאלה {n} מתוך {of}', back: 'חזרה', again: 'מתחילים מחדש', rec: 'ההמלצה בשבילכם', apps: 'במה תשתמשו', steps: 'מה עושים', also: 'שווה לבדוק גם', open: 'לשיעור' }
   };
   function decideHTML(b, ctx) {
     const c = b.cfg || {};

@@ -1,7 +1,7 @@
 /* Line 6 (id m7) — Claude at work: map workflows, connect a whole team to one solution,
    playbooks for an office, a design studio and service businesses, and rolling AI out to a team. */
 CT.modules.push({
-  id: 'm7', n: 6,
+  id: 'm7', n: 7,
   title: { en: 'Claude at work', he: 'Claude בעבודה' },
   subtitle: { en: 'Workflows, one solution for the team, playbooks and rollout', he: 'תהליכי עבודה, פתרון אחד לצוות, ספרי הפעלה והטמעה' },
   intro: {

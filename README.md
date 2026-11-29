@@ -251,3 +251,10 @@ Rows sort by score, company or model, and open to a short description and a link
   points to `results`; the result with most points wins. Used in [[m7-l7]] to choose how to deliver a team pipeline.
 - `imgprompt` — builds an image prompt from subject, scene planes, shot, angle, lens, film stock, light, style and ratio.
 - `market` — the AI market map (data in `content/market.js`).
+
+## Line 6 · Writing with Claude (optional)
+
+`content/m9.js` (id m9, shown as Line 6, colour `--l7`): the writer's method, teaching Claude a literary style and your
+own voice (voice sheet + rules builder), books (story bible, chapter summaries, revision passes), short stories (story
+card), poetry (forms, workshop steps), getting unstuck (a "what kind of stuck" picker and ten techniques), and working
+as a professional writer. Claude at work is now Line 7 and the exam simulation Line 8; Extras are n 9.
