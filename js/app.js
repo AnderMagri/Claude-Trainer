@@ -436,7 +436,7 @@
 
   /* -------------------------------------------------------------- LESSON */
   function contentOf(b) {
-    if (b.t === 'widget' || b.t === 'svg' || b.t === 'quiz') return '';
+    if (b.t === 'widget' || b.t === 'svg' || b.t === 'quiz' || b.t === 'img') return '';
     if (b.t === 'code' && b.code != null) return b.code;
     if (Object.prototype.hasOwnProperty.call(b, L)) return b[L];
     if (L !== 'en' && !Object.prototype.hasOwnProperty.call(b, 'en')) return null;
@@ -452,6 +452,7 @@
     const at = `data-b="${i}"`;
     switch (b.t) {
       case 'p': return `<p class="blk" ${at}>${md(c)}</p>`;
+      case 'img': return `<figure class="blk lesson-art" ${at}><img src="${esc(b.src)}" alt="${esc(tx(b.alt) || '')}" loading="lazy"></figure>`;
       case 'h': return `<h2 class="blk" ${at}>${md(c)}</h2>`;
       case 'h3': return `<h3 class="blk" ${at}>${md(c)}</h3>`;
       case 'list': return `<ul class="blk" ${at}>${c.map((x) => `<li>${md(x)}</li>`).join('')}</ul>`;

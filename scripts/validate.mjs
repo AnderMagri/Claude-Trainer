@@ -32,6 +32,7 @@ for (const m of CT.modules) {
       blocks++;
       if (b.t === 'widget') { widgets[b.name] = (widgets[b.name] || 0) + 1; return; }
       if (b.t === 'quiz') { checkQ(b.q, l.id); return; }
+      if (b.t === 'img') { if (!b.src || !b.alt || !b.alt.en || !b.alt.he) bad(`${l.id} block ${i} (img): needs src and alt in both languages`); return; }
       if (b.t === 'code' && b.code) return;
       const hasEn = 'en' in b, hasHe = 'he' in b;
       if (!hasEn && !hasHe) bad(`${l.id} block ${i} (${b.t}): no content`);

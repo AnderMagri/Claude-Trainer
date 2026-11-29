@@ -258,3 +258,10 @@ Rows sort by score, company or model, and open to a short description and a link
 own voice (voice sheet + rules builder), books (story bible, chapter summaries, revision passes), short stories (story
 card), poetry (forms, workshop steps), getting unstuck (a "what kind of stuck" picker and ten techniques), and working
 as a professional writer. Claude at work is now Line 7 and the exam simulation Line 8; Extras are n 9.
+
+## Robot illustrations in lessons
+
+`assets/illustrations/robot/` holds the course robot in six poses (git, webapp, tools, agent, qa, chat), made with Krea
+from the robot stickers as reference (source sheet: `assets/stickers/source/robot-lessons-4k.webp`). Lessons show them
+with an image block: `{ t: 'img', src: 'assets/illustrations/robot/git.webp', alt: { en, he } }`. Unlike the stickers,
+these are always visible.
