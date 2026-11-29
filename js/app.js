@@ -475,7 +475,7 @@
       }
       case 'prompt': {
         const text = typeof c === 'string' ? c : c.text;
-        return `<div class="promptbox blk" ${at}><div class="pb-head"><span class="eyebrow">${esc(b.label ? tx(b.label) : t('examplePrompt'))}</span><span class="row"><button type="button" class="btn small" data-copyprompt="${i}">${icon('copy')}${esc(t('copy'))}</button><a class="btn small" target="_blank" rel="noopener" href="https://claude.ai/new?q=${encodeURIComponent(text)}">${icon('external')}${esc(t('tryInClaude'))}</a></span></div><div class="pb-body" dir="auto">${esc(text)}</div></div>`;
+        return `<div class="promptbox blk" ${at}><div class="pb-head"><span class="eyebrow">${esc(b.label ? tx(b.label) : t('examplePrompt'))}</span><span class="row"><button type="button" class="btn small" data-copyprompt="${i}">${icon('copy')}${esc(t('copy'))}</button></span></div><div class="pb-body" dir="auto">${esc(text)}</div></div>`;
       }
       case 'compare': return `<div class="compare blk" ${at}><div class="bad"><h4>${icon('x')}${md(c.badT || t('weaker'))}</h4><ul>${c.bad.map((x) => `<li>${md(x)}</li>`).join('')}</ul></div><div class="good"><h4>${icon('check')}${md(c.goodT || t('stronger'))}</h4><ul>${c.good.map((x) => `<li>${md(x)}</li>`).join('')}</ul></div></div>`;
       case 'flow': return `<div class="flow blk${b.h ? ' h' : ''}" ${at}>${c.title ? `<h3 class="fl-title">${md(c.title)}</h3>` : ''}<ol>${c.steps.map((s, j) => `<li><span class="n">${s.ic ? icon(s.ic) : j + 1}</span><div class="fb"><b>${md(s.t)}</b>${s.d ? `<span>${md(s.d)}</span>` : ''}</div></li>`).join('')}</ol>${c.loop ? `<div class="loopback">${icon('loop')}${md(c.loop)}</div>` : ''}</div>`;
