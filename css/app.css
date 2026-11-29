@@ -782,3 +782,6 @@ label.btn { cursor: pointer; }
 .fi-out { margin: 0; white-space: pre-wrap; font-family: var(--f-mono); font-size: .84rem; line-height: 1.6; color: var(--ink); }
 .lesson-art { margin: 0; display: grid; place-items: center; }
 .lesson-art img { width: min(52%, 220px); height: auto; }
+
+/* arrow at the end of a link card (e.g. the line quiz): keep it icon-sized */
+.card.spread > svg { width: 22px; height: 22px; flex: none; }
