@@ -26,7 +26,7 @@
   /* ------------------------------------------------------------- indexing */
   const LINE = { m1: 'l1', m2: 'l2', m6: 'l3', m3: 'l4', m4: 'l5', m9: 'l7', m7: 'l6', m5: 'lx', m8: 'le', exam: 'lx' };
   // Hebrew edition: one character sticker per line (assets/stickers/lines/)
-  const LINE_ART = { m1: 'learn', m2: 'power', m6: 'agents', m3: 'build', m4: 'design', m7: 'work', m5: 'exam', m8: 'extras' };
+  const LINE_ART = { m1: 'learn', m2: 'power', m6: 'agents', m3: 'build', m4: 'design', m9: 'write', m7: 'work', m5: 'exam', m8: 'extras' };
   // English edition: the robot on its own (assets/stickers/robot/)
   const ROBOT_ART = { m1: 'learn', m2: 'power', m6: 'agents', m3: 'build', m4: 'design', m7: 'work', m5: 'exam', m8: 'maker' };
   // Both languages use the character stickers (the robot-only set stays in assets/stickers/robot/).
