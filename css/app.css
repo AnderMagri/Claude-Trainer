@@ -703,7 +703,7 @@ label.btn { cursor: pointer; }
   .mk-mmodel { display: block; }
 }
 /* AI market map: its own card at the end of the home page */
-.market-card { display: grid; grid-template-columns: 96px 1fr 40px; gap: 14px; align-items: center; margin-top: 28px; padding: 18px; border-radius: 18px; text-decoration: none; color: var(--ink);
+.market-card { display: grid; grid-template-columns: 150px 1fr 40px; gap: 14px; align-items: center; margin-top: 28px; padding: 18px; border-radius: 18px; text-decoration: none; color: var(--ink);
   background: linear-gradient(135deg, var(--l1-soft), var(--l4-soft) 55%, var(--lx-soft)); border: 1px solid var(--rule); position: relative; overflow: hidden; }
 .market-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--sunset); }
 .mc-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--surface); color: var(--l3-ink); box-shadow: var(--shadow); }
@@ -794,6 +794,8 @@ label.btn { cursor: pointer; }
 .clamp-tg[aria-expanded="true"] svg { transform: rotate(-90deg); }
 
 /* the robot sits on the bottom edge of the market card */
-.mc-robot { align-self: end; height: 100%; display: flex; align-items: flex-end; margin-bottom: -18px; min-height: 96px; }
-.mc-robot img { display: block; width: 96px; height: auto; }
-@media (max-width: 480px) { .market-card { grid-template-columns: 76px 1fr 36px; } .mc-robot img { width: 76px; } .mc-robot { min-height: 80px; } }
+.mc-robot { align-self: end; display: flex; align-items: flex-end; margin-inline-start: -18px; }
+.mc-robot img { display: block; width: 160px; max-width: none; height: auto; }
+.market-card { min-height: 152px; padding-block: 0; }
+.market-card .mc-text { padding-block: 18px; }
+@media (max-width: 480px) { .market-card { grid-template-columns: 104px 1fr 36px; } .mc-robot img { width: 122px; } }
