@@ -919,3 +919,6 @@ body.sheet-open { overflow: hidden; }
 /* emoji gems (orca, broken heart) behave like the tulip */
 .egg-spot[data-egg="orca"], .egg-spot[data-egg="heartbreak"] { display: inline-block; font-size: 1.2em; line-height: 1; transition: transform .2s; text-decoration: none; }
 .egg-spot[data-egg="orca"]:hover, .egg-spot[data-egg="heartbreak"]:hover { transform: scale(1.2); }
+
+/* 32 gems: two rows of 16 diamonds */
+.egg-dots { display: grid; grid-template-columns: repeat(16, 9px); gap: 8px 7px; padding: 3px 2px; }
