@@ -55,7 +55,7 @@ No finalzinho da página inicial, depois do aviso de rodapé, tem uma 🌷. Clic
 ## O único ovo que funciona digitando
 
 - **Les Misérables** (`miserables`) também é encontrado digitando "misérables", "miserables" ou "עלובי החיים" na busca da aba **Words**.
-- **Dica**: só aparece depois de 10 ovos encontrados, e só se esse ainda não foi achado. Ela fica embaixo do About:
+- **Dica**: aparece desde o começo, e some quando esse gem é encontrado. Ela fica embaixo do About:
   - "Psst… the Words search has read a very long French novel. Ask it about the miserable ones."
 
 ## Onde fica no código
