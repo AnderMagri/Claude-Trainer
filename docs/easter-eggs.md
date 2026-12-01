@@ -74,7 +74,7 @@ Na lição **Workshop: an assistant for a small business** (Linha 2), no fim da 
 ## O único ovo que funciona digitando
 
 - **Les Misérables** (`miserables`) também é encontrado digitando "misérables", "miserables" ou "עלובי החיים" na busca da aba **Words**.
-- **Dica**: aparece desde o começo, e some quando esse gem é encontrado. Ela fica embaixo do About:
+- **Dica**: em 40% das visitas à aba Words, o campo de busca diz "Search for a long French novel…" em vez do texto normal (até o gem ser encontrado). Ela fica embaixo do About:
   - "Psst… the Words search has read a very long French novel."
 
 ## Onde fica no código

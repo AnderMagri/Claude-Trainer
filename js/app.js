@@ -203,6 +203,7 @@
   function go(hash) { if (location.hash === '#' + hash) route(); else location.hash = hash; }
   function route() {
     stopTTS(); hideSelbar(); closeSheet();
+    glPhAlt = null;
     leaveExam();
     const side = { notebook: 1, glossary: 1, prefs: 1 };
     const was = cur, wasHash = lastHash;
@@ -1489,6 +1490,7 @@
 
   /* ------------------------------------------------------------ GLOSSARY */
   let glQuery = '';
+  let glPhAlt = null; // decided once per visit to Words: 40% of the time the placeholder is a hint
   function viewGlossary() {
     const q = glQuery.toLowerCase();
     const items = (CT.glossary || []).slice().sort((a, b) => a.term.localeCompare(b.term))
@@ -1496,7 +1498,7 @@
     return `<div class="view">
       <section class="hero"><span class="eyebrow">${esc(t('tabGlossary'))}</span><h1>${esc(t('glTitle'))}</h1><p>${md(t('glIntro'))}</p></section>
       <label class="sr" for="glSearch">${esc(t('search'))}</label>
-      <input type="search" id="glSearch" placeholder="${esc(t('searchGlossary'))}" value="${esc(glQuery)}">
+      <input type="search" id="glSearch" placeholder="${esc(t((glPhAlt === null ? (glPhAlt = Math.random() < 0.4) : glPhAlt) && !(S.eggs && S.eggs.miserables) ? 'searchNovel' : 'searchGlossary'))}" value="${esc(glQuery)}">
       <div class="gl-list">${items.map((g) => `<div class="gl-item"><h3><span dir="ltr">${esc(g.term)}</span>${L === 'he' && g.heTerm ? `<small>${esc(g.heTerm)}</small>` : ''}</h3><p>${md(L === 'he' ? (g.he || g.en) : g.en)}</p></div>`).join('') || `<div class="empty"><p>${esc(t('noMatches'))}</p></div>`}</div>
     </div>`;
   }
@@ -1671,7 +1673,7 @@
       <section class="card" style="display:grid;gap:12px"><b>${esc(t('tourAgain'))}</b><div class="row"><button type="button" class="btn" id="tourBtn">${icon('map')}${esc(t('showTour'))}</button><a class="btn" href="#finish">${icon('award')}${esc(t('seeCompletion'))}</a></div></section>
       <section class="card" style="display:grid;gap:12px;border-color:var(--bad)"><b>${esc(t('resetTitle'))}</b><p class="muted" style="font-size:.94rem">${esc(t('resetD'))}</p><div id="resetZone"><button type="button" class="btn" id="resetBtn" style="color:var(--bad)">${icon('trash')}${esc(t('resetBtn'))}</button></div></section>
       <section class="card secret" id="aboutCard" style="display:grid;gap:8px"><b>${esc(t('aboutTitle'))}</b>${(CT.ui[L].about || CT.ui.en.about).map((p) => `<p class="muted" style="font-size:.94rem">${md(p)}</p>`).join('')}${S.stickers ? `<label class="switch-row"><span>${esc(t('stickersLabel'))}</span><input type="checkbox" role="switch" id="stickerSwitch" checked><span class="switch" aria-hidden="true"></span></label>` : ''}</section>
-      <section class="egg-card"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span>${!(S.eggs && S.eggs.miserables) ? `<small class="egg-hint">${esc(t('eggHint'))}</small>` : ''}<label class="switch-row egg-switch"><span>${esc(t('gemRepeatLabel'))}</span><input type="checkbox" role="switch" id="gemRepeatSwitch"${S.gemRepeat === false ? '' : ' checked'}><span class="switch" aria-hidden="true"></span></label><div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
+      <section class="egg-card"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span><label class="switch-row egg-switch"><span>${esc(t('gemRepeatLabel'))}</span><input type="checkbox" role="switch" id="gemRepeatSwitch"${S.gemRepeat === false ? '' : ' checked'}><span class="switch" aria-hidden="true"></span></label><div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
     </div>`;
   }
   MOUNT.prefs = (root) => {
