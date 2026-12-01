@@ -756,8 +756,11 @@
     const doneBtn = $('#doneBtn');
     if (doneBtn) doneBtn.addEventListener('click', () => {
       S.done[l.id] = Date.now(); persist();
+      // easter egg: three lessons finished within 15 minutes
+      const fast = Object.values(S.done).filter((ts) => Date.now() - ts < 15 * 60 * 1000).length >= 3;
       const nxt = l.idx === l.mod.lessons.length - 1 ? (l.mod.extra ? l.mod.id : l.mod.id + '-quiz') : (LESSONS[l.gi + 1] && LESSONS[l.gi + 1].id);
-      toast(t('lessonDoneToast'));
+      toast(fast ? t('eggSergeant') : t('lessonDoneToast'));
+      if (fast) setTimeout(() => eggFound('sergeant'), 900);
       if (nxt) go(nxt); else render({ keepScroll: true });
     });
     const undo = $('#undoneBtn');
@@ -888,7 +891,7 @@
     }
   });
   // Easter eggs: each one found is saved per reader; a card slides up from the bottom the first time.
-  const EGGS = ['stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus'];
+  const EGGS = ['stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant'];
   function eggFound(id) {
     if (EGGS.indexOf(id) < 0) return;
     if (!S.eggs) S.eggs = {};
@@ -1602,7 +1605,7 @@
       <section class="card" style="display:grid;gap:12px"><b>${esc(t('tourAgain'))}</b><div class="row"><button type="button" class="btn" id="tourBtn">${icon('map')}${esc(t('showTour'))}</button><a class="btn" href="#finish">${icon('award')}${esc(t('seeCompletion'))}</a></div></section>
       <section class="card" style="display:grid;gap:12px;border-color:var(--bad)"><b>${esc(t('resetTitle'))}</b><p class="muted" style="font-size:.94rem">${esc(t('resetD'))}</p><div id="resetZone"><button type="button" class="btn" id="resetBtn" style="color:var(--bad)">${icon('trash')}${esc(t('resetBtn'))}</button></div></section>
       <section class="card secret" id="aboutCard" style="display:grid;gap:8px"><b>${esc(t('aboutTitle'))}</b>${(CT.ui[L].about || CT.ui.en.about).map((p) => `<p class="muted" style="font-size:.94rem">${md(p)}</p>`).join('')}${S.stickers ? `<label class="switch-row"><span>${esc(t('stickersLabel'))}</span><input type="checkbox" role="switch" id="stickerSwitch" checked><span class="switch" aria-hidden="true"></span></label>` : ''}</section>
-      <section class="card egg-card"><img src="assets/illustrations/robot/egg.webp" alt="" width="72" height="74"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span><div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
+      <section class="egg-card"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span><div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
     </div>`;
   }
   MOUNT.prefs = (root) => {

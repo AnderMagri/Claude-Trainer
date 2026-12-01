@@ -828,10 +828,10 @@ label.btn { cursor: pointer; }
 .egg-count { margin: 4px 0 0; font-size: .9rem; color: var(--ink-2); }
 @media (prefers-reduced-motion: reduce) { .egg-pop { transition: none; } }
 
-.egg-card { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: end; padding-bottom: 0; overflow: hidden; }
-.egg-card img { display: block; width: 72px; height: auto; }
-.egg-card > div { display: grid; gap: 4px; padding-bottom: 16px; align-self: center; }
-.egg-card span { color: var(--ink-2); font-size: .9rem; }
-.egg-dots { display: flex; gap: 6px; margin-top: 4px; }
-.egg-dots i { width: 12px; height: 15px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--rule); }
+.egg-card { margin-top: 4px; padding: 10px 4px; opacity: .75; }
+.egg-card > div { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.egg-card b { font-size: .85rem; font-weight: 600; color: var(--ink-2); }
+.egg-card span { color: var(--ink-3); font-size: .82rem; }
+.egg-dots { display: flex; gap: 5px; }
+.egg-dots i { width: 8px; height: 10px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--rule); }
 .egg-dots i.on { background: var(--sunset, var(--l1)); }
