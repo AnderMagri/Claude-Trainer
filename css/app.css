@@ -868,3 +868,6 @@ label.btn { cursor: pointer; }
 
 /* hidden gems: the counter dots are small diamonds */
 .egg-dots i { width: 9px; height: 9px; border-radius: 1px; transform: rotate(45deg); }
+
+/* touch screens have no hover: keep the faint dotted line always visible there */
+@media (hover: none) { .egg-spot { text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 10%, transparent); text-underline-offset: 3px; } }
