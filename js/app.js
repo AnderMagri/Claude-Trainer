@@ -902,6 +902,7 @@
     if (EGGS.indexOf(id) < 0) return;
     if (!S.eggs) S.eggs = {};
     const isNew = !S.eggs[id];
+    if (!isNew && opts.onlyNew) return; // passive triggers show the card once
     if (!isNew && !opts.say) return;
     if (isNew) {
       S.eggs[id] = Date.now(); persist({ quiet: true });

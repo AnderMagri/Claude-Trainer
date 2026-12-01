@@ -806,7 +806,7 @@
       const s = ctx.tx(sets[si]); const d = dist();
       $('.nw-pre', el).textContent = s.pre;
       el.dataset.carlos = /Carlos|קרלוס/.test(s.pre) ? '1' : '';
-      if (window.CTEgg) { if (/Carlos|קרלוס/.test(s.pre)) window.CTEgg('carlos'); else if (/^(Winter is|החורף)$/.test(s.pre)) window.CTEgg('winter'); }
+      if (window.CTEgg) { if (/Carlos|קרלוס/.test(s.pre)) window.CTEgg('carlos', { onlyNew: true }); else if (/^(Winter is|החורף)$/.test(s.pre)) window.CTEgg('winter', { onlyNew: true }); }
       $('.blank', el).textContent = picked || '___';
       $('.nw-tv', el).textContent = (+T.value).toFixed(1);
       $('.probs', el).innerHTML = d.map((x) => `<div class="prob${picked === x.word ? ' picked' : ''}"><b dir="auto">${esc(x.word)}</b><span class="bar"><i style="width:${(x.p * 100).toFixed(1)}%"></i></span><span class="tnum">${Math.round(x.p * 100)}%</span></div>`).join('');
