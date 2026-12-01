@@ -25,7 +25,7 @@
       .replace(/\[\[(m\d+(?:-l\d+)?)\]\]/g, (m, id) => '<a href="#' + id + '">' + esc(refText(id)) + '</a>')
       .replace(/\[([^\]]+)\]\((#[\w-]+)\)/g, '<a href="$2">$1</a>')
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-      .replace(/\{\{egg:(\w+)\|([^}]+)\}\}/g, '<span class="egg-spot" data-egg="$1">$2</span>')
+      .replace(/\{\{egg:(\w+)\|([^}]+)\}\}/g, (m, id, txt) => '<span class="egg-spot" data-egg="' + id + '">' + (id === 'polyglot' ? txt.replace(/[\u0590-\u05FF]+/g, (w) => '<span class="heb-word">' + w + '</span>') : txt) + '</span>')
       .replace(/\n/g, '<br>');
     return out.replace(/\u0000(\d+)\u0000/g, (m, i) => '<code dir="ltr">' + codes[+i] + '</code>');
   }
