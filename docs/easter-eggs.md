@@ -2,7 +2,7 @@
 
 No curso a brincadeira se chama **Hidden gems** / **יהלומים נסתרים**. No código, os nomes continuam `egg` (EGGS, eggFound, egg_…).
 
-São 24 ovos no total. O contador aparece em **Settings**, numa linha discreta logo abaixo do card **About**.
+São 33 gems no total. No máximo 2 por lição. O contador aparece em **Settings**, numa linha discreta logo abaixo do card **About**.
 
 - Cada ovo é contado uma vez só e fica salvo para cada leitor.
 - Quando alguém encontra um ovo pela primeira vez, sobe da parte de baixo da tela um card com o robô segurando um ovo e a mensagem **"Hidden gem found! 💎"**.
@@ -31,7 +31,7 @@ São palavras normais no meio do texto. Só aparece um pontilhado leve quando o 
 
 | # | ID | Lição | Palavra (EN / HE) | Piada |
 |---|---|---|---|---|
-| 12 | `french` | 1.1 What is an LLM? | "a croissant in Paris" / "קרואסון בפריז" | Voilà! C'est la vie: até a IA erra. 🥐 |
+| 12 | `french` | 1.2 Tokens and the context window | "a croissant in Paris" / "קרואסון בפריז" | Voilà! C'est la vie: até a IA erra. 🥐 |
 | 13 | `arya` | 1.7 Checking and improving answers | "a girl with no name" / "נערה בלי שם" | A girl has no name. A prompt has no context. 🗡️ |
 | 14 | `red` | Design basics every builder needs (linha de design) | "red" / "אדום" | Vermelho, sua cor favorita; também é a cor de todo botão importante. |
 | 15 | `flowers` | Workshop: an assistant for a small business | a 🌷 no fim da frase de abertura | Cartão para 12 rosas → "Sugiro 24." 💐 |
@@ -39,8 +39,22 @@ São palavras normais no meio do texto. Só aparece um pontilhado leve quando o 
 | 17 | `miserables` | Writing a book | "Les Misérables" / "עלובי החיים" | ~1.500 páginas; o Claude resume em 3 linhas. 📚 |
 | 18 | `haiku` | Poetry: form, sound and image | "haiku" / "הייקו" | Haicai sobre tokens. 🌧️ |
 | 19 | `poem` | Poetry | "poem" / "שיר" | Poema "Roses are red" sobre prompts. 🌹 |
-| 20 | `boots` | Poetry | "marching boots" / "מגפיים צועדים" | Poema que termina com "o som das botas dos meus soldados". 🥾 |
+| 20 | `boots` | Stuck? Ten ways Claude gets you writing again | "marching" / "לצעוד" | Poema que termina com "o som das botas dos meus soldados". 🥾 |
 | 21 | `slimane` | Working as a professional writer | "the slow ballads" / "הבלדות האיטיות" | "Pelo menos eu não sou chato como o Slimane." 🎤 |
+
+## Mais 9 gems
+
+| # | ID | Lição | Onde clicar (EN / HE) | Card |
+|---|---|---|---|---|
+| 25 | `orca` | Many agents, many models: Orca | o 🐋 no fim da frase sobre o nome Orca | "I imagine you like to see the sea. 🌊…" |
+| 26 | `north` | Memory, styles and personal settings | "remembers" / "זוכר" | "The North remembers. 🐺 So does Claude, when memory is on." |
+| 27 | `door` | AI solutions clients can trust | "hold the door" / "להחזיק את הדלת" | "Hold the door! 🚪 …and don't let a wrong answer through." |
+| 28 | `poe` | Short stories | "a dark, gothic tale" / "סיפור אפל וגותי" | "Edgar Allan Poe would approve. 🖋️…" |
+| 29 | `raven` | Creative work: stories, books and poems | "nevermore" / "לעולם לא עוד" | "Quoth the Raven: 'Nevermore.' 🐦‍⬛…" |
+| 30 | `torah` | How Claude was made | "line by line" / "שורה אחר שורה" | "The Torah has been studied line by line… 📜" |
+| 31 | `idf` | Rolling out AI to a team | "mission" / "משימה" | "Mission complete, soldier. 🫡 … the IDF taught you well." |
+| 32 | `jewish` | Using AI responsibly | "who you are" / "מי שאת" | "Strong, smart and a little stubborn: a true Jewish woman. ✡️ Am Yisrael Chai." |
+| 33 | `heartbreak` | Working as a professional writer | o 💔 no fim da frase | o poema de amor triste |
 
 ## O poliglota
 

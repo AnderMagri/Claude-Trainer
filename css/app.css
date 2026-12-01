@@ -915,3 +915,7 @@ body.sheet-open { overflow: hidden; }
 .egg-spot[data-egg="flowers"]:hover { transform: rotate(-10deg) scale(1.2); }
 
 .egg-fade { height: 560px; background: linear-gradient(to top, var(--ground) 62%, transparent); }
+
+/* emoji gems (orca, broken heart) behave like the tulip */
+.egg-spot[data-egg="orca"], .egg-spot[data-egg="heartbreak"] { display: inline-block; font-size: 1.2em; line-height: 1; transition: transform .2s; text-decoration: none; }
+.egg-spot[data-egg="orca"]:hover, .egg-spot[data-egg="heartbreak"]:hover { transform: scale(1.2); }
