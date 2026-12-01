@@ -405,7 +405,6 @@
         <a class="card tile" href="#exam">${icon('target')}<b class="tnum">${(CT.exam || []).length}</b><span class="muted">${esc(t('tileExam'))}</span></a>
       </div>
       <p class="foot">${md(t('disclaimer'))}</p>
-      <button type="button" class="tulip" aria-label="🌷" onclick="window.CTEgg&&CTEgg('flowers',{say:CTEggSay('flowers')})">🌷</button>
     </div>`;
   }
 
@@ -511,6 +510,7 @@
         ${m.extra ? `<p class="opt-tag">${icon('spark')}<span><b>${esc(t('extrasName'))}</b> · ${esc(t('extraNote'))}</span></p>` : ''}
         ${l.optional ? `<p class="opt-tag">${icon('flag')}<span><b>${esc(t('optional'))}</b> · ${esc(t('optionalNote'))}</span></p>` : ''}
         <div class="crumbs"><span class="linebadge"><span class="num">${badge(m)}</span></span><a href="#${m.id}">${esc(tx(m.title))}</a><span aria-hidden="true">·</span><span class="tnum">${esc(t('lessonXofY', { x: l.idx + 1, y: m.lessons.length }))}</span></div>
+        <img class="lesson-hero" src="assets/illustrations/lessons/${l.id}.webp" alt="" onerror="this.remove()">
         <h1>${esc(tx(l.title))}</h1>
         <div class="row"><span class="chip">${icon('clock').replace('<svg', '<svg style="width:14px;height:14px"')}${l.minutes || 5} ${esc(t('min'))}</span>${(l.domains || []).map((d) => DOM[d] ? `<span class="chip dom" title="${esc(t('examDomain'))}">${esc(t('domainShort', { n: d.slice(1) }))} · ${esc(tx(DOM[d].short || DOM[d]))}</span>` : '').join('')}${done ? `<span class="chip" style="background:var(--good-soft);color:var(--good)">${icon('check').replace('<svg', '<svg style="width:14px;height:14px"')}${esc(t('completed'))}</span>` : ''}</div>
         <div class="lesson-tools">

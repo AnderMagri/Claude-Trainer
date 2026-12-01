@@ -34,7 +34,7 @@ São palavras normais no meio do texto. Só aparece um pontilhado leve quando o 
 | 12 | `french` | 1.1 What is an LLM? | "a croissant in Paris" / "קרואסון בפריז" | Voilà! C'est la vie: até a IA erra. 🥐 |
 | 13 | `arya` | 1.7 Checking and improving answers | "a girl with no name" / "נערה בלי שם" | A girl has no name. A prompt has no context. 🗡️ |
 | 14 | `red` | Design basics every builder needs (linha de design) | "red" / "אדום" | Vermelho, sua cor favorita; também é a cor de todo botão importante. |
-| 15 | `flowers` | Building chatbots | "flower shop" / "חנות פרחים" | Cartão para 12 rosas → "Sugiro 24." 💐 |
+| 15 | `flowers` | Workshop: an assistant for a small business | a 🌷 no fim da frase de abertura | Cartão para 12 rosas → "Sugiro 24." 💐 |
 | 16 | `russian` | Many agents, many models: Orca | "matryoshka" / "מטריושקה" | Na zdorovie! Contexto dentro de contexto. 🪆 |
 | 17 | `miserables` | Writing a book | "Les Misérables" / "עלובי החיים" | ~1.500 páginas; o Claude resume em 3 linhas. 📚 |
 | 18 | `haiku` | Poetry: form, sound and image | "haiku" / "הייקו" | Haicai sobre tokens. 🌧️ |
@@ -56,7 +56,7 @@ São palavras normais no meio do texto. Só aparece um pontilhado leve quando o 
 
 ## A tulipa
 
-No finalzinho da página inicial, depois do aviso de rodapé, tem uma 🌷. Clicar nela desbloqueia o ovo da floricultura (`flowers`), o mesmo da palavra "flower shop" na lição Building chatbots. É um segundo caminho para o mesmo ovo.
+Na lição **Workshop: an assistant for a small business** (Linha 2), no fim da primeira frase sobre a "Tulip Haifa", tem uma 🌷. Clicar nela libera o gem da floricultura (`flowers`).
 
 ## O único ovo que funciona digitando
 

@@ -904,3 +904,14 @@ body.sheet-open { overflow: hidden; }
 .egg-pop div { display: grid; gap: 4px; padding: 0; }
 .egg-pop .ep-say { font-size: .95rem; line-height: 1.45; color: var(--ink-2); }
 .egg-pop .iconbtn { position: absolute; top: 10px; inset-inline-end: 8px; margin: 0; }
+
+/* lesson header robot */
+.lesson-hero { display: block; width: 168px; max-width: 46%; height: auto; margin: 4px 0 8px; }
+/* gem card: the fade reaches above the robot */
+.egg-fade { height: 360px; background: linear-gradient(to top, var(--ground) 55%, transparent); }
+
+/* the tulip in the flower shop workshop */
+.egg-spot[data-egg="flowers"] { display: inline-block; font-size: 1.3em; line-height: 1; transition: transform .2s; text-decoration: none; }
+.egg-spot[data-egg="flowers"]:hover { transform: rotate(-10deg) scale(1.2); }
+
+.egg-fade { height: 560px; background: linear-gradient(to top, var(--ground) 62%, transparent); }
