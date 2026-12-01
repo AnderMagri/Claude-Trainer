@@ -46,7 +46,7 @@ São palavras normais no meio do texto. Só aparece um pontilhado leve quando o 
 
 | # | ID | Como achar | Piada |
 |---|---|---|---|
-| 24 | `polyglot` | Lição 1.2 Tokens and the context window: clicar no ciclo de cinco línguas (Internet, pizza, chocolate…) | "Claude is French for Claude. 🇫🇷" |
+| 24 | `polyglot` | Lição 1.2 Tokens and the context window: clicar na frase em cinco línguas "שלום, amigo! C’est la vie: давай pizza, café and chocolate. OK?" | "Claude is French for Claude. 🇫🇷" |
 
 ## O bug de QA
 

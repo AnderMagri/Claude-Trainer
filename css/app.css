@@ -884,5 +884,5 @@ body.sheet-open { overflow: hidden; }
 .sheet { overscroll-behavior: contain; }
 
 /* the five-language quote in the tokens lesson */
-.egg-spot[data-egg="polyglot"] { display: block; padding: 10px 16px; border-inline-start: 3px solid var(--l1); background: var(--l1-soft); border-radius: 0 10px 10px 0; font-style: italic; line-height: 1.7; unicode-bidi: plaintext; }
+.egg-spot[data-egg="polyglot"] { display: block; padding: 10px 16px; border-inline-start: 3px solid var(--l1); background: var(--l1-soft); border-radius: 0 10px 10px 0; font-style: italic; line-height: 1.7; direction: ltr; unicode-bidi: isolate; text-align: left; }
 :root[dir="rtl"] .egg-spot[data-egg="polyglot"] { border-radius: 10px 0 0 10px; }
