@@ -956,6 +956,13 @@
   const eggWord = (q) => { if (/mis[eé]rables|עלובי החיים/i.test((q || '').trim())) eggFound('miserables', { say: t('egg_miserables') }); };
   document.addEventListener('click', (e) => {
     const spot = e.target.closest && e.target.closest('.egg-spot');
+    if (spot && spot.dataset.egg === 'horse') {
+      const blk = spot.closest('.blk') || spot.parentElement;
+      const prev = document.querySelector('.horse-run'); if (prev) prev.remove();
+      blk.insertAdjacentHTML('afterend', '<div class="horse-run" aria-hidden="true"><span class="hurdle" style="left:30%"></span><span class="hurdle" style="left:55%"></span><span class="hurdle" style="left:80%"></span><img class="horse" src="assets/illustrations/horse.webp" alt=""></div>');
+      setTimeout(() => { const h = document.querySelector('.horse-run'); if (h) h.remove(); }, 4200);
+      eggFound('horse', { say: t('egg_horse') }); return;
+    }
     if (spot) { if (spot.dataset.egg === 'qa') spot.classList.add('fixed'); eggFound(spot.dataset.egg, { say: t('egg_' + spot.dataset.egg) }); }
   });
   // Easter egg: tap the cover robot 5 times and it says something (out loud when Claude's voice is available).

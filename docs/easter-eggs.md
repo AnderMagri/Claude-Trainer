@@ -17,7 +17,7 @@ São 23 ovos no total. O contador aparece em **Settings**, numa linha discreta l
 | 2 | `robot` | Página inicial: tocar **5 vezes** no robô da capa (o da caneca) | O robô diz uma de 10 frases, com voz gravada: Liam em inglês, George em hebraico. |
 | 3 | `carlos` | Lição 1.1 (What is an LLM?): no jogo da próxima palavra, clicar em **New sentence** até chegar no Carlos (é a 2ª frase) | Frase do cavalo Carlos; "apples" é a resposta mais provável. |
 | 4 | `winter` | Mesmo jogo, 3ª frase | "Winter is…" (coming 85%, …, a token 1%). |
-| 5 | `horse` | Mesmo jogo, com a frase do Carlos na tela: tocar **3 vezes** na frase | Um cavalo atravessa o exercício pulando 3 obstáculos. "One apple = three jumps." |
+| 5 | `horse` | Lição **Deploying to the internet** (Linha 4): clicar em "show jumping" / "קפיצות ראווה" | O Carlos atravessa a tela pulando 3 obstáculos. "One apple = three jumps." |
 | 6 | `council` | Linha Writing with Claude, lição de estilo e voz: **copiar** o prompt "Just for fun: a royal council" | O ovo conta quando o prompt é copiado. |
 | 7 | `knownothing` | Qualquer pergunta de prática nas lições: **errar a mesma pergunta 3 vezes** | Selo "🐺 You know nothing… yet." |
 | 8 | `bonus` | No fim de um **simulado** (linha do exame): responder à pergunta bônus | "Every answer is right. But nobody will agree with the ending." |
