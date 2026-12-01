@@ -799,3 +799,11 @@ label.btn { cursor: pointer; }
 .market-card { min-height: 152px; padding-block: 0; }
 .market-card .mc-text { padding-block: 18px; }
 @media (max-width: 480px) { .market-card { grid-template-columns: 104px 1fr 36px; } .mc-robot img { width: 122px; } }
+
+/* easter egg: the cover robot talks */
+.robot-say { max-width: 460px; margin: 8px auto 10px; padding: 12px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--rule); box-shadow: var(--shadow); position: relative; animation: rs-in .25s ease-out; }
+.robot-say::before { content: ""; position: absolute; top: -7px; inset-inline-start: 50%; width: 12px; height: 12px; background: var(--surface); border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); transform: rotate(45deg); }
+.robot-say p { margin: 0 0 4px; font-weight: 500; }
+.robot-say .rs-hint { color: var(--ink-3); font-size: .8rem; }
+.robot-say.no-sound .rs-hint { color: var(--ink); font-weight: 600; }
+@keyframes rs-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
