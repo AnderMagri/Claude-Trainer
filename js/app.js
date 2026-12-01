@@ -909,7 +909,7 @@
     en: ['I have been holding this mug for three hours. I do not drink coffee, but I am very committed.', 'Fun fact: I have never spilled a drop. Mostly because the mug is empty.', 'Thumbs up! It is the only gesture I practised.', 'Please do not tell anyone, but I still count tokens on my fingers.', 'Next station: Tokens. Mind the gap between the prompt and the answer.', 'I passed the exam simulation. Twice. The second time on purpose.', 'My favourite drink? Context. Long context, no sugar.', 'Five taps? You are either very curious or very bored. I respect both.', 'A Lannister always pays his debts. I always pay my tokens.', 'Winter is coming. My context window is not.'],
     he: ['אני מחזיק את הספל הזה כבר שלוש שעות. אני לא שותה קפה, אבל אני מאוד מחויב.', 'עובדה מעניינת: אף פעם לא שפכתי טיפה. בעיקר כי הספל ריק.', 'אגודל למעלה! זו התנועה היחידה שתרגלתי.', 'אל תספרו לאף אחד, אבל אני עדיין סופר טוקנים על האצבעות.', 'התחנה הבאה: טוקנים. היזהרו מהרווח בין הפרומפט לתשובה.', 'עברתי את סימולציית המבחן. פעמיים. בפעם השנייה בכוונה.', 'המשקה האהוב עליי? הקשר. הקשר ארוך, בלי סוכר.', 'חמש הקשות? אתם או מאוד סקרנים או מאוד משועממים. אני מכבד את שניהם.', 'לאניסטר תמיד משלם את חובותיו. אני תמיד משלם את הטוקנים שלי.', 'החורף מגיע. חלון ההקשר שלי לא.']
   };
-  let robotTaps = 0, robotT = 0, robotLast = -1;
+  let robotTaps = 0, robotT = 0, robotLast = -1, robotAudio = null;
   document.addEventListener('click', async (e) => {
     const img = e.target.closest && e.target.closest('img.cover');
     if (!img) return;
@@ -922,9 +922,16 @@
     const old = document.querySelector('.robot-say'); if (old) old.remove();
     img.insertAdjacentHTML('afterend', `<div class="robot-say" role="status" dir="auto"><p>${esc(list[k])}</p><small class="rs-hint">${esc(t('robotHint'))}</small></div>`);
     const box = img.nextElementSibling; setTimeout(() => box.remove(), 9000);
+    // Recorded lines (assets/audio/robot/{en|he}-{n}.mp3) play everywhere; Claude's voice is only a fallback.
     let ok = false;
-    if (Ext.tts) { try { stopTTS(); await Ext.tts.speak([{ text: list[k], id: 'robot' }], { language: L }); ok = true; } catch (err) { ok = false; } }
-    if (!ok && box.isConnected) { box.classList.add('no-sound'); $('.rs-hint', box).textContent = t(Ext.tts ? 'robotNoSound' : 'robotNoVoice'); }
+    try {
+      stopTTS();
+      if (robotAudio) robotAudio.pause();
+      robotAudio = new Audio(`assets/audio/robot/${L === 'he' ? 'he' : 'en'}-${k + 1}.mp3`);
+      await robotAudio.play(); ok = true;
+    } catch (err) { ok = false; }
+    if (!ok && Ext.tts) { try { await Ext.tts.speak([{ text: list[k], id: 'robot' }], { language: L }); ok = true; } catch (err) { ok = false; } }
+    if (!ok && box.isConnected) { box.classList.add('no-sound'); $('.rs-hint', box).textContent = t('robotNoSound'); }
   });
   // "Open in Claude" links: copy the prompt first (claude.ai does not always fill it in), then open a new tab.
   document.addEventListener('click', async (e) => {
