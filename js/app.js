@@ -581,7 +581,7 @@
     }));
   }
   const selectedOf = (el) => $$('.opt', el).filter((b) => b.getAttribute('aria-checked') === 'true').map((b) => +b.dataset.j);
-  const WRONGS = {};
+  const WRONGS = {}; let STREAK = 0;
   function mountPracticeQ(el, q, onResult) {
     wireOptions(el, q);
     const btn = $('[data-qcheck]', el);
@@ -591,6 +591,8 @@
       if (!sel.length) { toast(t('pickAnswer')); return; }
       const ok = revealQ(el, q, sel);
       if (onResult) onResult(ok);
+      STREAK = ok ? STREAK + 1 : 0;
+      if (STREAK === 5) eggFound('sharpshooter', { say: t('egg_sharpshooter') });
       if (!ok && (WRONGS[q.id] = (WRONGS[q.id] || 0) + 1) === 3) { // hidden achievement
         eggFound('knownothing');
         $('.fb-slot', el).insertAdjacentHTML('beforeend', `<div class="egg-badge" role="status"><b>🐺 ${esc(t('eggKnowNothing'))}</b><span>${esc(t('eggKnowNothingSub'))}</span></div>`);
@@ -891,20 +893,40 @@
     }
   });
   // Easter eggs: each one found is saved per reader; a card slides up from the bottom the first time.
-  const EGGS = ['stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant'];
-  function eggFound(id) {
+  const EGGS = ['stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant', 'sharpshooter', 'sunset', 'horse', 'miserables', 'french', 'red', 'flowers', 'russian', 'haiku', 'poem', 'boots', 'arya', 'slimane'];
+  // eggFound(id, opts): counts the egg the first time; a joke (opts.say) is shown every time.
+  function eggFound(id, opts) {
+    opts = opts || {};
     if (EGGS.indexOf(id) < 0) return;
     if (!S.eggs) S.eggs = {};
-    if (S.eggs[id]) return;
-    S.eggs[id] = Date.now(); persist({ quiet: true });
+    const isNew = !S.eggs[id];
+    if (!isNew && !opts.say) return;
+    if (isNew) { S.eggs[id] = Date.now(); persist({ quiet: true }); }
     const n = EGGS.filter((k) => S.eggs[k]).length;
     const old = document.querySelector('.egg-pop'); if (old) old.remove();
-    document.body.insertAdjacentHTML('beforeend', `<div class="egg-pop" role="status"><img src="assets/illustrations/robot/egg.webp" alt="" width="96" height="99"><div><b>${esc(t('eggFound'))}</b><span>${esc(t('eggCount', { n, of: EGGS.length }))}</span></div><button type="button" class="iconbtn" aria-label="${esc(t('close'))}">${icon('x')}</button></div>`);
+    const img = opts.img || 'assets/illustrations/robot/egg.webp';
+    const head = isNew ? `<b>${esc(t('eggFound'))}</b>` : '';
+    const say = opts.say ? `<p class="ep-say" dir="auto">${esc(opts.say)}</p>` : '';
+    const count = isNew ? `<span>${esc(t('eggCount', { n, of: EGGS.length }))}</span>` : '';
+    document.body.insertAdjacentHTML('beforeend', `<div class="egg-pop${opts.say ? ' has-say' : ''}" role="status"><img src="${img}" alt="" width="96" height="99"><div>${head}${say}${count}</div><button type="button" class="iconbtn" aria-label="${esc(t('close'))}">${icon('x')}</button></div>`);
     const pop = document.querySelector('.egg-pop');
     const bye = () => { pop.classList.add('out'); setTimeout(() => pop.remove(), 350); };
     pop.querySelector('button').addEventListener('click', bye);
     requestAnimationFrame(() => pop.classList.add('in'));
-    setTimeout(bye, 5500);
+    setTimeout(bye, opts.say ? 9000 : 5500);
+  }
+  // Secret words in the glossary search (Words tab).
+  const EGG_WORDS = [
+    ['miserables', /mis[eé]rables|עלובי החיים/i], ['french', /^(voil[aà]|croissant|c'?est la vie|baguette|וואלה|קרואסון)$/i],
+    ['red', /^(red|אדום)$/i], ['flowers', /^(flowers?|flower shop|פרחים|חנות פרחים)$/i],
+    ['russian', /^(matryoshka|babushka|na zdorovie|מטריושקה|בבושקה|נא זדרוביה)$/i], ['haiku', /^(haiku|הייקו)$/i],
+    ['poem', /^(poem|poetry|שירה)$/i], ['boots', /^(boots|soldiers|מגפיים|חיילים)$/i],
+    ['arya', /^(arya|arya stark|valar morghulis|a girl has no name|אריה סטארק|ואלאר מורגוליס)$/i], ['slimane', /^(slimane|סלימאן)$/i]
+  ];
+  function eggWord(q) {
+    q = (q || '').trim(); if (q.length < 3) return;
+    const hit = EGG_WORDS.find(([, re]) => re.test(q)); if (!hit) return;
+    eggFound(hit[0], { say: t('egg_' + hit[0]) });
   }
   window.CTEgg = eggFound;
   // Easter egg: tap the cover robot 5 times and it says something (out loud when Claude's voice is available).
@@ -1436,7 +1458,7 @@
   }
   MOUNT.glossary = (root) => {
     const s = $('#glSearch', root);
-    s.addEventListener('input', debounce(() => { glQuery = s.value; render({ noScroll: true }); const n = $('#glSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 200));
+    s.addEventListener('input', debounce(() => { glQuery = s.value; eggWord(glQuery); render({ noScroll: true }); const n = $('#glSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 200));
   };
 
   /* --------------------------------------------------------------- PREFS */
@@ -1605,7 +1627,7 @@
       <section class="card" style="display:grid;gap:12px"><b>${esc(t('tourAgain'))}</b><div class="row"><button type="button" class="btn" id="tourBtn">${icon('map')}${esc(t('showTour'))}</button><a class="btn" href="#finish">${icon('award')}${esc(t('seeCompletion'))}</a></div></section>
       <section class="card" style="display:grid;gap:12px;border-color:var(--bad)"><b>${esc(t('resetTitle'))}</b><p class="muted" style="font-size:.94rem">${esc(t('resetD'))}</p><div id="resetZone"><button type="button" class="btn" id="resetBtn" style="color:var(--bad)">${icon('trash')}${esc(t('resetBtn'))}</button></div></section>
       <section class="card secret" id="aboutCard" style="display:grid;gap:8px"><b>${esc(t('aboutTitle'))}</b>${(CT.ui[L].about || CT.ui.en.about).map((p) => `<p class="muted" style="font-size:.94rem">${md(p)}</p>`).join('')}${S.stickers ? `<label class="switch-row"><span>${esc(t('stickersLabel'))}</span><input type="checkbox" role="switch" id="stickerSwitch" checked><span class="switch" aria-hidden="true"></span></label>` : ''}</section>
-      <section class="egg-card"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span><div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
+      <section class="egg-card"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span><small class="egg-hint">${esc(t('eggHint'))}</small><div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
     </div>`;
   }
   MOUNT.prefs = (root) => {
@@ -1624,6 +1646,8 @@
     });
     $$('input[name="theme"]', root).forEach((r) => r.addEventListener('change', () => { S.theme = r.value; persist(); applyTheme(); }));
     $$('input[name="palette"]', root).forEach((r) => r.addEventListener('change', () => { S.palette = r.value; persist(); applyTheme(); }));
+    let sunClicks = 0;
+    $$('input[name="palette"][value="sunset"]', root).forEach((r) => r.closest('label').addEventListener('click', () => { if (++sunClicks > 3) { sunClicks = 0; eggFound('sunset', { say: t('egg_sunset'), img: 'assets/illustrations/robot/medal.webp' }); } }));
     // secret switch: tap the About title 7 times to show or hide the stickers
     let taps = 0, tapT = 0;
     // secret: 7 taps anywhere in the About card turn the stickers on; then a switch appears there to turn them off

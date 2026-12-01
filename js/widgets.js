@@ -793,6 +793,15 @@
       <p class="w-note nw-picks"></p></div></div>`;
   }
   function nextwordMount(el, b, ctx) {
+    let hTaps = 0;
+    el.addEventListener('click', (e) => {
+      if (!e.target.closest('.sentence') || el.dataset.carlos !== '1') return;
+      if (++hTaps < 3) return; hTaps = 0;
+      const prev = el.querySelector('.horse-run'); if (prev) prev.remove();
+      el.querySelector('.w-body').insertAdjacentHTML('afterbegin', '<div class="horse-run" aria-hidden="true"><span class="hurdle" style="left:30%"></span><span class="hurdle" style="left:55%"></span><span class="hurdle" style="left:80%"></span><span class="horse">🐎</span></div>');
+      setTimeout(() => { const h = el.querySelector('.horse-run'); if (h) h.remove(); }, 4200);
+      if (window.CTEgg) window.CTEgg('horse', { say: ctx.L === 'he' ? 'קרלוס קופץ מעל המכשולים! תפוח אחד = שלוש קפיצות. 🍎' : 'Carlos clears every hurdle! One apple = three jumps. 🍎' });
+    });
     const sets = (b.cfg && b.cfg.sets) || [];
     let si = 0; let counts = {};
     const T = $('.nw-t', el);
@@ -805,6 +814,7 @@
     function paint(picked) {
       const s = ctx.tx(sets[si]); const d = dist();
       $('.nw-pre', el).textContent = s.pre;
+      el.dataset.carlos = /Carlos|קרלוס/.test(s.pre) ? '1' : '';
       if (window.CTEgg) { if (/Carlos|קרלוס/.test(s.pre)) window.CTEgg('carlos'); else if (/^(Winter is|החורף)$/.test(s.pre)) window.CTEgg('winter'); }
       $('.blank', el).textContent = picked || '___';
       $('.nw-tv', el).textContent = (+T.value).toFixed(1);
