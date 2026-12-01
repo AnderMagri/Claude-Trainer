@@ -86,6 +86,9 @@ Perto dos feriados aparece, logo abaixo da capa, um cumprimento com o robô. Ele
 
 Imagens: `assets/illustrations/robot/holiday-<chave>.webp`. Enquanto uma imagem não existir, aparece o robô da medalha. Código: `const HOLIDAYS` em `js/app.js`; textos `hol_` em `content/ui.js`.
 
-## Pendente
+## Imagens e som
 
-- Agendado para 2/dez: gerar com o Krea o cavalinho Carlos, o robô com pincel e as 11 imagens dos feriados.
+- Card "Hidden gem found!": `assets/illustrations/robot/gem.webp` (o robô segurando um diamante).
+- Som ao encontrar um gem pela primeira vez: `assets/audio/gem-found.mp3` (um "voilà" curto de acordeão francês, volume 50%).
+- Cavalo do Carlos: `assets/illustrations/horse.webp`. Robô do Sunset: `assets/illustrations/robot/brush.webp`.
+- Feriados: `assets/illustrations/robot/holiday-<chave>.webp`, todos prontos.

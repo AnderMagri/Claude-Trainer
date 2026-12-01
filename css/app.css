@@ -840,10 +840,9 @@ label.btn { cursor: pointer; }
 .egg-pop.has-say div { padding-block: 12px; }
 .egg-hint { flex-basis: 100%; color: var(--ink-3); font-size: .78rem; }
 /* Carlos jumps the hurdles */
-.horse-run { position: relative; height: 56px; margin-bottom: 8px; border-bottom: 2px solid var(--rule); overflow: hidden; }
+.horse-run { position: relative; height: 72px; margin-bottom: 8px; border-bottom: 2px solid var(--rule); overflow: hidden; }
 .horse-run .hurdle { position: absolute; bottom: 0; width: 6px; height: 18px; background: var(--l1); border-radius: 2px; }
-.horse-run .horse { position: absolute; bottom: 0; left: -40px; font-size: 32px; line-height: 1; transform: scaleX(-1); animation: horse-x 3.6s linear forwards, horse-y .6s ease-in-out .7s 3; }
-:root[dir="rtl"] .horse-run .horse { transform: none; }
+.horse-run .horse { position: absolute; bottom: 0; left: -60px; width: 52px; height: auto; animation: horse-x 3.6s linear forwards, horse-y .6s ease-in-out .7s 3; }
 @keyframes horse-x { to { left: 100%; } }
 @keyframes horse-y { 0%, 100% { bottom: 0; } 50% { bottom: 26px; } }
 @media (prefers-reduced-motion: reduce) { .horse-run .horse { animation-duration: .01s; } }

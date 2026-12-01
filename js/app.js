@@ -902,7 +902,10 @@
     if (!S.eggs) S.eggs = {};
     const isNew = !S.eggs[id];
     if (!isNew && !opts.say) return;
-    if (isNew) { S.eggs[id] = Date.now(); persist({ quiet: true }); }
+    if (isNew) {
+      S.eggs[id] = Date.now(); persist({ quiet: true });
+      try { const a = new Audio('assets/audio/gem-found.mp3'); a.volume = 0.5; a.play().catch(() => {}); } catch (e) { /* sound is optional */ }
+    }
     const n = EGGS.filter((k) => S.eggs[k]).length;
     const old = document.querySelector('.egg-pop'); if (old) old.remove();
     const img = opts.img || 'assets/illustrations/robot/gem.webp';
@@ -1673,7 +1676,7 @@
     $$('input[name="theme"]', root).forEach((r) => r.addEventListener('change', () => { S.theme = r.value; persist(); applyTheme(); }));
     $$('input[name="palette"]', root).forEach((r) => r.addEventListener('change', () => { S.palette = r.value; persist(); applyTheme(); }));
     let sunClicks = 0;
-    $$('input[name="palette"][value="sunset"]', root).forEach((r) => r.closest('label').addEventListener('click', () => { if (++sunClicks > 3) { sunClicks = 0; eggFound('sunset', { say: t('egg_sunset'), img: 'assets/illustrations/robot/medal.webp' }); } }));
+    $$('input[name="palette"][value="sunset"]', root).forEach((r) => r.closest('label').addEventListener('click', () => { if (++sunClicks > 3) { sunClicks = 0; eggFound('sunset', { say: t('egg_sunset'), img: 'assets/illustrations/robot/brush.webp' }); } }));
     // secret switch: tap the About title 7 times to show or hide the stickers
     let taps = 0, tapT = 0;
     // secret: 7 taps anywhere in the About card turn the stickers on; then a switch appears there to turn them off
