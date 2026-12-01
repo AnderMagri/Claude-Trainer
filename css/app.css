@@ -895,3 +895,12 @@ body.sheet-open { overflow: hidden; }
 
 /* the polyglot sentence: each Hebrew word keeps left-to-right word order on the line */
 .egg-spot .heb-word { display: inline-block; direction: rtl; }
+
+/* gem card v3: robot standing on top of the card, text uses the whole card */
+.egg-pop { display: block; overflow: visible; padding: 18px 48px 18px 18px; bottom: 96px; }
+:root[dir="rtl"] .egg-pop { padding: 18px 18px 18px 48px; }
+.egg-pop::before { border-radius: 18px 18px 0 0; }
+.egg-pop img { position: absolute; width: 78px; height: auto; bottom: 100%; inset-inline-start: 14px; margin-bottom: -6px; pointer-events: none; }
+.egg-pop div { display: grid; gap: 4px; padding: 0; }
+.egg-pop .ep-say { font-size: .95rem; line-height: 1.45; color: var(--ink-2); }
+.egg-pop .iconbtn { position: absolute; top: 10px; inset-inline-end: 8px; margin: 0; }

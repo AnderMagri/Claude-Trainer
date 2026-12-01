@@ -913,7 +913,7 @@
     document.body.insertAdjacentHTML('beforeend', '<div class="egg-fade" aria-hidden="true"></div>');
     const img = opts.img || 'assets/illustrations/robot/gem.webp';
     // card: "Hidden gem found!" + the gem's short title (its first sentence), nothing else
-    const short = opts.say ? String(opts.say).split(/(?<=[.!?…])\s/)[0] : '';
+    const short = opts.say ? String(opts.say) : '';
     const head = `<b>${esc(t('eggFound'))}</b>`;
     const say = short ? `<p class="ep-say" dir="auto">${esc(short)}</p>` : '';
     const count = '';
