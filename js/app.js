@@ -894,7 +894,7 @@
     }
   });
   // Easter eggs: each one found is saved per reader; a card slides up from the bottom the first time.
-  const EGGS = ['shabbat', 'stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant', 'sharpshooter', 'sunset', 'horse', 'miserables', 'french', 'red', 'flowers', 'russian', 'haiku', 'poem', 'boots', 'arya', 'slimane', 'qa'];
+  const EGGS = ['shabbat', 'stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant', 'sharpshooter', 'sunset', 'horse', 'miserables', 'french', 'red', 'flowers', 'russian', 'haiku', 'poem', 'boots', 'arya', 'slimane', 'qa', 'polyglot'];
   // eggFound(id, opts): counts the egg the first time; a joke (opts.say) is shown every time.
   function eggFound(id, opts) {
     opts = opts || {};
@@ -905,7 +905,7 @@
     if (!isNew && !opts.say) return;
     if (isNew) {
       S.eggs[id] = Date.now(); persist({ quiet: true });
-      try { const a = new Audio('assets/audio/gem-found.mp3'); a.volume = 0.5; a.play().catch(() => {}); } catch (e) { /* sound is optional */ }
+      try { const a = new Audio('assets/audio/gem-found.mp3'); a.volume = 0.2; a.play().catch(() => {}); } catch (e) { /* sound is optional */ }
     }
     const n = EGGS.filter((k) => S.eggs[k]).length;
     const old = document.querySelector('.egg-pop'); if (old) old.remove();
@@ -921,7 +921,6 @@
     const bye = () => { pop.classList.add('out'); if (fade) fade.classList.remove('in'); setTimeout(() => { pop.remove(); if (fade) fade.remove(); }, 350); };
     pop.querySelector('button').addEventListener('click', bye);
     requestAnimationFrame(() => { pop.classList.add('in'); if (fade) fade.classList.add('in'); });
-    setTimeout(bye, opts.say ? 9000 : 5500);
   }
   window.CTEgg = eggFound;
   window.CTEggSay = (k) => t('egg_' + k);
@@ -1017,7 +1016,7 @@
   /* ------------------------------------------------------------- sheets */
   function openSheet(html, mount) {
     const root = $('#sheetRoot');
-    document.body.classList.add('sheet-open'); $$('.egg-pop, .egg-fade').forEach((e) => e.remove());
+    document.body.classList.add('sheet-open');
     root.innerHTML = `<div class="scrim"><div class="sheet" role="dialog" aria-modal="true" dir="${dir()}"><div class="grab"></div>${html}</div></div>`;
     const scrim = $('.scrim', root);
     scrim.addEventListener('click', (e) => { if (e.target === scrim) closeSheet(); });
@@ -1749,8 +1748,7 @@
     render({ keepScroll: cur.view !== 'lesson' });
   }
   $$('.langswitch button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  const hideGem = () => { $$('.egg-pop, .egg-fade').forEach((e) => e.remove()); };
-  window.addEventListener('hashchange', () => { hideGem(); route(); });
+  window.addEventListener('hashchange', route);
   window.addEventListener('pagehide', () => { leaveExam(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } Cloud.flush(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } Cloud.flush(); } });
 
