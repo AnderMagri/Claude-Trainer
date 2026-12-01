@@ -315,6 +315,92 @@ CT.modules.push({
         { id: 'm7-l6-c1', d: 'd6', a: [0], en: { q: 'A 60-person company wants to introduce Claude. What is the best first step?', o: ['A small pilot on one or two workflows, with a baseline and a simple AI policy', 'Give everyone access on Monday with no guidance', 'Ban personal use and do nothing else', 'Wait a year to see what others do'], why: 'A measured pilot with basic rules proves value safely before scaling.' }, he: { q: 'חברה של 60 עובדים רוצה להכניס את Claude. מה הצעד הראשון הכי טוב?', o: ['פיילוט קטן על תהליך אחד או שניים, עם מדידת בסיס ומדיניות AI פשוטה', 'לתת לכולם גישה ביום שני בלי הנחיה', 'לאסור שימוש אישי ולא לעשות שום דבר אחר', 'לחכות שנה ולראות מה אחרים עושים'], why: 'פיילוט מדוד עם כללים בסיסיים מוכיח ערך בבטחה לפני הרחבה.' } },
         { id: 'm7-l6-c2', d: 'd3', a: [2], en: { q: 'After the pilot, managers ask whether AI is worth it. Which evidence is most convincing?', o: ['How many people tried it once', 'How impressive the demos looked', 'Measured time saved and error rates against the baseline, plus cost and user feedback', 'The vendor’s marketing claims'], why: 'Value is shown by comparing measured outcomes with the baseline.' }, he: { q: 'אחרי הפיילוט, מנהלים שואלים אם AI שווה את זה. איזו הוכחה הכי משכנעת?', o: ['כמה אנשים ניסו פעם אחת', 'כמה מרשימות היו ההדגמות', 'זמן שנחסך ושיעור טעויות שנמדדו מול מצב הבסיס, ועוד עלות ומשוב משתמשים', 'טענות השיווק של הספק'], why: 'ערך מוכיחים כשמשווים תוצאות מדודות למצב הבסיס.' } }
       ]
+    },
+    {
+      id: 'm7-l8', minutes: 14, domains: ['d3', 'd2', 'd5'],
+      title: { en: 'Case study: how this course was made with Claude', he: 'מקרה בוחן: איך הקורס הזה נבנה עם Claude' },
+      tldr: {
+        en: 'One person and Claude built this whole course: the plan, the lessons in two languages, the interactive exercises, the images, the voices and a monthly update. Here is the real process, step by step, and what it teaches about working with AI.',
+        he: 'אדם אחד ו-Claude בנו את כל הקורס הזה: התכנון, השיעורים בשתי שפות, התרגילים האינטראקטיביים, התמונות, הקולות ועדכון חודשי. הנה התהליך האמיתי, צעד אחרי צעד, ומה הוא מלמד על עבודה עם AI.'
+      },
+      goals: {
+        en: ['See a real project built with Claude from idea to published app', 'Know which tools did which job', 'Copy the habits that made it work'],
+        he: ['לראות פרויקט אמיתי שנבנה עם Claude מרעיון ועד אפליקציה מפורסמת', 'לדעת איזה כלי עשה איזו עבודה', 'לאמץ את ההרגלים שגרמו לזה לעבוד']
+      },
+      terms: [['Brief', 'תדריך: תיאור קצר של מה בונים, למי ולמה.'], ['Iteration', 'סבב שיפור: בונים, בודקים, מתקנים, וחוזר חלילה.'], ['Version', 'גרסה: כל פרסום חדש של האפליקציה באותו קישור.']],
+      blocks: [
+        { t: 'p', en: 'You are using the result right now. This course is a Claude **Artifact**: a small web app that lives at one link. It was not written by a team of developers. One person described what they wanted, and Claude, working in **Claude Code**, did most of the building. The person decided, tested and corrected. Here is how it went.', he: 'אתם משתמשים בתוצאה עכשיו. הקורס הזה הוא **Artifact** של Claude: אפליקציית רשת קטנה שחיה בקישור אחד. הוא לא נכתב על ידי צוות מפתחים. אדם אחד תיאר מה הוא רוצה, ו-Claude, שעבד ב-**Claude Code**, עשה את רוב הבנייה. האדם החליט, בדק ותיקן. כך זה היה.' },
+        { t: 'flow', en: { title: 'From idea to published course', steps: [
+          { t: '1 · The brief', d: 'A few paragraphs: a bilingual course (English and simple Hebrew) for people who never used AI, up to building real tools for businesses and preparing for the certification exam.', ic: 'note' },
+          { t: '2 · The plan', d: 'Claude proposed a structure: lines of a metro map, each line a topic, each station a short lesson with a quiz. The author approved, changed the order, added lines.', ic: 'map' },
+          { t: '3 · The workspace', d: 'A GitHub repository and a Claude Code session in the cloud. Every change was saved as a commit, so nothing was ever lost.', ic: 'branch' },
+          { t: '4 · The app', d: 'Claude wrote the engine (pages, progress, notebook, quizzes, exam) and kept the lessons as data files, one per line, with English and Hebrew side by side.', ic: 'code' },
+          { t: '5 · Checking', d: 'Scripts check every lesson after every change: both languages present, no broken links, no missing quiz answers. A headless browser takes screenshots in light, dark, English and Hebrew.', ic: 'check' },
+          { t: '6 · Publishing', d: 'The app is published as an Artifact. Each publish makes a new version at the same link, so readers always see the latest.', ic: 'rocket' }
+        ] }, he: { title: 'מרעיון ועד קורס מפורסם', steps: [
+          { t: '1 · התדריך', d: 'כמה פסקאות: קורס דו-לשוני (אנגלית ועברית פשוטה) לאנשים שמעולם לא השתמשו ב-AI, עד בניית כלים אמיתיים לעסקים והכנה למבחן ההסמכה.', ic: 'note' },
+          { t: '2 · התכנון', d: 'Claude הציע מבנה: קווים של מפת רכבת תחתית, כל קו נושא, כל תחנה שיעור קצר עם בוחן. המחבר אישר, שינה את הסדר והוסיף קווים.', ic: 'map' },
+          { t: '3 · סביבת העבודה', d: 'מאגר ב-GitHub וסשן של Claude Code בענן. כל שינוי נשמר כ-commit, כך ששום דבר לא אבד אף פעם.', ic: 'branch' },
+          { t: '4 · האפליקציה', d: 'Claude כתב את המנוע (עמודים, התקדמות, מחברת, בחנים, מבחן) ושמר את השיעורים כקובצי נתונים, אחד לכל קו, עם אנגלית ועברית זו לצד זו.', ic: 'code' },
+          { t: '5 · בדיקות', d: 'סקריפטים בודקים כל שיעור אחרי כל שינוי: שתי השפות קיימות, אין קישורים שבורים, אין בחנים בלי תשובה. דפדפן אוטומטי מצלם מסכים במצב בהיר וכהה, באנגלית ובעברית.', ic: 'check' },
+          { t: '6 · פרסום', d: 'האפליקציה מתפרסמת כ-Artifact. כל פרסום יוצר גרסה חדשה באותו קישור, כך שהקוראים תמיד רואים את האחרונה.', ic: 'rocket' }
+        ] } },
+        { t: 'h', en: 'Who did what', he: 'מי עשה מה' },
+        { t: 'table', en: { head: ['Job', 'Tool', 'What the person did'], rows: [
+          ['Writing lessons and code', '**Claude Code** (in the cloud, connected to GitHub)', 'Asked for changes in plain words, read the result, asked again'],
+          ['The app itself', '**Claude Artifacts**', 'Shared the link with testers as commenters'],
+          ['“Ask Claude” and read-aloud inside the course', 'Artifact abilities: Claude answers and Claude’s voice, on the reader’s own account', 'Tested them inside Claude'],
+          ['Cover and robot illustrations', '**Krea** with an image model, using the cover robot as a reference', 'Picked the style, rejected the ones that looked “too AI”'],
+          ['Recorded voice lines', '**Krea** with ElevenLabs voices (a music tool was tried first and dropped: hard to understand)', 'Listened and chose the voices'],
+          ['AI market data', 'Benchmark pages from Artificial Analysis', 'Decided which tools count as main players'],
+          ['Monthly update', 'A **scheduled task** that runs Claude once a month', 'Reads the summary of what changed']
+        ] }, he: { head: ['עבודה', 'כלי', 'מה האדם עשה'], rows: [
+          ['כתיבת שיעורים וקוד', '**Claude Code** (בענן, מחובר ל-GitHub)', 'ביקש שינויים במילים פשוטות, קרא את התוצאה, ביקש שוב'],
+          ['האפליקציה עצמה', '**Claude Artifacts**', 'שיתף את הקישור עם בודקים כמגיבים'],
+          ['"לשאול את Claude" והקראה בתוך הקורס', 'יכולות של Artifact: תשובות של Claude והקול של Claude, בחשבון של הקורא', 'בדק אותן בתוך Claude'],
+          ['השער ואיורי הרובוט', '**Krea** עם מודל תמונות, עם רובוט השער כדוגמה', 'בחר את הסגנון, פסל את אלה שנראו "יותר מדי AI"'],
+          ['משפטים מוקלטים', '**Krea** עם קולות של ElevenLabs (קודם נוסה כלי מוזיקה ונפסל: קשה להבין)', 'הקשיב ובחר את הקולות'],
+          ['נתוני שוק ה-AI', 'עמודי השוואה של Artificial Analysis', 'החליט אילו כלים נחשבים לשחקנים הראשיים'],
+          ['עדכון חודשי', '**משימה מתוזמנת** שמפעילה את Claude פעם בחודש', 'קורא את הסיכום של מה שהשתנה']
+        ] } },
+        { t: 'h', en: 'What a normal working session looked like', he: 'איך נראה סבב עבודה רגיל' },
+        { t: 'steps', en: [
+          '**Ask in plain words**, often from the phone: “The quiz button is huge, make it a small card with an arrow.”',
+          '**Claude finds the cause**, not just the symptom (here: an arrow icon with no size), fixes it, and checks with a screenshot.',
+          '**Claude runs the checks** and commits the change to Git with a clear message.',
+          '**Claude publishes** a new version of the Artifact.',
+          '**The person opens it**, tries it, and answers: “good”, or “not like this, like that”.'
+        ], he: [
+          '**מבקשים במילים פשוטות**, הרבה פעמים מהטלפון: "כפתור הבוחן ענק, תהפוך אותו לכרטיס קטן עם חץ."',
+          '**Claude מוצא את הסיבה**, לא רק את הסימפטום (כאן: אייקון חץ בלי גודל), מתקן ובודק עם צילום מסך.',
+          '**Claude מריץ את הבדיקות** ושומר את השינוי ב-Git עם הודעה ברורה.',
+          '**Claude מפרסם** גרסה חדשה של ה-Artifact.',
+          '**האדם פותח**, מנסה ועונה: "טוב", או "לא ככה, ככה".'
+        ] },
+        { t: 'p', en: 'This loop ran dozens of times: the course went through about seventy published versions. Most changes were small. Some were big: a whole new line about writing, deeper beginner explanations in technical lessons, a redesign of the settings page.', he: 'הסבב הזה רץ עשרות פעמים: הקורס עבר בערך שבעים גרסאות מפורסמות. רוב השינויים היו קטנים. חלקם גדולים: קו שלם חדש על כתיבה, הסברים עמוקים יותר למתחילים בשיעורים הטכניים, עיצוב מחדש של עמוד ההגדרות.' },
+        { t: 'h', en: 'What it teaches', he: 'מה זה מלמד' },
+        { t: 'list', en: [
+          '**The person owns the decisions.** Claude proposed; the author chose. Taste, priorities and “this feels wrong” stayed human.',
+          '**Feedback beats perfect prompts.** Short, honest reactions (“too long”, “the Hebrew is bad”, “I don’t like this style”) moved the work faster than long instructions.',
+          '**Save everything.** Git meant every step could be undone. Nothing was lost, even after a bad idea.',
+          '**Check automatically.** Scripts and screenshots caught mistakes before readers did.',
+          '**Facts need sources and dates.** Model names, prices and benchmarks change, so they carry a date and are refreshed every month.',
+          '**Know when a tool is wrong for the job.** The first voice tool sounded bad, so it was replaced. Trying is cheap; keeping a bad result is expensive.'
+        ], he: [
+          '**ההחלטות שייכות לאדם.** Claude הציע; המחבר בחר. טעם, סדרי עדיפויות ו"זה מרגיש לא נכון" נשארו אנושיים.',
+          '**משוב חשוב יותר מפרומפט מושלם.** תגובות קצרות וכנות ("ארוך מדי", "העברית לא טובה", "לא אוהב את הסגנון") קידמו את העבודה מהר יותר מהוראות ארוכות.',
+          '**שומרים הכול.** בזכות Git אפשר היה לבטל כל צעד. שום דבר לא אבד, גם אחרי רעיון רע.',
+          '**בודקים אוטומטית.** סקריפטים וצילומי מסך תפסו טעויות לפני שהקוראים ראו אותן.',
+          '**עובדות צריכות מקור ותאריך.** שמות מודלים, מחירים ובנצ׳מרקים משתנים, ולכן הם מסומנים בתאריך ומתעדכנים כל חודש.',
+          '**יודעים מתי כלי לא מתאים.** כלי הקול הראשון נשמע רע, אז הוחלף. לנסות זה זול; להשאיר תוצאה גרועה זה יקר.'
+        ] },
+        { t: 'key', en: { title: 'You can build something like this', body: 'You do not need to be a developer. You need a clear idea, the patience to look at every result, and the habit of saying exactly what is wrong. Start small: one page, one lesson, one tool. Then improve it one step at a time.' }, he: { title: 'גם אתם יכולים לבנות משהו כזה', body: 'לא צריך להיות מפתחים. צריך רעיון ברור, סבלנות להסתכל על כל תוצאה, והרגל להגיד בדיוק מה לא בסדר. מתחילים בקטן: עמוד אחד, שיעור אחד, כלי אחד. ואז משפרים צעד אחרי צעד.' } },
+        { t: 'callout', kind: 'note', en: 'P.S. Not every request during the build was strictly educational. Some of them are still hiding somewhere in this course. We are not saying where. 🥚', he: 'נ.ב. לא כל בקשה בזמן הבנייה הייתה חינוכית לגמרי. חלק מהן עדיין מתחבאות איפשהו בקורס. לא נגלה איפה. 🥚' }
+      ],
+      check: [
+        { id: 'm7-l8-c1', d: 'd3', a: [1], en: { q: 'In the story of this course, what was the person’s main job?', o: ['Writing all the code by hand', 'Deciding, testing every result and giving clear feedback', 'Nothing: Claude did everything alone', 'Only choosing the colours'], why: 'Claude did most of the building, but the person owned the decisions and checked every result. That split is what makes AI projects work.' }, he: { q: 'בסיפור של הקורס הזה, מה הייתה העבודה העיקרית של האדם?', o: ['לכתוב את כל הקוד ביד', 'להחליט, לבדוק כל תוצאה ולתת משוב ברור', 'כלום: Claude עשה הכול לבד', 'רק לבחור את הצבעים'], why: 'Claude עשה את רוב הבנייה, אבל ההחלטות והבדיקה של כל תוצאה היו של האדם. החלוקה הזאת היא מה שגורם לפרויקטים עם AI לעבוד.' } },
+        { id: 'm7-l8-c2', d: 'd2', a: [2], en: { q: 'Why does the course show a date next to model names, prices and benchmark scores?', o: ['To look more professional', 'Because the law requires it', 'Because those facts change often, so readers know how fresh they are', 'Because Claude cannot write without dates'], why: 'Fast-changing facts need a source and a date, and a plan to refresh them. Here a monthly scheduled task does that.' }, he: { q: 'למה הקורס מציג תאריך ליד שמות מודלים, מחירים וציוני בנצ׳מרק?', o: ['כדי להיראות מקצועי יותר', 'כי החוק מחייב', 'כי העובדות האלה משתנות הרבה, וכך הקוראים יודעים כמה הן עדכניות', 'כי Claude לא יכול לכתוב בלי תאריכים'], why: 'עובדות שמשתנות מהר צריכות מקור ותאריך, ותוכנית לרענן אותן. כאן עושה את זה משימה מתוזמנת חודשית.' } }
+      ]
     }
   ]
 });
