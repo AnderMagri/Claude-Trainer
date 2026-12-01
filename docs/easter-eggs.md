@@ -1,6 +1,6 @@
 # Claude Trainer: lista secreta de easter eggs
 
-São 22 ovos no total. O contador aparece em **Settings**, numa linha discreta logo abaixo do card **About**.
+São 23 ovos no total. O contador aparece em **Settings**, numa linha discreta logo abaixo do card **About**.
 
 - Cada ovo é contado uma vez só e fica salvo para cada leitor.
 - Quando alguém encontra um ovo pela primeira vez, sobe da parte de baixo da tela um card com o robô segurando um ovo e a mensagem **"Easter egg found!"**.
@@ -39,6 +39,12 @@ São palavras normais no meio do texto. Só aparece um pontilhado leve quando o 
 | 19 | `poem` | Poetry | "poem" / "שיר" | Poema "Roses are red" sobre prompts. 🌹 |
 | 20 | `boots` | Poetry | "marching boots" / "מגפיים צועדים" | Poema que termina com "o som das botas dos meus soldados". 🥾 |
 | 21 | `slimane` | Working as a professional writer | "the slow ballads" / "הבלדות האיטיות" | "Pelo menos eu não sou chato como o Slimane." 🎤 |
+
+## A tulipa
+
+| # | ID | Como achar | Piada |
+|---|---|---|---|
+| 22 | `tulip` | Página inicial, **no finalzinho**, depois do aviso de rodapé: clicar na 🌷 | "A red tulip, just for you. Tulip Haifa says: this one is free, and no refunds." |
 
 ## O único ovo que funciona digitando
 

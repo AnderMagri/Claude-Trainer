@@ -405,6 +405,7 @@
         <a class="card tile" href="#exam">${icon('target')}<b class="tnum">${(CT.exam || []).length}</b><span class="muted">${esc(t('tileExam'))}</span></a>
       </div>
       <p class="foot">${md(t('disclaimer'))}</p>
+      <button type="button" class="tulip" aria-label="🌷" onclick="window.CTEgg&&CTEgg('tulip',{say:CTEggSay('tulip')})">🌷</button>
     </div>`;
   }
 
@@ -893,7 +894,7 @@
     }
   });
   // Easter eggs: each one found is saved per reader; a card slides up from the bottom the first time.
-  const EGGS = ['shabbat', 'stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant', 'sharpshooter', 'sunset', 'horse', 'miserables', 'french', 'red', 'flowers', 'russian', 'haiku', 'poem', 'boots', 'arya', 'slimane'];
+  const EGGS = ['shabbat', 'stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant', 'sharpshooter', 'sunset', 'horse', 'miserables', 'french', 'red', 'flowers', 'russian', 'haiku', 'poem', 'boots', 'arya', 'slimane', 'tulip'];
   // eggFound(id, opts): counts the egg the first time; a joke (opts.say) is shown every time.
   function eggFound(id, opts) {
     opts = opts || {};
@@ -916,6 +917,7 @@
     setTimeout(bye, opts.say ? 9000 : 5500);
   }
   window.CTEgg = eggFound;
+  window.CTEggSay = (k) => t('egg_' + k);
   setTimeout(() => { if (today().getDay() === 5) eggFound('shabbat', { say: t('hol_shabbat'), img: 'assets/illustrations/robot/holiday-shabbat.webp' }); }, 2500);
   // Jewish holidays: a greeting on the home page, from a day or two before. Uses the browser's Hebrew calendar.
   const today = () => (window.CT_TEST_DATE ? new Date(window.CT_TEST_DATE) : new Date());

@@ -857,3 +857,7 @@ label.btn { cursor: pointer; }
 :root[dir="rtl"] .holiday { padding: 0 0 0 16px; }
 .holiday img { display: block; width: 96px; height: auto; }
 .holiday p { margin: 0; padding-block: 14px; align-self: center; font-family: var(--f-display); font-size: 1.1rem; font-weight: 600; }
+
+/* the red tulip at the very bottom of the home page */
+.tulip { display: block; margin: 28px auto 8px; padding: 6px; border: 0; background: none; font-size: 22px; line-height: 1; cursor: pointer; opacity: .55; transition: opacity .2s, transform .2s; }
+.tulip:hover { opacity: 1; transform: rotate(-8deg) scale(1.15); }
