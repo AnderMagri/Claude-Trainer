@@ -916,6 +916,7 @@
     setTimeout(bye, opts.say ? 9000 : 5500);
   }
   window.CTEgg = eggFound;
+  const eggWord = (q) => { if (/mis[eé]rables|עלובי החיים/i.test((q || '').trim())) eggFound('miserables', { say: t('egg_miserables') }); };
   document.addEventListener('click', (e) => {
     const spot = e.target.closest && e.target.closest('.egg-spot');
     if (spot) eggFound(spot.dataset.egg, { say: t('egg_' + spot.dataset.egg) });
@@ -1449,7 +1450,7 @@
   }
   MOUNT.glossary = (root) => {
     const s = $('#glSearch', root);
-    s.addEventListener('input', debounce(() => { glQuery = s.value; render({ noScroll: true }); const n = $('#glSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 200));
+    s.addEventListener('input', debounce(() => { glQuery = s.value; eggWord(glQuery); render({ noScroll: true }); const n = $('#glSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 200));
   };
 
   /* --------------------------------------------------------------- PREFS */
@@ -1618,7 +1619,7 @@
       <section class="card" style="display:grid;gap:12px"><b>${esc(t('tourAgain'))}</b><div class="row"><button type="button" class="btn" id="tourBtn">${icon('map')}${esc(t('showTour'))}</button><a class="btn" href="#finish">${icon('award')}${esc(t('seeCompletion'))}</a></div></section>
       <section class="card" style="display:grid;gap:12px;border-color:var(--bad)"><b>${esc(t('resetTitle'))}</b><p class="muted" style="font-size:.94rem">${esc(t('resetD'))}</p><div id="resetZone"><button type="button" class="btn" id="resetBtn" style="color:var(--bad)">${icon('trash')}${esc(t('resetBtn'))}</button></div></section>
       <section class="card secret" id="aboutCard" style="display:grid;gap:8px"><b>${esc(t('aboutTitle'))}</b>${(CT.ui[L].about || CT.ui.en.about).map((p) => `<p class="muted" style="font-size:.94rem">${md(p)}</p>`).join('')}${S.stickers ? `<label class="switch-row"><span>${esc(t('stickersLabel'))}</span><input type="checkbox" role="switch" id="stickerSwitch" checked><span class="switch" aria-hidden="true"></span></label>` : ''}</section>
-      <section class="egg-card"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span><div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
+      <section class="egg-card"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span>${EGGS.filter((k) => S.eggs && S.eggs[k]).length >= 10 && !(S.eggs && S.eggs.miserables) ? `<small class="egg-hint">${esc(t('eggHint'))}</small>` : ''}<div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
     </div>`;
   }
   MOUNT.prefs = (root) => {
