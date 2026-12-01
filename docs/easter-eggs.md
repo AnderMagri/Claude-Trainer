@@ -62,7 +62,7 @@ No finalzinho da página inicial, depois do aviso de rodapé, tem uma 🌷. Clic
 
 - **Les Misérables** (`miserables`) também é encontrado digitando "misérables", "miserables" ou "עלובי החיים" na busca da aba **Words**.
 - **Dica**: aparece desde o começo, e some quando esse gem é encontrado. Ela fica embaixo do About:
-  - "Psst… the Words search has read a very long French novel. Ask it about the miserable ones."
+  - "Psst… the Words search has read a very long French novel."
 
 ## Onde fica no código
 
