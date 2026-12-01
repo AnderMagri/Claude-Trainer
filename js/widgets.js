@@ -18,7 +18,7 @@
       tlow: 'Low randomness: the model almost always picks the most likely word. Good for facts and code.', thigh: 'High randomness: less likely words get a real chance. More variety, more risk of nonsense.', tmid: 'Medium randomness: usually the top word, sometimes a surprise.',
       tokenizer: 'Token counter', yourText: 'Type or paste any text', chars: 'characters', words: 'words', tokens: 'tokens (approx.)', ofWindow: 'of a 1M-token context window', tokNote: 'This is an estimate for learning. Real tokenizers split text a little differently. Hebrew and other non-English text usually needs more tokens per word.',
       promptbuilder: 'Prompt builder', ingredients: 'Add ingredients to the prompt', yourPrompt: 'Your prompt', quality: 'Prompt strength', copy: 'Copy', openClaude: 'Test in Claude', askHere: 'Ask Claude here', missing: 'Try adding', allIn: 'All ingredients in. This is a strong prompt.',
-      chat: 'Practice with Claude', send: 'Send', thinking: 'Claude is thinking…', liveOff: 'Live answers work when this page is opened inside Claude (claude.ai). Here is a sample answer, and a button to try it in Claude.', liveOn: 'Live: answers come from Claude, using your own Claude account.', placeholder: 'Write your message…', clear: 'Clear chat', errRate: 'Too many requests right now. Wait a moment and try again.', errNo: 'Live answers are turned off for this page. You can still try the prompt in Claude.',
+      chat: 'Practice with Claude', send: 'Send', thinking: 'Claude is thinking…', liveOff: 'Live answers work when this page is opened inside Claude (claude.ai). Here is a sample answer. Use “Ask Claude here” to ask about it.', liveOn: 'Live: answers come from Claude, using your own Claude account.', placeholder: 'Write your message…', clear: 'Clear chat', errRate: 'Too many requests right now. Wait a moment and try again.', errNo: 'Live answers are turned off for this page. You can still try the prompt in Claude.',
       mcp: 'MCP setup builder', pickServers: 'Pick what Claude should connect to', config: 'Config file (example)', host: 'Claude app (host)', client: 'MCP client', mcpNote: 'Example settings for learning. Check each server\'s own docs for exact values.',
       agentloop: 'Watch an agent work', nextStep: 'Next step', restart: 'Start over', loopDone: 'Task finished. Notice how Claude checked its own work before saying it was done.',
       apibuilder: 'API request builder', model: 'Model', system: 'System prompt', message: 'User message', maxTokens: 'max_tokens', sendSim: 'Send (simulated)', response: 'Response', cost: 'Cost of this call', apiNote: 'Simulated. A real call needs an API key and should run on a server, never in the browser.',
@@ -38,7 +38,7 @@
       tlow: 'אקראיות נמוכה: המודל כמעט תמיד בוחר את המילה הכי סבירה. טוב לעובדות ולקוד.', thigh: 'אקראיות גבוהה: גם מילים פחות סבירות נבחרות. יותר גיוון, אבל גם יותר סיכוי לשטויות.', tmid: 'אקראיות בינונית: לרוב המילה הראשונה, לפעמים הפתעה.',
       tokenizer: 'מונה טוקנים', yourText: 'כתבו או הדביקו טקסט', chars: 'תווים', words: 'מילים', tokens: 'טוקנים (הערכה)', ofWindow: 'מחלון הקשר של מיליון טוקנים', tokNote: 'זו הערכה ללימוד בלבד. המודל האמיתי מחלק קצת אחרת. בעברית בדרך כלל יש יותר טוקנים לכל מילה מאשר באנגלית.',
       promptbuilder: 'בונה הפרומפטים', ingredients: 'הוסיפו רכיבים לפרומפט', yourPrompt: 'הפרומפט שלכם', quality: 'חוזק הפרומפט', copy: 'העתק', openClaude: 'נסו ב-Claude', askHere: 'שאל את Claude כאן', missing: 'כדאי להוסיף', allIn: 'כל הרכיבים בפנים. זה פרומפט חזק.',
-      chat: 'מתרגלים עם Claude', send: 'שלח', thinking: 'Claude חושב…', liveOff: 'תשובות חיות עובדות כשהעמוד פתוח בתוך Claude ‏(claude.ai). הנה תשובה לדוגמה, וכפתור לנסות ב-Claude.', liveOn: 'חי: התשובות מגיעות מ-Claude, דרך החשבון שלכם.', placeholder: 'כתבו הודעה…', clear: 'נקה שיחה', errRate: 'יותר מדי בקשות כרגע. חכו רגע ונסו שוב.', errNo: 'תשובות חיות כבויות בעמוד הזה. אפשר עדיין לנסות את הפרומפט ב-Claude.',
+      chat: 'מתרגלים עם Claude', send: 'שלח', thinking: 'Claude חושב…', liveOff: 'תשובות חיות עובדות כשהעמוד פתוח בתוך Claude ‏(claude.ai). הנה תשובה לדוגמה. אפשר לשאול עליה ב„לשאול את Claude כאן”.', liveOn: 'חי: התשובות מגיעות מ-Claude, דרך החשבון שלכם.', placeholder: 'כתבו הודעה…', clear: 'נקה שיחה', errRate: 'יותר מדי בקשות כרגע. חכו רגע ונסו שוב.', errNo: 'תשובות חיות כבויות בעמוד הזה. אפשר עדיין לנסות את הפרומפט ב-Claude.',
       mcp: 'בונה הגדרות MCP', pickServers: 'בחרו למה Claude יתחבר', config: 'קובץ הגדרות (דוגמה)', host: 'אפליקציית Claude ‏(Host)', client: 'לקוח MCP', mcpNote: 'הגדרות לדוגמה, לצורך לימוד. את הערכים המדויקים בודקים בתיעוד של כל שרת.',
       agentloop: 'צפו בסוכן עובד', nextStep: 'הצעד הבא', restart: 'מההתחלה', loopDone: 'המשימה הסתיימה. שימו לב: Claude בדק את העבודה של עצמו לפני שאמר "סיימתי".',
       apibuilder: 'בונה בקשת API', model: 'מודל', system: 'הנחיית מערכת (System prompt)', message: 'הודעת המשתמש', maxTokens: 'max_tokens', sendSim: 'שלח (סימולציה)', response: 'תשובה', cost: 'עלות הקריאה', apiNote: 'סימולציה. קריאה אמיתית צריכה מפתח API, וצריכה לרוץ על שרת — אף פעם לא בדפדפן.',
@@ -873,7 +873,7 @@
       <span class="eyebrow">${esc(ws(ctx, 'yourPrompt'))}</span>
       <div class="assembled pb-out" dir="auto"></div>
       <div class="meter"><div class="spread"><span>${esc(ws(ctx, 'quality'))}</span><b class="tnum pb-q"></b></div><div class="bar"><i class="pb-bar"></i></div><span class="w-note pb-miss"></span></div>
-      <div class="row"><button type="button" class="btn small pb-copy">${icon('copy')}${esc(ws(ctx, 'copy'))}</button><a class="btn small pb-open" target="_blank" rel="noopener">${icon('external')}${esc(ws(ctx, 'openClaude'))}</a><button type="button" class="btn small primary pb-ask" hidden>${icon('chat')}${esc(ws(ctx, 'askHere'))}</button></div>
+      <div class="row"><button type="button" class="btn small pb-copy">${icon('copy')}${esc(ws(ctx, 'copy'))}</button><button type="button" class="btn small primary pb-ask">${icon('chat')}${esc(ws(ctx, 'askHere'))}</button></div>
       <div class="pb-ans" hidden></div></div></div>`;
   }
   function promptbuilderMount(el, b, ctx) {
@@ -893,22 +893,10 @@
       $('.pb-bar', el).style.background = q >= 85 ? 'var(--good)' : q >= 50 ? 'var(--warn)' : 'var(--bad)';
       const miss = parts.filter((p, i) => !p.always && !on.has(i)).map((p) => ctx.tx(p.label));
       $('.pb-miss', el).textContent = miss.length ? ws(ctx, 'missing') + ': ' + miss.join(', ') : ws(ctx, 'allIn');
-      $('.pb-open', el).href = 'https://claude.ai/new?q=' + encodeURIComponent(text());
     }
     $$('.pb-t button', el).forEach((bt) => bt.addEventListener('click', () => { const i = +bt.dataset.i; if (parts[i].always) return; if (on.has(i)) on.delete(i); else on.add(i); paint(); }));
     $('.pb-copy', el).addEventListener('click', async () => { const ok = await ctx.copyText(text()); ctx.toast(ok ? ctx.t('copied') : ctx.t('copyFailed')); });
-    const ask = $('.pb-ask', el); const ans = $('.pb-ans', el);
-    const showAsk = () => { ask.hidden = !ctx.Ext.sample; };
-    showAsk(); setTimeout(showAsk, 1500); setTimeout(showAsk, 5000);
-    ask.addEventListener('click', async () => {
-      if (!ctx.Ext.sample) return;
-      ans.hidden = false; ans.innerHTML = `<div class="msg a thinking">${esc(ws(ctx, 'thinking'))}</div>`;
-      const bubble = $('.msg', ans);
-      try {
-        const r = await ctx.Ext.sample(text() + (ctx.L === 'he' ? '\n\n(ענה בעברית, בקצרה.)' : '\n\n(Keep the answer short.)'), { modelTier: 'quick', cache: false, onText: ({ text: tt }) => { bubble.classList.remove('thinking'); bubble.textContent = tt; } });
-        bubble.classList.remove('thinking'); bubble.textContent = r.text;
-      } catch (e) { bubble.classList.remove('thinking'); bubble.textContent = e && e.code === 'rate_limited' ? ws(ctx, 'errRate') : ws(ctx, 'errNo'); if (e && e.code === 'not_granted') { ask.hidden = true; } }
-    });
+    $('.pb-ask', el).addEventListener('click', () => ctx.openAsk(text()));
     paint();
   }
 
@@ -919,14 +907,14 @@
       <p class="w-note ch-status"></p>
       <div class="chatlog" aria-live="polite"></div>
       <form class="chat-form"><label class="sr">${esc(ws(ctx, 'placeholder'))}</label><textarea class="ch-in" dir="auto" placeholder="${esc(ws(ctx, 'placeholder'))}" style="min-height:76px">${esc(ctx.tx(cfg.starter) || '')}</textarea>
-      <div class="row"><button type="button" class="btn primary ch-copy">${icon('copy')}${esc(ws(ctx, 'copy'))}</button><a class="btn ch-open" target="_blank" rel="noopener">${icon('external')}${esc(ws(ctx, 'openClaude'))}</a></div></form></div></div>`;
+      <div class="row"><button type="button" class="btn primary ch-copy">${icon('copy')}${esc(ws(ctx, 'copy'))}</button><button type="button" class="btn ch-ask">${icon('chat')}${esc(ws(ctx, 'askHere'))}</button></div></form></div></div>`;
   }
   function chatMount(el, b, ctx) {
     const cfg = b.cfg || {}; const log = $('.chatlog', el); const ta = $('.ch-in', el); const msgs = [];
-    const open = $('.ch-open', el);
     let last = '';
-    const upd = () => { open.href = 'https://claude.ai/new?q=' + encodeURIComponent(ta.value || last || ctx.tx(cfg.starter) || ''); $('.ch-status', el).textContent = ctx.Ext.sample ? ws(ctx, 'liveOn') : ws(ctx, 'liveOff'); };
+    const upd = () => { $('.ch-status', el).textContent = ctx.Ext.sample ? ws(ctx, 'liveOn') : ws(ctx, 'liveOff'); };
     ta.addEventListener('input', upd); upd(); setTimeout(upd, 1500); setTimeout(upd, 5000);
+    $('.ch-ask', el).addEventListener('click', () => ctx.openAsk(ta.value || last || ctx.tx(cfg.starter) || ''));
     $('.ch-copy', el).addEventListener('click', async () => { const ok = await ctx.copyText(ta.value || ctx.tx(cfg.starter) || ''); ctx.toast(ok ? ctx.t('copied') : ctx.t('copyFailed')); });
     const add = (cls, text) => { const d = document.createElement('div'); d.className = 'msg ' + cls; d.setAttribute('dir', 'auto'); d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
     $('.ch-clear', el).addEventListener('click', () => { msgs.length = 0; log.innerHTML = ''; });

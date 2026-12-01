@@ -610,7 +610,7 @@
 
   /* -------------------------------------------------------- lesson mount */
   function wctx(l, i) {
-    return { L, t, tx, md, esc, icon, Ext, lesson: l, index: i, toast, copyText, S: () => S, persist, uid, go, startExam: startMode, fmtDate };
+    return { L, t, tx, md, esc, icon, Ext, lesson: l, index: i, toast, copyText, openAsk: (seed) => openAsk(l, seed), S: () => S, persist, uid, go, startExam: startMode, fmtDate };
   }
   let ttsOn = false;
   function paintListen() {
@@ -909,15 +909,18 @@
     }
     const n = EGGS.filter((k) => S.eggs[k]).length;
     const old = document.querySelector('.egg-pop'); if (old) old.remove();
+    const oldFade = document.querySelector('.egg-fade'); if (oldFade) oldFade.remove();
+    document.body.insertAdjacentHTML('beforeend', '<div class="egg-fade" aria-hidden="true"></div>');
     const img = opts.img || 'assets/illustrations/robot/gem.webp';
     const head = isNew ? `<b>${esc(t('eggFound'))}</b>` : '';
     const say = opts.say ? `<p class="ep-say" dir="auto">${esc(opts.say)}</p>` : '';
     const count = isNew ? `<span>${esc(t('eggCount', { n, of: EGGS.length }))}</span>` : '';
     document.body.insertAdjacentHTML('beforeend', `<div class="egg-pop${opts.say ? ' has-say' : ''}" role="status"><img src="${img}" alt="" width="96" height="99" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><div>${head}${say}${count}</div><button type="button" class="iconbtn" aria-label="${esc(t('close'))}">${icon('x')}</button></div>`);
     const pop = document.querySelector('.egg-pop');
-    const bye = () => { pop.classList.add('out'); setTimeout(() => pop.remove(), 350); };
+    const fade = document.querySelector('.egg-fade');
+    const bye = () => { pop.classList.add('out'); if (fade) fade.classList.remove('in'); setTimeout(() => { pop.remove(); if (fade) fade.remove(); }, 350); };
     pop.querySelector('button').addEventListener('click', bye);
-    requestAnimationFrame(() => pop.classList.add('in'));
+    requestAnimationFrame(() => { pop.classList.add('in'); if (fade) fade.classList.add('in'); });
     setTimeout(bye, opts.say ? 9000 : 5500);
   }
   window.CTEgg = eggFound;
@@ -982,7 +985,7 @@
     let k; do { k = Math.floor(Math.random() * list.length); } while (k === robotLast && list.length > 1);
     robotLast = k;
     const old = document.querySelector('.robot-say'); if (old) old.remove();
-    img.insertAdjacentHTML('afterend', `<div class="robot-say" role="status" dir="auto"><p>${esc(list[k])}</p><small class="rs-hint">${esc(t('robotHint'))}</small></div>`);
+    img.insertAdjacentHTML('afterend', `<div class="robot-say" role="status" dir="auto"><span class="rs-num">${esc(t('robotQuote', { n: k + 1, of: list.length }))}</span><p>${esc(list[k])}</p><small class="rs-hint">${esc(t('robotHint'))}</small></div>`);
     const box = img.nextElementSibling; setTimeout(() => box.remove(), 9000);
     // Recorded lines (assets/audio/robot/{en|he}-{n}.mp3) play everywhere; Claude's voice is only a fallback.
     let ok = false;
@@ -1014,6 +1017,7 @@
   /* ------------------------------------------------------------- sheets */
   function openSheet(html, mount) {
     const root = $('#sheetRoot');
+    document.body.classList.add('sheet-open'); $$('.egg-pop, .egg-fade').forEach((e) => e.remove());
     root.innerHTML = `<div class="scrim"><div class="sheet" role="dialog" aria-modal="true" dir="${dir()}"><div class="grab"></div>${html}</div></div>`;
     const scrim = $('.scrim', root);
     scrim.addEventListener('click', (e) => { if (e.target === scrim) closeSheet(); });
@@ -1022,7 +1026,7 @@
     if (mount) mount(sh);
     const f = $('textarea, input, button', sh); if (f) setTimeout(() => f.focus(), 30);
   }
-  function closeSheet() { if (askAbort) { try { askAbort.abort(); } catch (e) { /* ignore */ } askAbort = null; } const r = $('#sheetRoot'); if (r) r.innerHTML = ''; }
+  function closeSheet() { if (askAbort) { try { askAbort.abort(); } catch (e) { /* ignore */ } askAbort = null; } const r = $('#sheetRoot'); if (r) r.innerHTML = ''; document.body.classList.remove('sheet-open'); }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSheet(); hideSelbar(); } });
 
   /* Contents: jump to any part of the lesson */
@@ -1745,7 +1749,8 @@
     render({ keepScroll: cur.view !== 'lesson' });
   }
   $$('.langswitch button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  window.addEventListener('hashchange', route);
+  const hideGem = () => { $$('.egg-pop, .egg-fade').forEach((e) => e.remove()); };
+  window.addEventListener('hashchange', () => { hideGem(); route(); });
   window.addEventListener('pagehide', () => { leaveExam(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } Cloud.flush(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } Cloud.flush(); } });
 

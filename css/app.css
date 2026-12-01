@@ -871,3 +871,14 @@ label.btn { cursor: pointer; }
 
 /* touch screens have no hover: keep the faint dotted line always visible there */
 @media (hover: none), (pointer: coarse), (max-width: 700px) { .egg-spot { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-decoration-color: rgba(128, 128, 128, .35); text-underline-offset: 3px; } }
+
+/* gem card: a soft fade behind it so it stands out from the page */
+.egg-fade { position: fixed; inset: auto 0 0 0; height: 300px; z-index: 89; pointer-events: none; background: linear-gradient(to top, var(--ground) 30%, transparent); opacity: 0; transition: opacity .35s; }
+.egg-fade.in { opacity: .95; }
+.egg-pop { z-index: 90; }
+/* robot bubble: which quote */
+.robot-say .rs-num { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
+:root[lang="he"] .robot-say .rs-num { letter-spacing: 0; }
+/* while a sheet is open, the page behind does not scroll */
+body.sheet-open { overflow: hidden; }
+.sheet { overscroll-behavior: contain; }
