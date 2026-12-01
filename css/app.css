@@ -925,3 +925,5 @@ body.sheet-open { overflow: hidden; }
 
 .egg-pop .ep-tag { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 :root[lang="he"] .egg-pop .ep-tag { letter-spacing: 0; }
+
+.egg-card .egg-switch { flex-basis: 100%; font-size: .82rem; color: var(--ink-3); margin: 2px 0; }

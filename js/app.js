@@ -902,7 +902,7 @@
     if (EGGS.indexOf(id) < 0) return;
     if (!S.eggs) S.eggs = {};
     const isNew = !S.eggs[id];
-    if (!isNew && opts.onlyNew) return; // passive triggers show the card once
+    if (!isNew && (opts.onlyNew || S.gemRepeat === false)) return; // passive triggers, or the reader turned repeats off
     if (!isNew && !opts.say) return;
     if (isNew) {
       S.eggs[id] = Date.now(); persist({ quiet: true });
@@ -1671,7 +1671,7 @@
       <section class="card" style="display:grid;gap:12px"><b>${esc(t('tourAgain'))}</b><div class="row"><button type="button" class="btn" id="tourBtn">${icon('map')}${esc(t('showTour'))}</button><a class="btn" href="#finish">${icon('award')}${esc(t('seeCompletion'))}</a></div></section>
       <section class="card" style="display:grid;gap:12px;border-color:var(--bad)"><b>${esc(t('resetTitle'))}</b><p class="muted" style="font-size:.94rem">${esc(t('resetD'))}</p><div id="resetZone"><button type="button" class="btn" id="resetBtn" style="color:var(--bad)">${icon('trash')}${esc(t('resetBtn'))}</button></div></section>
       <section class="card secret" id="aboutCard" style="display:grid;gap:8px"><b>${esc(t('aboutTitle'))}</b>${(CT.ui[L].about || CT.ui.en.about).map((p) => `<p class="muted" style="font-size:.94rem">${md(p)}</p>`).join('')}${S.stickers ? `<label class="switch-row"><span>${esc(t('stickersLabel'))}</span><input type="checkbox" role="switch" id="stickerSwitch" checked><span class="switch" aria-hidden="true"></span></label>` : ''}</section>
-      <section class="egg-card"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span>${!(S.eggs && S.eggs.miserables) ? `<small class="egg-hint">${esc(t('eggHint'))}</small>` : ''}<div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
+      <section class="egg-card"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span>${!(S.eggs && S.eggs.miserables) ? `<small class="egg-hint">${esc(t('eggHint'))}</small>` : ''}<label class="switch-row egg-switch"><span>${esc(t('gemRepeatLabel'))}</span><input type="checkbox" role="switch" id="gemRepeatSwitch"${S.gemRepeat === false ? '' : ' checked'}><span class="switch" aria-hidden="true"></span></label><div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
     </div>`;
   }
   MOUNT.prefs = (root) => {
@@ -1701,6 +1701,8 @@
       if (++taps < 7 || S.stickers) return;
       taps = 0; S.stickers = true; persist(); toast(t('stickersOn')); render({ keepScroll: true }); eggFound('stickers');
     });
+    const gr = $('#gemRepeatSwitch', root);
+    if (gr) gr.addEventListener('change', () => { S.gemRepeat = gr.checked; persist(); });
     const sw = $('#stickerSwitch', root);
     if (sw) sw.addEventListener('change', () => { S.stickers = sw.checked; persist(); toast(t(S.stickers ? 'stickersOn' : 'stickersOff')); if (!S.stickers) setTimeout(() => render({ keepScroll: true }), 250); });
     const nameIn = $('#bkName', root);
