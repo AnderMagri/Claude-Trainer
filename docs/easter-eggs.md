@@ -1,6 +1,6 @@
 # Claude Trainer: lista secreta de easter eggs
 
-São 21 ovos no total. O contador aparece em **Settings**, numa linha discreta logo abaixo do card **About**.
+São 22 ovos no total. O contador aparece em **Settings**, numa linha discreta logo abaixo do card **About**.
 
 - Cada ovo é contado uma vez só e fica salvo para cada leitor.
 - Quando alguém encontra um ovo pela primeira vez, sobe da parte de baixo da tela um card com o robô segurando um ovo e a mensagem **"Easter egg found!"**.
@@ -10,6 +10,7 @@ São 21 ovos no total. O contador aparece em **Settings**, numa linha discreta l
 
 | # | ID | Como achar | O que acontece |
 |---|---|---|---|
+| 0 | `shabbat` | Abrir o curso numa **sexta-feira** | Aparece "Shabbat shalom! 🕯️🕯️" / "שבת שלום!", e também o cumprimento abaixo da capa. |
 | 1 | `stickers` | Settings: tocar **7 vezes** em qualquer lugar do card About | Liga os stickers. Aparece um interruptor "Show stickers" no About para desligar. |
 | 2 | `robot` | Página inicial: tocar **5 vezes** no robô da capa (o da caneca) | O robô diz uma de 10 frases, com voz gravada: Liam em inglês, George em hebraico. |
 | 3 | `carlos` | Lição 1.1 (What is an LLM?): no jogo da próxima palavra, clicar em **New sentence** até chegar no Carlos (é a 2ª frase) | Frase do cavalo Carlos; "apples" é a resposta mais provável. |
@@ -53,6 +54,26 @@ São palavras normais no meio do texto. Só aparece um pontilhado leve quando o 
 - Cavalo e jogo da próxima palavra: `js/widgets.js`. Procure `horse-run`.
 - Vozes do robô: `assets/audio/robot/en-1.mp3` até `en-10.mp3` e `he-1.mp3` até `he-10.mp3`.
 
+## Feriados judaicos (não são ovos)
+
+Perto dos feriados aparece, logo abaixo da capa, um cumprimento com o robô. Ele usa o calendário hebraico do próprio navegador, então as datas se ajustam sozinhas a cada ano.
+
+| Feriado | Janela (data hebraica) | EN / HE |
+|---|---|---|
+| Rosh Hashaná | 28 Elul a 2 Tishrei | Shana tova! / שנה טובה ומתוקה! |
+| Yom Kipur | 9 a 10 Tishrei | G'mar chatima tova / גמר חתימה טובה |
+| Sucot | 14 a 21 Tishrei | Chag Sukkot sameach / חג סוכות שמח |
+| Simchat Torá | 22 a 23 Tishrei | Chag sameach / חג שמח |
+| Chanucá | 24 Kislev a 3 Tevet | Happy Hanukkah / חנוכה שמח |
+| Tu BiShvat | 14 a 15 Shevat | ט״ו בשבט שמח |
+| Purim | 13 a 15 Adar (Adar II em ano bissexto) | Purim sameach / פורים שמח |
+| Pessach | 13 a 22 Nissan | Chag Pesach sameach / חג פסח כשר ושמח |
+| Yom Haatzmaut | 5 a 6 Iyar | Happy Independence Day / חג עצמאות שמח |
+| Shavuot | 5 a 7 Sivan | Chag Shavuot sameach / חג שבועות שמח |
+| Shabat | toda sexta-feira | Shabbat shalom / שבת שלום |
+
+Imagens: `assets/illustrations/robot/holiday-<chave>.webp`. Enquanto uma imagem não existir, aparece o robô da medalha. Código: `const HOLIDAYS` em `js/app.js`; textos `hol_` em `content/ui.js`.
+
 ## Pendente
 
-- Agendado para 2/dez: gerar com o Krea o cavalinho Carlos e o robô com pincel, para trocar o emoji 🐎 e a imagem do ovo do Sunset.
+- Agendado para 2/dez: gerar com o Krea o cavalinho Carlos, o robô com pincel e as 11 imagens dos feriados.

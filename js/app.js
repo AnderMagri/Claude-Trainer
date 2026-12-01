@@ -383,7 +383,7 @@
     }).join('');
     return `<div class="view">
       <section class="hero">
-        ${showArt() ? `<img class="hero-art" src="assets/stickers/chat-robot.webp" width="720" height="589" alt="${esc(t('heroArtAlt'))}">` : ''}<img${showArt() ? ' hidden' : ''} class="cover" src="assets/cover.webp" width="1200" height="917" alt="${esc(t('coverAlt'))}">
+        ${showArt() ? `<img class="hero-art" src="assets/stickers/chat-robot.webp" width="720" height="589" alt="${esc(t('heroArtAlt'))}">` : ''}<img${showArt() ? ' hidden' : ''} class="cover" src="assets/cover.webp" width="1200" height="917" alt="${esc(t('coverAlt'))}">${holidayHTML()}
         <span class="eyebrow">${esc(t('homeEyebrow'))}</span>
         <h1>${esc(t('homeTitle'))}</h1>
         <div class="clampbox"><p class="clamp" id="homeIntro">${md(t('homeIntro'))}</p><button type="button" class="btn ghost small clamp-tg" aria-expanded="false" aria-controls="homeIntro" onclick="const o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);this.previousElementSibling.classList.toggle('open',o);this.querySelector('span').textContent=o?this.dataset.less:this.dataset.more" data-more="${esc(t('homeMore'))}" data-less="${esc(t('homeLess'))}"><span>${esc(t('homeMore'))}</span>${icon('next')}</button></div>
@@ -893,7 +893,7 @@
     }
   });
   // Easter eggs: each one found is saved per reader; a card slides up from the bottom the first time.
-  const EGGS = ['stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant', 'sharpshooter', 'sunset', 'horse', 'miserables', 'french', 'red', 'flowers', 'russian', 'haiku', 'poem', 'boots', 'arya', 'slimane'];
+  const EGGS = ['shabbat', 'stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant', 'sharpshooter', 'sunset', 'horse', 'miserables', 'french', 'red', 'flowers', 'russian', 'haiku', 'poem', 'boots', 'arya', 'slimane'];
   // eggFound(id, opts): counts the egg the first time; a joke (opts.say) is shown every time.
   function eggFound(id, opts) {
     opts = opts || {};
@@ -916,6 +916,38 @@
     setTimeout(bye, opts.say ? 9000 : 5500);
   }
   window.CTEgg = eggFound;
+  setTimeout(() => { if (today().getDay() === 5) eggFound('shabbat', { say: t('hol_shabbat'), img: 'assets/illustrations/robot/holiday-shabbat.webp' }); }, 2500);
+  // Jewish holidays: a greeting on the home page, from a day or two before. Uses the browser's Hebrew calendar.
+  const today = () => (window.CT_TEST_DATE ? new Date(window.CT_TEST_DATE) : new Date());
+  function hebDate(d) {
+    try {
+      const p = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long' }).formatToParts(d);
+      return { day: +p.find((x) => x.type === 'day').value, month: p.find((x) => x.type === 'month').value };
+    } catch (e) { return null; }
+  }
+  const HOLIDAYS = [
+    ['rosh', (m, d) => (m === 'Elul' && d >= 28) || (m === 'Tishri' && d <= 2)],
+    ['yomkippur', (m, d) => m === 'Tishri' && d >= 9 && d <= 10],
+    ['sukkot', (m, d) => m === 'Tishri' && d >= 14 && d <= 21],
+    ['simchat', (m, d) => m === 'Tishri' && d >= 22 && d <= 23],
+    ['hanukkah', (m, d) => (m === 'Kislev' && d >= 24) || (m === 'Tevet' && d <= 3)],
+    ['tubishvat', (m, d) => m === 'Shevat' && d >= 14 && d <= 15],
+    ['purim', (m, d) => (m === 'Adar' || m === 'Adar II') && d >= 13 && d <= 15],
+    ['pesach', (m, d) => m === 'Nisan' && d >= 13 && d <= 22],
+    ['atzmaut', (m, d) => m === 'Iyar' && d >= 5 && d <= 6],
+    ['shavuot', (m, d) => m === 'Sivan' && d >= 5 && d <= 7]
+  ];
+  function holidayNow() {
+    const h = hebDate(today()); if (!h) return null;
+    const hit = HOLIDAYS.find(([, f]) => f(h.month, h.day));
+    if (hit) return hit[0];
+    return today().getDay() === 5 ? 'shabbat' : null;
+  }
+  function holidayHTML() {
+    const k = holidayNow(); if (!k) return '';
+    return `<section class="holiday" data-holiday="${k}"><img src="assets/illustrations/robot/holiday-${k}.webp" alt="" width="96" height="96" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><p dir="auto">${esc(t('hol_' + k))}</p></section>`;
+  }
+
   const eggWord = (q) => { if (/mis[eé]rables|עלובי החיים/i.test((q || '').trim())) eggFound('miserables', { say: t('egg_miserables') }); };
   document.addEventListener('click', (e) => {
     const spot = e.target.closest && e.target.closest('.egg-spot');
