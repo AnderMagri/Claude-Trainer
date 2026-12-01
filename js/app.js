@@ -914,7 +914,7 @@
     const img = opts.img || 'assets/illustrations/robot/gem.webp';
     // card: "Hidden gem found!" + the gem's short title (its first sentence), nothing else
     const short = opts.say ? String(opts.say) : '';
-    const head = `<b>${esc(t('eggFound'))}</b>`;
+    const head = (opts.tag ? `<span class="ep-tag">${esc(opts.tag)}</span>` : '') + `<b>${esc(t('eggFound'))}</b>`;
     const say = short ? `<p class="ep-say" dir="auto">${esc(short)}</p>` : '';
     const count = '';
     document.body.insertAdjacentHTML('beforeend', `<div class="egg-pop${opts.say ? ' has-say' : ''}" role="status"><img src="${img}" alt="" width="96" height="99" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><div>${head}${say}${count}</div><button type="button" class="iconbtn" aria-label="${esc(t('close'))}">${icon('x')}</button></div>`);
@@ -981,10 +981,11 @@
     if (!img) return;
     clearTimeout(robotT); robotT = setTimeout(() => { robotTaps = 0; }, 2500);
     if (++robotTaps < 5) return;
-    robotTaps = 0; eggFound('robot');
+    robotTaps = 0;
     const list = ROBOT_SAYS[L] || ROBOT_SAYS.en;
     let k; do { k = Math.floor(Math.random() * list.length); } while (k === robotLast && list.length > 1);
     robotLast = k;
+    eggFound('robot', { say: t('egg_robot'), tag: t('robotQuoteShort', { n: k + 1, of: list.length }) });
     const old = document.querySelector('.robot-say'); if (old) old.remove();
     img.insertAdjacentHTML('afterend', `<div class="robot-say" role="status" dir="auto"><span class="rs-num">${esc(t('robotQuote', { n: k + 1, of: list.length }))}</span><p>${esc(list[k])}</p><small class="rs-hint">${esc(t('robotHint'))}</small></div>`);
     const box = img.nextElementSibling; setTimeout(() => box.remove(), 9000);

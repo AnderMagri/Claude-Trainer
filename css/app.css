@@ -922,3 +922,6 @@ body.sheet-open { overflow: hidden; }
 
 /* 32 gems: two rows of 16 diamonds */
 .egg-dots { display: grid; grid-template-columns: repeat(16, 9px); gap: 8px 7px; padding: 3px 2px; }
+
+.egg-pop .ep-tag { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+:root[lang="he"] .egg-pop .ep-tag { letter-spacing: 0; }
