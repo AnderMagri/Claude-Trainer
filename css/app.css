@@ -861,3 +861,8 @@ label.btn { cursor: pointer; }
 /* the red tulip at the very bottom of the home page */
 .tulip { display: block; margin: 28px auto 8px; padding: 6px; border: 0; background: none; font-size: 22px; line-height: 1; cursor: pointer; opacity: .55; transition: opacity .2s, transform .2s; }
 .tulip:hover { opacity: 1; transform: rotate(-8deg) scale(1.15); }
+
+/* QA easter egg: a line that looks broken until someone reports it */
+.egg-spot[data-egg="qa"] { display: block; width: fit-content; max-width: 92%; padding: 2px 6px; margin-inline-start: 34px; transform: rotate(-2.6deg) translateY(6px); border: 1px dashed transparent; transition: transform .25s, border-color .25s; }
+.egg-spot[data-egg="qa"]:hover { border-color: var(--bad, #d33); }
+.egg-spot[data-egg="qa"].fixed { transform: none; margin-inline-start: 0; border-color: transparent; }

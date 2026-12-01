@@ -894,7 +894,7 @@
     }
   });
   // Easter eggs: each one found is saved per reader; a card slides up from the bottom the first time.
-  const EGGS = ['shabbat', 'stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant', 'sharpshooter', 'sunset', 'horse', 'miserables', 'french', 'red', 'flowers', 'russian', 'haiku', 'poem', 'boots', 'arya', 'slimane'];
+  const EGGS = ['shabbat', 'stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant', 'sharpshooter', 'sunset', 'horse', 'miserables', 'french', 'red', 'flowers', 'russian', 'haiku', 'poem', 'boots', 'arya', 'slimane', 'qa'];
   // eggFound(id, opts): counts the egg the first time; a joke (opts.say) is shown every time.
   function eggFound(id, opts) {
     opts = opts || {};
@@ -953,7 +953,7 @@
   const eggWord = (q) => { if (/mis[eé]rables|עלובי החיים/i.test((q || '').trim())) eggFound('miserables', { say: t('egg_miserables') }); };
   document.addEventListener('click', (e) => {
     const spot = e.target.closest && e.target.closest('.egg-spot');
-    if (spot) eggFound(spot.dataset.egg, { say: t('egg_' + spot.dataset.egg) });
+    if (spot) { if (spot.dataset.egg === 'qa') spot.classList.add('fixed'); eggFound(spot.dataset.egg, { say: t('egg_' + spot.dataset.egg) }); }
   });
   // Easter egg: tap the cover robot 5 times and it says something (out loud when Claude's voice is available).
   const ROBOT_SAYS = {
