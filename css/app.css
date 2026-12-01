@@ -866,3 +866,6 @@ label.btn { cursor: pointer; }
 .egg-spot[data-egg="qa"] { display: block; width: fit-content; max-width: 92%; padding: 2px 6px; margin-inline-start: 34px; transform: rotate(-2.6deg) translateY(6px); border: 1px dashed transparent; transition: transform .25s, border-color .25s; }
 .egg-spot[data-egg="qa"]:hover { border-color: var(--bad, #d33); }
 .egg-spot[data-egg="qa"].fixed { transform: none; margin-inline-start: 0; border-color: transparent; }
+
+/* hidden gems: the counter dots are small diamonds */
+.egg-dots i { width: 9px; height: 9px; border-radius: 1px; transform: rotate(45deg); }

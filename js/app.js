@@ -905,11 +905,11 @@
     if (isNew) { S.eggs[id] = Date.now(); persist({ quiet: true }); }
     const n = EGGS.filter((k) => S.eggs[k]).length;
     const old = document.querySelector('.egg-pop'); if (old) old.remove();
-    const img = opts.img || 'assets/illustrations/robot/egg.webp';
+    const img = opts.img || 'assets/illustrations/robot/gem.webp';
     const head = isNew ? `<b>${esc(t('eggFound'))}</b>` : '';
     const say = opts.say ? `<p class="ep-say" dir="auto">${esc(opts.say)}</p>` : '';
     const count = isNew ? `<span>${esc(t('eggCount', { n, of: EGGS.length }))}</span>` : '';
-    document.body.insertAdjacentHTML('beforeend', `<div class="egg-pop${opts.say ? ' has-say' : ''}" role="status"><img src="${img}" alt="" width="96" height="99"><div>${head}${say}${count}</div><button type="button" class="iconbtn" aria-label="${esc(t('close'))}">${icon('x')}</button></div>`);
+    document.body.insertAdjacentHTML('beforeend', `<div class="egg-pop${opts.say ? ' has-say' : ''}" role="status"><img src="${img}" alt="" width="96" height="99" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><div>${head}${say}${count}</div><button type="button" class="iconbtn" aria-label="${esc(t('close'))}">${icon('x')}</button></div>`);
     const pop = document.querySelector('.egg-pop');
     const bye = () => { pop.classList.add('out'); setTimeout(() => pop.remove(), 350); };
     pop.querySelector('button').addEventListener('click', bye);

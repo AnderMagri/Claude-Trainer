@@ -1,9 +1,11 @@
-# Claude Trainer: lista secreta de easter eggs
+# Claude Trainer: lista secreta dos hidden gems (easter eggs)
+
+No curso a brincadeira se chama **Hidden gems** / **יהלומים נסתרים**. No código, os nomes continuam `egg` (EGGS, eggFound, egg_…).
 
 São 23 ovos no total. O contador aparece em **Settings**, numa linha discreta logo abaixo do card **About**.
 
 - Cada ovo é contado uma vez só e fica salvo para cada leitor.
-- Quando alguém encontra um ovo pela primeira vez, sobe da parte de baixo da tela um card com o robô segurando um ovo e a mensagem **"Easter egg found!"**.
+- Quando alguém encontra um ovo pela primeira vez, sobe da parte de baixo da tela um card com o robô segurando um ovo e a mensagem **"Hidden gem found! 💎"**.
 - As piadas aparecem de novo toda vez que a pessoa repete a ação, mas o ovo não conta de novo.
 
 ## Ovos que você ativa com uma ação
