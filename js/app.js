@@ -592,6 +592,7 @@
       const ok = revealQ(el, q, sel);
       if (onResult) onResult(ok);
       if (!ok && (WRONGS[q.id] = (WRONGS[q.id] || 0) + 1) === 3) { // hidden achievement
+        eggFound('knownothing');
         $('.fb-slot', el).insertAdjacentHTML('beforeend', `<div class="egg-badge" role="status"><b>🐺 ${esc(t('eggKnowNothing'))}</b><span>${esc(t('eggKnowNothingSub'))}</span></div>`);
       }
       const again = document.createElement('button');
@@ -717,7 +718,8 @@
     }));
     $$('[data-copyprompt]', root).forEach((btn) => btn.addEventListener('click', async () => {
       const c = contentOf(l.blocks[+btn.dataset.copyprompt]);
-      const ok = await copyText(typeof c === 'string' ? c : c.text); toast(ok ? t('copied') : t('copyFailed'));
+      const txt = typeof c === 'string' ? c : c.text; const ok = await copyText(txt); toast(ok ? t('copied') : t('copyFailed'));
+      if (/royal council|מועצה מלכותית/.test(txt)) eggFound('council');
     }));
     $$('[data-check-id]', root).forEach((cb) => cb.addEventListener('change', () => {
       const id = cb.dataset.checkId; const j = +cb.dataset.j;
@@ -885,6 +887,23 @@
       hideSelbar();
     }
   });
+  // Easter eggs: each one found is saved per reader; a card slides up from the bottom the first time.
+  const EGGS = ['stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus'];
+  function eggFound(id) {
+    if (EGGS.indexOf(id) < 0) return;
+    if (!S.eggs) S.eggs = {};
+    if (S.eggs[id]) return;
+    S.eggs[id] = Date.now(); persist({ quiet: true });
+    const n = EGGS.filter((k) => S.eggs[k]).length;
+    const old = document.querySelector('.egg-pop'); if (old) old.remove();
+    document.body.insertAdjacentHTML('beforeend', `<div class="egg-pop" role="status"><img src="assets/illustrations/robot/egg.webp" alt="" width="96" height="99"><div><b>${esc(t('eggFound'))}</b><span>${esc(t('eggCount', { n, of: EGGS.length }))}</span></div><button type="button" class="iconbtn" aria-label="${esc(t('close'))}">${icon('x')}</button></div>`);
+    const pop = document.querySelector('.egg-pop');
+    const bye = () => { pop.classList.add('out'); setTimeout(() => pop.remove(), 350); };
+    pop.querySelector('button').addEventListener('click', bye);
+    requestAnimationFrame(() => pop.classList.add('in'));
+    setTimeout(bye, 5500);
+  }
+  window.CTEgg = eggFound;
   // Easter egg: tap the cover robot 5 times and it says something (out loud when Claude's voice is available).
   const ROBOT_SAYS = {
     en: ['I have been holding this mug for three hours. I do not drink coffee, but I am very committed.', 'Fun fact: I have never spilled a drop. Mostly because the mug is empty.', 'Thumbs up! It is the only gesture I practised.', 'Please do not tell anyone, but I still count tokens on my fingers.', 'Next station: Tokens. Mind the gap between the prompt and the answer.', 'I passed the exam simulation. Twice. The second time on purpose.', 'My favourite drink? Context. Long context, no sugar.', 'Five taps? You are either very curious or very bored. I respect both.', 'A Lannister always pays his debts. I always pay my tokens.', 'Winter is coming. My context window is not.'],
@@ -896,7 +915,7 @@
     if (!img) return;
     clearTimeout(robotT); robotT = setTimeout(() => { robotTaps = 0; }, 2500);
     if (++robotTaps < 5) return;
-    robotTaps = 0;
+    robotTaps = 0; eggFound('robot');
     const list = ROBOT_SAYS[L] || ROBOT_SAYS.en;
     let k; do { k = Math.floor(Math.random() * list.length); } while (k === robotLast && list.length > 1);
     robotLast = k;
@@ -1310,7 +1329,7 @@
       </section>
       <section class="card weights"><b>${esc(t('byDomain'))}</b>${DOMS.filter((d) => res.by[d.id]).map((d) => { const [a, b] = res.by[d.id]; const p = Math.round(a / b * 100); return `<div class="dom-row"><span>${esc(t('domainShort', { n: d.id.slice(1) }))} · ${esc(tx(d))}</span><span class="tnum">${a}/${b}</span><div class="bar" style="--c:${p >= 80 ? 'var(--good)' : p >= 60 ? 'var(--warn)' : 'var(--bad)'}"><i style="width:${p}%"></i></div></div>`; }).join('')}</section>
       <div class="row"><button type="button" class="btn primary" id="rAgain">${icon('reset')}${esc(t('tryAgain'))}</button><button type="button" class="btn" id="rMenu">${esc(lastResult.back && lastResult.back !== 'exam' ? t('backToLine') : t('backToExams'))}</button></div>
-      ${!lastResult.back || lastResult.back === 'exam' ? `<section class="card egg-bonus"><span class="eyebrow">${esc(t('eggBonus'))}</span><b>${esc(t('eggBonusQ'))}</b><div class="row">${['eggBonusA1', 'eggBonusA2', 'eggBonusA3', 'eggBonusA4'].map((k) => `<button type="button" class="btn small" onclick="this.closest('.egg-bonus').querySelector('.egg-out').hidden=false">${esc(t(k))}</button>`).join('')}</div><p class="egg-out" hidden>✅ ${esc(t('eggBonusOut'))}</p></section>` : ''}
+      ${!lastResult.back || lastResult.back === 'exam' ? `<section class="card egg-bonus"><span class="eyebrow">${esc(t('eggBonus'))}</span><b>${esc(t('eggBonusQ'))}</b><div class="row">${['eggBonusA1', 'eggBonusA2', 'eggBonusA3', 'eggBonusA4'].map((k) => `<button type="button" class="btn small" onclick="this.closest('.egg-bonus').querySelector('.egg-out').hidden=false;window.CTEgg&&CTEgg('bonus')">${esc(t(k))}</button>`).join('')}</div><p class="egg-out" hidden>✅ ${esc(t('eggBonusOut'))}</p></section>` : ''}
       <h2>${esc(t('review'))}</h2>
       ${review.map((r, k) => { const q = QBY[r.id]; const c = q[L] || q.en; return `<details class="card" ${r.good ? '' : 'open'}><summary style="cursor:pointer;display:flex;gap:10px;align-items:start"><span style="color:${r.good ? 'var(--good)' : 'var(--bad)'}">${icon(r.good ? 'check' : 'x').replace('<svg', '<svg style="width:20px;height:20px"')}</span><span><b>${k + 1}.</b> ${md(c.q)}</span></summary><div style="display:grid;gap:8px;margin-top:10px">${c.o.map((o, j) => `<div class="opt ${q.a.indexOf(j) >= 0 ? 'right' : (r.sel.indexOf(j) >= 0 ? 'wrong' : '')}" style="cursor:default"><span class="box">${'ABCDEFGH'[j]}</span><span>${md(o)}</span></div>`).join('')}<div class="feedback ${r.good ? 'ok' : 'no'}"><b>${esc(t('why'))}</b><div>${md(c.why)}</div></div>${q.d && DOM[q.d] ? `<span class="muted" style="font-size:.85rem">${esc(t('domainShort', { n: q.d.slice(1) }))} · ${esc(tx(DOM[q.d]))}</span>` : ''}</div></details>`; }).join('')}
     </div>`;
@@ -1575,7 +1594,7 @@
         <div class="row"><button type="button" class="btn" id="bkRestore">${icon('upload')}${esc(t('restore'))}</button><label class="btn" for="bkFileIn">${icon('upload')}${esc(t('restoreFile'))}</label><input type="file" id="bkFileIn" accept=".json,application/json,.txt" class="sr"></div><div id="bkMsg"></div></section>
       <section class="card" style="display:grid;gap:12px"><b>${esc(t('tourAgain'))}</b><div class="row"><button type="button" class="btn" id="tourBtn">${icon('map')}${esc(t('showTour'))}</button><a class="btn" href="#finish">${icon('award')}${esc(t('seeCompletion'))}</a></div></section>
       <section class="card" style="display:grid;gap:12px;border-color:var(--bad)"><b>${esc(t('resetTitle'))}</b><p class="muted" style="font-size:.94rem">${esc(t('resetD'))}</p><div id="resetZone"><button type="button" class="btn" id="resetBtn" style="color:var(--bad)">${icon('trash')}${esc(t('resetBtn'))}</button></div></section>
-      <section class="card secret" id="aboutCard" style="display:grid;gap:8px"><b>${esc(t('aboutTitle'))}</b>${(CT.ui[L].about || CT.ui.en.about).map((p) => `<p class="muted" style="font-size:.94rem">${md(p)}</p>`).join('')}${S.stickers ? `<label class="switch-row"><span>${esc(t('stickersLabel'))}</span><input type="checkbox" role="switch" id="stickerSwitch" checked><span class="switch" aria-hidden="true"></span></label>` : ''}</section>
+      <section class="card secret" id="aboutCard" style="display:grid;gap:8px"><b>${esc(t('aboutTitle'))}</b>${(CT.ui[L].about || CT.ui.en.about).map((p) => `<p class="muted" style="font-size:.94rem">${md(p)}</p>`).join('')}<p class="egg-count">🥚 ${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</p>${S.stickers ? `<label class="switch-row"><span>${esc(t('stickersLabel'))}</span><input type="checkbox" role="switch" id="stickerSwitch" checked><span class="switch" aria-hidden="true"></span></label>` : ''}</section>
     </div>`;
   }
   MOUNT.prefs = (root) => {
@@ -1601,7 +1620,7 @@
       if (e.target.closest('a, label, input')) return;
       clearTimeout(tapT); tapT = setTimeout(() => { taps = 0; }, 2500);
       if (++taps < 7 || S.stickers) return;
-      taps = 0; S.stickers = true; persist(); toast(t('stickersOn')); render({ keepScroll: true });
+      taps = 0; S.stickers = true; persist(); toast(t('stickersOn')); render({ keepScroll: true }); eggFound('stickers');
     });
     const sw = $('#stickerSwitch', root);
     if (sw) sw.addEventListener('change', () => { S.stickers = sw.checked; persist(); toast(t(S.stickers ? 'stickersOn' : 'stickersOff')); if (!S.stickers) setTimeout(() => render({ keepScroll: true }), 250); });

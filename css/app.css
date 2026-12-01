@@ -813,3 +813,17 @@ label.btn { cursor: pointer; }
 .egg-badge span { font-size: .88rem; color: var(--ink-2); }
 .egg-bonus { display: grid; gap: 10px; }
 .egg-out { margin: 0; font-weight: 600; }
+
+/* easter egg found: card slides up from the bottom */
+.egg-pop { position: fixed; z-index: 90; inset-inline: 0; margin-inline: auto; bottom: 84px; width: min(420px, calc(100% - 32px)); display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; align-items: end; padding: 0 12px 0 0; border-radius: 18px; background: var(--surface); border: 1px solid var(--rule); box-shadow: var(--shadow-lg, var(--shadow)); overflow: hidden; transform: translateY(160%); transition: transform .45s cubic-bezier(.2,.9,.3,1.2); }
+:root[dir="rtl"] .egg-pop { padding: 0 0 0 12px; }
+.egg-pop::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--sunset); }
+.egg-pop.in { transform: translateY(0); }
+.egg-pop.out { transform: translateY(160%); transition-timing-function: ease-in; }
+.egg-pop img { display: block; width: 96px; height: auto; }
+.egg-pop div { display: grid; gap: 2px; padding-block: 14px; align-self: center; }
+.egg-pop b { font-family: var(--f-display); font-size: 1.1rem; }
+.egg-pop span { color: var(--ink-2); font-size: .88rem; }
+.egg-pop .iconbtn { align-self: start; margin-top: 8px; }
+.egg-count { margin: 4px 0 0; font-size: .9rem; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .egg-pop { transition: none; } }
