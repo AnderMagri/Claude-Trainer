@@ -807,3 +807,9 @@ label.btn { cursor: pointer; }
 .robot-say .rs-hint { color: var(--ink-3); font-size: .8rem; }
 .robot-say.no-sound .rs-hint { color: var(--ink); font-weight: 600; }
 @keyframes rs-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* easter eggs: hidden achievement and bonus question */
+.egg-badge { display: grid; gap: 2px; margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: var(--lx-soft); color: var(--lx-ink); }
+.egg-badge span { font-size: .88rem; color: var(--ink-2); }
+.egg-bonus { display: grid; gap: 10px; }
+.egg-out { margin: 0; font-weight: 600; }

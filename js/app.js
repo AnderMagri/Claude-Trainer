@@ -581,6 +581,7 @@
     }));
   }
   const selectedOf = (el) => $$('.opt', el).filter((b) => b.getAttribute('aria-checked') === 'true').map((b) => +b.dataset.j);
+  const WRONGS = {};
   function mountPracticeQ(el, q, onResult) {
     wireOptions(el, q);
     const btn = $('[data-qcheck]', el);
@@ -590,6 +591,9 @@
       if (!sel.length) { toast(t('pickAnswer')); return; }
       const ok = revealQ(el, q, sel);
       if (onResult) onResult(ok);
+      if (!ok && (WRONGS[q.id] = (WRONGS[q.id] || 0) + 1) === 3) { // hidden achievement
+        $('.fb-slot', el).insertAdjacentHTML('beforeend', `<div class="egg-badge" role="status"><b>🐺 ${esc(t('eggKnowNothing'))}</b><span>${esc(t('eggKnowNothingSub'))}</span></div>`);
+      }
       const again = document.createElement('button');
       again.type = 'button'; again.className = 'btn ghost small'; again.textContent = t('tryAgain');
       again.addEventListener('click', () => {
@@ -883,8 +887,8 @@
   });
   // Easter egg: tap the cover robot 5 times and it says something (out loud when Claude's voice is available).
   const ROBOT_SAYS = {
-    en: ['I have been holding this mug for three hours. I do not drink coffee, but I am very committed.', 'Fun fact: I have never spilled a drop. Mostly because the mug is empty.', 'Thumbs up! It is the only gesture I practised.', 'Please do not tell anyone, but I still count tokens on my fingers.', 'Next station: Tokens. Mind the gap between the prompt and the answer.', 'I passed the exam simulation. Twice. The second time on purpose.', 'My favourite drink? Context. Long context, no sugar.', 'Five taps? You are either very curious or very bored. I respect both.'],
-    he: ['אני מחזיק את הספל הזה כבר שלוש שעות. אני לא שותה קפה, אבל אני מאוד מחויב.', 'עובדה מעניינת: אף פעם לא שפכתי טיפה. בעיקר כי הספל ריק.', 'אגודל למעלה! זו התנועה היחידה שתרגלתי.', 'אל תספרו לאף אחד, אבל אני עדיין סופר טוקנים על האצבעות.', 'התחנה הבאה: טוקנים. היזהרו מהרווח בין הפרומפט לתשובה.', 'עברתי את סימולציית המבחן. פעמיים. בפעם השנייה בכוונה.', 'המשקה האהוב עליי? הקשר. הקשר ארוך, בלי סוכר.', 'חמש הקשות? אתם או מאוד סקרנים או מאוד משועממים. אני מכבד את שניהם.']
+    en: ['I have been holding this mug for three hours. I do not drink coffee, but I am very committed.', 'Fun fact: I have never spilled a drop. Mostly because the mug is empty.', 'Thumbs up! It is the only gesture I practised.', 'Please do not tell anyone, but I still count tokens on my fingers.', 'Next station: Tokens. Mind the gap between the prompt and the answer.', 'I passed the exam simulation. Twice. The second time on purpose.', 'My favourite drink? Context. Long context, no sugar.', 'Five taps? You are either very curious or very bored. I respect both.', 'A Lannister always pays his debts. I always pay my tokens.', 'Winter is coming. My context window is not.'],
+    he: ['אני מחזיק את הספל הזה כבר שלוש שעות. אני לא שותה קפה, אבל אני מאוד מחויב.', 'עובדה מעניינת: אף פעם לא שפכתי טיפה. בעיקר כי הספל ריק.', 'אגודל למעלה! זו התנועה היחידה שתרגלתי.', 'אל תספרו לאף אחד, אבל אני עדיין סופר טוקנים על האצבעות.', 'התחנה הבאה: טוקנים. היזהרו מהרווח בין הפרומפט לתשובה.', 'עברתי את סימולציית המבחן. פעמיים. בפעם השנייה בכוונה.', 'המשקה האהוב עליי? הקשר. הקשר ארוך, בלי סוכר.', 'חמש הקשות? אתם או מאוד סקרנים או מאוד משועממים. אני מכבד את שניהם.', 'לאניסטר תמיד משלם את חובותיו. אני תמיד משלם את הטוקנים שלי.', 'החורף מגיע. חלון ההקשר שלי לא.']
   };
   let robotTaps = 0, robotT = 0, robotLast = -1;
   document.addEventListener('click', async (e) => {
@@ -1306,6 +1310,7 @@
       </section>
       <section class="card weights"><b>${esc(t('byDomain'))}</b>${DOMS.filter((d) => res.by[d.id]).map((d) => { const [a, b] = res.by[d.id]; const p = Math.round(a / b * 100); return `<div class="dom-row"><span>${esc(t('domainShort', { n: d.id.slice(1) }))} · ${esc(tx(d))}</span><span class="tnum">${a}/${b}</span><div class="bar" style="--c:${p >= 80 ? 'var(--good)' : p >= 60 ? 'var(--warn)' : 'var(--bad)'}"><i style="width:${p}%"></i></div></div>`; }).join('')}</section>
       <div class="row"><button type="button" class="btn primary" id="rAgain">${icon('reset')}${esc(t('tryAgain'))}</button><button type="button" class="btn" id="rMenu">${esc(lastResult.back && lastResult.back !== 'exam' ? t('backToLine') : t('backToExams'))}</button></div>
+      ${!lastResult.back || lastResult.back === 'exam' ? `<section class="card egg-bonus"><span class="eyebrow">${esc(t('eggBonus'))}</span><b>${esc(t('eggBonusQ'))}</b><div class="row">${['eggBonusA1', 'eggBonusA2', 'eggBonusA3', 'eggBonusA4'].map((k) => `<button type="button" class="btn small" onclick="this.closest('.egg-bonus').querySelector('.egg-out').hidden=false">${esc(t(k))}</button>`).join('')}</div><p class="egg-out" hidden>✅ ${esc(t('eggBonusOut'))}</p></section>` : ''}
       <h2>${esc(t('review'))}</h2>
       ${review.map((r, k) => { const q = QBY[r.id]; const c = q[L] || q.en; return `<details class="card" ${r.good ? '' : 'open'}><summary style="cursor:pointer;display:flex;gap:10px;align-items:start"><span style="color:${r.good ? 'var(--good)' : 'var(--bad)'}">${icon(r.good ? 'check' : 'x').replace('<svg', '<svg style="width:20px;height:20px"')}</span><span><b>${k + 1}.</b> ${md(c.q)}</span></summary><div style="display:grid;gap:8px;margin-top:10px">${c.o.map((o, j) => `<div class="opt ${q.a.indexOf(j) >= 0 ? 'right' : (r.sel.indexOf(j) >= 0 ? 'wrong' : '')}" style="cursor:default"><span class="box">${'ABCDEFGH'[j]}</span><span>${md(o)}</span></div>`).join('')}<div class="feedback ${r.good ? 'ok' : 'no'}"><b>${esc(t('why'))}</b><div>${md(c.why)}</div></div>${q.d && DOM[q.d] ? `<span class="muted" style="font-size:.85rem">${esc(t('domainShort', { n: q.d.slice(1) }))} · ${esc(tx(DOM[q.d]))}</span>` : ''}</div></details>`; }).join('')}
     </div>`;

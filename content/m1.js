@@ -36,6 +36,7 @@ CT.modules.push({
         { t: 'widget', name: 'nextword', cfg: { sets: [
           { en: { pre: 'Every morning I drink a cup of', w: [['coffee', 62], ['tea', 25], ['water', 8], ['juice', 4], ['soup', 1]] }, he: { pre: 'כל בוקר אני שותה כוס', w: [['קפה', 60], ['תה', 25], ['מים', 10], ['מיץ', 4], ['מרק', 1]] } },
           { en: { pre: 'My horse Carlos refuses to work until someone gives him', w: [['apples', 48], ['carrots', 27], ['hay', 15], ['sugar', 8], ['a raise', 2]] }, he: { pre: 'הסוס שלי קרלוס מסרב לעבוד עד שמישהו נותן לו', w: [['תפוחים', 48], ['גזר', 27], ['חציר', 15], ['סוכר', 8], ['העלאה', 2]] } },
+          { en: { pre: 'Winter is', w: [['coming', 85], ['cold', 8], ['over', 4], ['a state of mind', 2], ['a token', 1]] }, he: { pre: 'החורף', w: [['מגיע', 85], ['קר', 8], ['נגמר', 4], ['מצב רוח', 2], ['טוקן', 1]] } },
           { en: { pre: 'The capital of France is', w: [['Paris', 92], ['a', 4], ['located', 2], ['beautiful', 1.5], ['Lyon', 0.5]] }, he: { pre: 'בירת צרפת היא', w: [['פריז', 92], ['עיר', 4], ['יפה', 2], ['ליון', 1.5], ['רחוקה', 0.5]] } },
           { en: { pre: 'Our bakery’s new product is a', w: [['cake', 30], ['bread', 28], ['cookie', 18], ['croissant', 14], ['mystery', 10]] }, he: { pre: 'המוצר החדש של המאפייה הוא', w: [['עוגה', 30], ['לחם', 28], ['עוגייה', 18], ['קרואסון', 14], ['הפתעה', 10]] } }
         ] } },
