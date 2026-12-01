@@ -886,3 +886,9 @@ body.sheet-open { overflow: hidden; }
 /* the five-language quote in the tokens lesson */
 .egg-spot[data-egg="polyglot"] { display: block; padding: 10px 16px; border-inline-start: 3px solid var(--l1); background: var(--l1-soft); border-radius: 0 10px 10px 0; font-style: italic; line-height: 1.7; direction: ltr; unicode-bidi: isolate; text-align: left; }
 :root[dir="rtl"] .egg-spot[data-egg="polyglot"] { border-radius: 10px 0 0 10px; }
+
+/* gem card v2: whole robot, title + short gem title */
+.egg-pop { grid-template-columns: 84px 1fr auto; align-items: end; overflow: visible; }
+.egg-pop img { width: 84px; height: auto; align-self: end; border-bottom-left-radius: 18px; }
+.egg-pop div { padding-block: 16px; }
+.egg-pop .ep-say { font-size: 1rem; line-height: 1.35; }

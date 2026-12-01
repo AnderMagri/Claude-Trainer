@@ -905,16 +905,18 @@
     if (!isNew && !opts.say) return;
     if (isNew) {
       S.eggs[id] = Date.now(); persist({ quiet: true });
-      try { const a = new Audio('assets/audio/gem-found.mp3'); a.volume = 0.2; a.play().catch(() => {}); } catch (e) { /* sound is optional */ }
+      try { const a = new Audio('assets/audio/gem-found.mp3'); a.volume = 0.5; a.play().catch(() => {}); } catch (e) { /* sound is optional */ }
     }
     const n = EGGS.filter((k) => S.eggs[k]).length;
     const old = document.querySelector('.egg-pop'); if (old) old.remove();
     const oldFade = document.querySelector('.egg-fade'); if (oldFade) oldFade.remove();
     document.body.insertAdjacentHTML('beforeend', '<div class="egg-fade" aria-hidden="true"></div>');
     const img = opts.img || 'assets/illustrations/robot/gem.webp';
-    const head = isNew ? `<b>${esc(t('eggFound'))}</b>` : '';
-    const say = opts.say ? `<p class="ep-say" dir="auto">${esc(opts.say)}</p>` : '';
-    const count = isNew ? `<span>${esc(t('eggCount', { n, of: EGGS.length }))}</span>` : '';
+    // card: "Hidden gem found!" + the gem's short title (its first sentence), nothing else
+    const short = opts.say ? String(opts.say).split(/(?<=[.!?…])\s/)[0] : '';
+    const head = `<b>${esc(t('eggFound'))}</b>`;
+    const say = short ? `<p class="ep-say" dir="auto">${esc(short)}</p>` : '';
+    const count = '';
     document.body.insertAdjacentHTML('beforeend', `<div class="egg-pop${opts.say ? ' has-say' : ''}" role="status"><img src="${img}" alt="" width="96" height="99" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><div>${head}${say}${count}</div><button type="button" class="iconbtn" aria-label="${esc(t('close'))}">${icon('x')}</button></div>`);
     const pop = document.querySelector('.egg-pop');
     const fade = document.querySelector('.egg-fade');
