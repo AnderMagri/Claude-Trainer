@@ -405,7 +405,7 @@
         <a class="card tile" href="#exam">${icon('target')}<b class="tnum">${(CT.exam || []).length}</b><span class="muted">${esc(t('tileExam'))}</span></a>
       </div>
       <p class="foot">${md(t('disclaimer'))}</p>
-      <button type="button" class="tulip" aria-label="🌷" onclick="window.CTEgg&&CTEgg('tulip',{say:CTEggSay('tulip')})">🌷</button>
+      <button type="button" class="tulip" aria-label="🌷" onclick="window.CTEgg&&CTEgg('flowers',{say:CTEggSay('flowers')})">🌷</button>
     </div>`;
   }
 
@@ -894,7 +894,7 @@
     }
   });
   // Easter eggs: each one found is saved per reader; a card slides up from the bottom the first time.
-  const EGGS = ['shabbat', 'stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant', 'sharpshooter', 'sunset', 'horse', 'miserables', 'french', 'red', 'flowers', 'russian', 'haiku', 'poem', 'boots', 'arya', 'slimane', 'tulip'];
+  const EGGS = ['shabbat', 'stickers', 'robot', 'carlos', 'winter', 'council', 'knownothing', 'bonus', 'sergeant', 'sharpshooter', 'sunset', 'horse', 'miserables', 'french', 'red', 'flowers', 'russian', 'haiku', 'poem', 'boots', 'arya', 'slimane'];
   // eggFound(id, opts): counts the egg the first time; a joke (opts.say) is shown every time.
   function eggFound(id, opts) {
     opts = opts || {};
