@@ -927,3 +927,7 @@ body.sheet-open { overflow: hidden; }
 :root[lang="he"] .egg-pop .ep-tag { letter-spacing: 0; }
 
 .egg-card .egg-switch { flex-basis: 100%; font-size: .82rem; color: var(--ink-3); margin: 2px 0; }
+
+/* Hidden gems box: title, diamonds, count, switch, one per line */
+.egg-card > div { display: grid; gap: 8px; justify-items: start; }
+.egg-card .egg-switch { justify-self: stretch; }
