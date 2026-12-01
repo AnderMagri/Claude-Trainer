@@ -593,7 +593,7 @@
       const ok = revealQ(el, q, sel);
       if (onResult) onResult(ok);
       STREAK = ok ? STREAK + 1 : 0;
-      if (STREAK === 5) eggFound('sharpshooter', { say: t('egg_sharpshooter') });
+      if (STREAK === 3) eggFound('sharpshooter', { say: t('egg_sharpshooter') });
       if (!ok && (WRONGS[q.id] = (WRONGS[q.id] || 0) + 1) === 3) { // hidden achievement
         eggFound('knownothing');
         $('.fb-slot', el).insertAdjacentHTML('beforeend', `<div class="egg-badge" role="status"><b>🐺 ${esc(t('eggKnowNothing'))}</b><span>${esc(t('eggKnowNothingSub'))}</span></div>`);

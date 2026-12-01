@@ -22,7 +22,7 @@ São 24 ovos no total. O contador aparece em **Settings**, numa linha discreta l
 | 7 | `knownothing` | Qualquer pergunta de prática nas lições: **errar a mesma pergunta 3 vezes** | Selo "🐺 You know nothing… yet." |
 | 8 | `bonus` | No fim de um **simulado** (linha do exame): responder à pergunta bônus | "Every answer is right. But nobody will agree with the ending." |
 | 9 | `sergeant` | Terminar **3 lições em menos de 15 minutos** | "At ease, sergeant! 🫡" / "עמדי נוח, סמלת!" |
-| 10 | `sharpshooter` | Acertar **5 perguntas seguidas** nas lições | "Sharp shooter! 🎯" / "צלפית!" |
+| 10 | `sharpshooter` | Acertar **3 perguntas seguidas** nas lições | "Three in a row. 🎯 Not everybody knows you know how to shoot." / "לא כולם יודעים שאת יודעת לירות." |
 | 11 | `sunset` | Settings: clicar **mais de 3 vezes** na paleta **Sunset** | O robô diz que sabia que você ama as cores do pôr do sol e que pintou com um pincel bem pequeno. |
 
 ## Ovos escondidos em palavras das lições
