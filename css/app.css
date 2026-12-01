@@ -847,3 +847,7 @@ label.btn { cursor: pointer; }
 @keyframes horse-x { to { left: 100%; } }
 @keyframes horse-y { 0%, 100% { bottom: 0; } 50% { bottom: 26px; } }
 @media (prefers-reduced-motion: reduce) { .horse-run .horse { animation-duration: .01s; } }
+
+/* hidden easter egg words: look like normal text, a light dotted line on hover */
+.egg-spot { cursor: pointer; }
+.egg-spot:hover { text-decoration: underline dotted; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }

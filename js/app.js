@@ -187,7 +187,7 @@
     if (Array.isArray(c)) return c.map((x) => (typeof x === 'string' ? x : (x.t || x.title || ''))).join(' ');
     return [c.title, c.body].filter(Boolean).join(' — ');
   }
-  const stripMd = (s) => String(s || '').replace(/\[\[(m\d+(?:-l\d+)?)\]\]/g, (m, id) => window.CTK.refText(id)).replace(/\*\*|`|\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  const stripMd = (s) => String(s || '').replace(/\{\{egg:\w+\|([^}]+)\}\}/g, '$1').replace(/\[\[(m\d+(?:-l\d+)?)\]\]/g, (m, id) => window.CTK.refText(id)).replace(/\*\*|`|\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 
   /* ------------------------------------------------------------- routing */
   let cur = { view: 'home', arg: null };
@@ -915,20 +915,11 @@
     requestAnimationFrame(() => pop.classList.add('in'));
     setTimeout(bye, opts.say ? 9000 : 5500);
   }
-  // Secret words in the glossary search (Words tab).
-  const EGG_WORDS = [
-    ['miserables', /mis[eé]rables|עלובי החיים/i], ['french', /^(voil[aà]|croissant|c'?est la vie|baguette|וואלה|קרואסון)$/i],
-    ['red', /^(red|אדום)$/i], ['flowers', /^(flowers?|flower shop|פרחים|חנות פרחים)$/i],
-    ['russian', /^(matryoshka|babushka|na zdorovie|מטריושקה|בבושקה|נא זדרוביה)$/i], ['haiku', /^(haiku|הייקו)$/i],
-    ['poem', /^(poem|poetry|שירה)$/i], ['boots', /^(boots|soldiers|מגפיים|חיילים)$/i],
-    ['arya', /^(arya|arya stark|valar morghulis|a girl has no name|אריה סטארק|ואלאר מורגוליס)$/i], ['slimane', /^(slimane|סלימאן)$/i]
-  ];
-  function eggWord(q) {
-    q = (q || '').trim(); if (q.length < 3) return;
-    const hit = EGG_WORDS.find(([, re]) => re.test(q)); if (!hit) return;
-    eggFound(hit[0], { say: t('egg_' + hit[0]) });
-  }
   window.CTEgg = eggFound;
+  document.addEventListener('click', (e) => {
+    const spot = e.target.closest && e.target.closest('.egg-spot');
+    if (spot) eggFound(spot.dataset.egg, { say: t('egg_' + spot.dataset.egg) });
+  });
   // Easter egg: tap the cover robot 5 times and it says something (out loud when Claude's voice is available).
   const ROBOT_SAYS = {
     en: ['I have been holding this mug for three hours. I do not drink coffee, but I am very committed.', 'Fun fact: I have never spilled a drop. Mostly because the mug is empty.', 'Thumbs up! It is the only gesture I practised.', 'Please do not tell anyone, but I still count tokens on my fingers.', 'Next station: Tokens. Mind the gap between the prompt and the answer.', 'I passed the exam simulation. Twice. The second time on purpose.', 'My favourite drink? Context. Long context, no sugar.', 'Five taps? You are either very curious or very bored. I respect both.', 'A Lannister always pays his debts. I always pay my tokens.', 'Winter is coming. My context window is not.'],
@@ -1458,7 +1449,7 @@
   }
   MOUNT.glossary = (root) => {
     const s = $('#glSearch', root);
-    s.addEventListener('input', debounce(() => { glQuery = s.value; eggWord(glQuery); render({ noScroll: true }); const n = $('#glSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 200));
+    s.addEventListener('input', debounce(() => { glQuery = s.value; render({ noScroll: true }); const n = $('#glSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 200));
   };
 
   /* --------------------------------------------------------------- PREFS */
@@ -1627,7 +1618,7 @@
       <section class="card" style="display:grid;gap:12px"><b>${esc(t('tourAgain'))}</b><div class="row"><button type="button" class="btn" id="tourBtn">${icon('map')}${esc(t('showTour'))}</button><a class="btn" href="#finish">${icon('award')}${esc(t('seeCompletion'))}</a></div></section>
       <section class="card" style="display:grid;gap:12px;border-color:var(--bad)"><b>${esc(t('resetTitle'))}</b><p class="muted" style="font-size:.94rem">${esc(t('resetD'))}</p><div id="resetZone"><button type="button" class="btn" id="resetBtn" style="color:var(--bad)">${icon('trash')}${esc(t('resetBtn'))}</button></div></section>
       <section class="card secret" id="aboutCard" style="display:grid;gap:8px"><b>${esc(t('aboutTitle'))}</b>${(CT.ui[L].about || CT.ui.en.about).map((p) => `<p class="muted" style="font-size:.94rem">${md(p)}</p>`).join('')}${S.stickers ? `<label class="switch-row"><span>${esc(t('stickersLabel'))}</span><input type="checkbox" role="switch" id="stickerSwitch" checked><span class="switch" aria-hidden="true"></span></label>` : ''}</section>
-      <section class="egg-card"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span><small class="egg-hint">${esc(t('eggHint'))}</small><div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
+      <section class="egg-card"><div><b>${esc(t('eggTitle'))}</b><span class="tnum">${esc(t('eggCounter', { n: EGGS.filter((k) => S.eggs && S.eggs[k]).length, of: EGGS.length }))}</span><div class="egg-dots">${EGGS.map((k) => `<i class="${S.eggs && S.eggs[k] ? 'on' : ''}"></i>`).join('')}</div></div></section>
     </div>`;
   }
   MOUNT.prefs = (root) => {
