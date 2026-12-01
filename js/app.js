@@ -1490,7 +1490,7 @@
 
   /* ------------------------------------------------------------ GLOSSARY */
   let glQuery = '';
-  let glPhAlt = null; // decided once per visit to Words: 40% of the time the placeholder is a hint
+  let glPhAlt = null; // decided once per visit to Words: 60% of the time the placeholder is a hint
   function viewGlossary() {
     const q = glQuery.toLowerCase();
     const items = (CT.glossary || []).slice().sort((a, b) => a.term.localeCompare(b.term))
@@ -1498,7 +1498,7 @@
     return `<div class="view">
       <section class="hero"><span class="eyebrow">${esc(t('tabGlossary'))}</span><h1>${esc(t('glTitle'))}</h1><p>${md(t('glIntro'))}</p></section>
       <label class="sr" for="glSearch">${esc(t('search'))}</label>
-      <input type="search" id="glSearch" placeholder="${esc(t((glPhAlt === null ? (glPhAlt = Math.random() < 0.4) : glPhAlt) && !(S.eggs && S.eggs.miserables) ? 'searchNovel' : 'searchGlossary'))}" value="${esc(glQuery)}">
+      <input type="search" id="glSearch" placeholder="${esc(t((glPhAlt === null ? (glPhAlt = Math.random() < 0.6) : glPhAlt) && !(S.eggs && S.eggs.miserables) ? 'searchNovel' : 'searchGlossary'))}" value="${esc(glQuery)}">
       <div class="gl-list">${items.map((g) => `<div class="gl-item"><h3><span dir="ltr">${esc(g.term)}</span>${L === 'he' && g.heTerm ? `<small>${esc(g.heTerm)}</small>` : ''}</h3><p>${md(L === 'he' ? (g.he || g.en) : g.en)}</p></div>`).join('') || `<div class="empty"><p>${esc(t('noMatches'))}</p></div>`}</div>
     </div>`;
   }
