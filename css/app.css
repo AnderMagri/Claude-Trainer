@@ -870,4 +870,4 @@ label.btn { cursor: pointer; }
 .egg-dots i { width: 9px; height: 9px; border-radius: 1px; transform: rotate(45deg); }
 
 /* touch screens have no hover: keep the faint dotted line always visible there */
-@media (hover: none) { .egg-spot { text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 10%, transparent); text-underline-offset: 3px; } }
+@media (hover: none), (pointer: coarse), (max-width: 700px) { .egg-spot { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-decoration-color: rgba(128, 128, 128, .35); text-underline-offset: 3px; } }

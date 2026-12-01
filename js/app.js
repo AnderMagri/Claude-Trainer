@@ -762,7 +762,7 @@
       // easter egg: three lessons finished within 15 minutes
       const fast = Object.values(S.done).filter((ts) => Date.now() - ts < 15 * 60 * 1000).length >= 3;
       const nxt = l.idx === l.mod.lessons.length - 1 ? (l.mod.extra ? l.mod.id : l.mod.id + '-quiz') : (LESSONS[l.gi + 1] && LESSONS[l.gi + 1].id);
-      toast(fast ? t('eggSergeant') : t('lessonDoneToast'));
+      toast(t('lessonDoneToast'));
       if (fast) setTimeout(() => eggFound('sergeant'), 900);
       if (nxt) go(nxt); else render({ keepScroll: true });
     });
@@ -898,6 +898,7 @@
   // eggFound(id, opts): counts the egg the first time; a joke (opts.say) is shown every time.
   function eggFound(id, opts) {
     opts = opts || {};
+    if (!opts.say && CT.ui.en['egg_' + id]) opts.say = t('egg_' + id);
     if (EGGS.indexOf(id) < 0) return;
     if (!S.eggs) S.eggs = {};
     const isNew = !S.eggs[id];
