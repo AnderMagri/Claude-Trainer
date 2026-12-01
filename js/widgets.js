@@ -17,7 +17,7 @@
       nextword: 'Next-word predictor', temp: 'Randomness (temperature)', predictable: 'predictable', creative: 'creative', generate: 'Let the model pick', another: 'New sentence', picks: 'Picks so far',
       tlow: 'Low randomness: the model almost always picks the most likely word. Good for facts and code.', thigh: 'High randomness: less likely words get a real chance. More variety, more risk of nonsense.', tmid: 'Medium randomness: usually the top word, sometimes a surprise.',
       tokenizer: 'Token counter', yourText: 'Type or paste any text', chars: 'characters', words: 'words', tokens: 'tokens (approx.)', ofWindow: 'of a 1M-token context window', tokNote: 'This is an estimate for learning. Real tokenizers split text a little differently. Hebrew and other non-English text usually needs more tokens per word.',
-      promptbuilder: 'Prompt builder', ingredients: 'Add ingredients to the prompt', yourPrompt: 'Your prompt', quality: 'Prompt strength', copy: 'Copy', openClaude: 'Open in Claude', askHere: 'Ask Claude here', missing: 'Try adding', allIn: 'All ingredients in. This is a strong prompt.',
+      promptbuilder: 'Prompt builder', ingredients: 'Add ingredients to the prompt', yourPrompt: 'Your prompt', quality: 'Prompt strength', copy: 'Copy', openClaude: 'Test in Claude', askHere: 'Ask Claude here', missing: 'Try adding', allIn: 'All ingredients in. This is a strong prompt.',
       chat: 'Practice with Claude', send: 'Send', thinking: 'Claude is thinking…', liveOff: 'Live answers work when this page is opened inside Claude (claude.ai). Here is a sample answer, and a button to try it in Claude.', liveOn: 'Live: answers come from Claude, using your own Claude account.', placeholder: 'Write your message…', clear: 'Clear chat', errRate: 'Too many requests right now. Wait a moment and try again.', errNo: 'Live answers are turned off for this page. You can still try the prompt in Claude.',
       mcp: 'MCP setup builder', pickServers: 'Pick what Claude should connect to', config: 'Config file (example)', host: 'Claude app (host)', client: 'MCP client', mcpNote: 'Example settings for learning. Check each server\'s own docs for exact values.',
       agentloop: 'Watch an agent work', nextStep: 'Next step', restart: 'Start over', loopDone: 'Task finished. Notice how Claude checked its own work before saying it was done.',
@@ -37,7 +37,7 @@
       nextword: 'מנחש המילה הבאה', temp: 'רמת אקראיות (טמפרטורה)', predictable: 'צפוי', creative: 'יצירתי', generate: 'תן למודל לבחור', another: 'משפט חדש', picks: 'בחירות עד עכשיו',
       tlow: 'אקראיות נמוכה: המודל כמעט תמיד בוחר את המילה הכי סבירה. טוב לעובדות ולקוד.', thigh: 'אקראיות גבוהה: גם מילים פחות סבירות נבחרות. יותר גיוון, אבל גם יותר סיכוי לשטויות.', tmid: 'אקראיות בינונית: לרוב המילה הראשונה, לפעמים הפתעה.',
       tokenizer: 'מונה טוקנים', yourText: 'כתבו או הדביקו טקסט', chars: 'תווים', words: 'מילים', tokens: 'טוקנים (הערכה)', ofWindow: 'מחלון הקשר של מיליון טוקנים', tokNote: 'זו הערכה ללימוד בלבד. המודל האמיתי מחלק קצת אחרת. בעברית בדרך כלל יש יותר טוקנים לכל מילה מאשר באנגלית.',
-      promptbuilder: 'בונה הפרומפטים', ingredients: 'הוסיפו רכיבים לפרומפט', yourPrompt: 'הפרומפט שלכם', quality: 'חוזק הפרומפט', copy: 'העתק', openClaude: 'פתח ב-Claude', askHere: 'שאל את Claude כאן', missing: 'כדאי להוסיף', allIn: 'כל הרכיבים בפנים. זה פרומפט חזק.',
+      promptbuilder: 'בונה הפרומפטים', ingredients: 'הוסיפו רכיבים לפרומפט', yourPrompt: 'הפרומפט שלכם', quality: 'חוזק הפרומפט', copy: 'העתק', openClaude: 'נסו ב-Claude', askHere: 'שאל את Claude כאן', missing: 'כדאי להוסיף', allIn: 'כל הרכיבים בפנים. זה פרומפט חזק.',
       chat: 'מתרגלים עם Claude', send: 'שלח', thinking: 'Claude חושב…', liveOff: 'תשובות חיות עובדות כשהעמוד פתוח בתוך Claude ‏(claude.ai). הנה תשובה לדוגמה, וכפתור לנסות ב-Claude.', liveOn: 'חי: התשובות מגיעות מ-Claude, דרך החשבון שלכם.', placeholder: 'כתבו הודעה…', clear: 'נקה שיחה', errRate: 'יותר מדי בקשות כרגע. חכו רגע ונסו שוב.', errNo: 'תשובות חיות כבויות בעמוד הזה. אפשר עדיין לנסות את הפרומפט ב-Claude.',
       mcp: 'בונה הגדרות MCP', pickServers: 'בחרו למה Claude יתחבר', config: 'קובץ הגדרות (דוגמה)', host: 'אפליקציית Claude ‏(Host)', client: 'לקוח MCP', mcpNote: 'הגדרות לדוגמה, לצורך לימוד. את הערכים המדויקים בודקים בתיעוד של כל שרת.',
       agentloop: 'צפו בסוכן עובד', nextStep: 'הצעד הבא', restart: 'מההתחלה', loopDone: 'המשימה הסתיימה. שימו לב: Claude בדק את העבודה של עצמו לפני שאמר "סיימתי".',
@@ -928,7 +928,7 @@
       <p class="w-note ch-status"></p>
       <div class="chatlog" aria-live="polite"></div>
       <form class="chat-form"><label class="sr">${esc(ws(ctx, 'placeholder'))}</label><textarea class="ch-in" dir="auto" placeholder="${esc(ws(ctx, 'placeholder'))}" style="min-height:76px">${esc(ctx.tx(cfg.starter) || '')}</textarea>
-      <div class="row"><button type="submit" class="btn primary">${icon('next', 'flip')}${esc(ws(ctx, 'send'))}</button><a class="btn ch-open" target="_blank" rel="noopener">${icon('external')}${esc(ws(ctx, 'openClaude'))}</a></div></form></div></div>`;
+      <div class="row"><button type="button" class="btn primary ch-copy">${icon('copy')}${esc(ws(ctx, 'copy'))}</button><a class="btn ch-open" target="_blank" rel="noopener">${icon('external')}${esc(ws(ctx, 'openClaude'))}</a></div></form></div></div>`;
   }
   function chatMount(el, b, ctx) {
     const cfg = b.cfg || {}; const log = $('.chatlog', el); const ta = $('.ch-in', el); const msgs = [];
@@ -936,6 +936,7 @@
     let last = '';
     const upd = () => { open.href = 'https://claude.ai/new?q=' + encodeURIComponent(ta.value || last || ctx.tx(cfg.starter) || ''); $('.ch-status', el).textContent = ctx.Ext.sample ? ws(ctx, 'liveOn') : ws(ctx, 'liveOff'); };
     ta.addEventListener('input', upd); upd(); setTimeout(upd, 1500); setTimeout(upd, 5000);
+    $('.ch-copy', el).addEventListener('click', async () => { const ok = await ctx.copyText(ta.value || ctx.tx(cfg.starter) || ''); ctx.toast(ok ? ctx.t('copied') : ctx.t('copyFailed')); });
     const add = (cls, text) => { const d = document.createElement('div'); d.className = 'msg ' + cls; d.setAttribute('dir', 'auto'); d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
     $('.ch-clear', el).addEventListener('click', () => { msgs.length = 0; log.innerHTML = ''; });
     $('form', el).addEventListener('submit', async (e) => {
