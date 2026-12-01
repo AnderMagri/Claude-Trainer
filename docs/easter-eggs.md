@@ -1,0 +1,58 @@
+# Claude Trainer: lista secreta de easter eggs
+
+São 21 ovos no total. O contador aparece em **Settings**, numa linha discreta logo abaixo do card **About**.
+
+- Cada ovo é contado uma vez só e fica salvo para cada leitor.
+- Quando alguém encontra um ovo pela primeira vez, sobe da parte de baixo da tela um card com o robô segurando um ovo e a mensagem **"Easter egg found!"**.
+- As piadas aparecem de novo toda vez que a pessoa repete a ação, mas o ovo não conta de novo.
+
+## Ovos que você ativa com uma ação
+
+| # | ID | Como achar | O que acontece |
+|---|---|---|---|
+| 1 | `stickers` | Settings: tocar **7 vezes** em qualquer lugar do card About | Liga os stickers. Aparece um interruptor "Show stickers" no About para desligar. |
+| 2 | `robot` | Página inicial: tocar **5 vezes** no robô da capa (o da caneca) | O robô diz uma de 10 frases, com voz gravada: Liam em inglês, George em hebraico. |
+| 3 | `carlos` | Lição 1.1 (What is an LLM?): no jogo da próxima palavra, clicar em **New sentence** até chegar no Carlos (é a 2ª frase) | Frase do cavalo Carlos; "apples" é a resposta mais provável. |
+| 4 | `winter` | Mesmo jogo, 3ª frase | "Winter is…" (coming 85%, …, a token 1%). |
+| 5 | `horse` | Mesmo jogo, com a frase do Carlos na tela: tocar **3 vezes** na frase | Um cavalo atravessa o exercício pulando 3 obstáculos. "One apple = three jumps." |
+| 6 | `council` | Linha Writing with Claude, lição de estilo e voz: **copiar** o prompt "Just for fun: a royal council" | O ovo conta quando o prompt é copiado. |
+| 7 | `knownothing` | Qualquer pergunta de prática nas lições: **errar a mesma pergunta 3 vezes** | Selo "🐺 You know nothing… yet." |
+| 8 | `bonus` | No fim de um **simulado** (linha do exame): responder à pergunta bônus | "Every answer is right. But nobody will agree with the ending." |
+| 9 | `sergeant` | Terminar **3 lições em menos de 15 minutos** | "At ease, sergeant! 🫡" / "עמדי נוח, סמלת!" |
+| 10 | `sharpshooter` | Acertar **5 perguntas seguidas** nas lições | "Sharp shooter! 🎯" / "צלפית!" |
+| 11 | `sunset` | Settings: clicar **mais de 3 vezes** na paleta **Sunset** | O robô diz que sabia que você ama as cores do pôr do sol e que pintou com um pincel bem pequeno. |
+
+## Ovos escondidos em palavras das lições
+
+São palavras normais no meio do texto. Só aparece um pontilhado leve quando o mouse passa por cima. É só clicar.
+
+| # | ID | Lição | Palavra (EN / HE) | Piada |
+|---|---|---|---|---|
+| 12 | `french` | 1.1 What is an LLM? | "a croissant in Paris" / "קרואסון בפריז" | Voilà! C'est la vie: até a IA erra. 🥐 |
+| 13 | `arya` | 1.7 Checking and improving answers | "a girl with no name" / "נערה בלי שם" | A girl has no name. A prompt has no context. 🗡️ |
+| 14 | `red` | Design basics every builder needs (linha de design) | "red" / "אדום" | Vermelho, sua cor favorita; também é a cor de todo botão importante. |
+| 15 | `flowers` | Building chatbots | "flower shop" / "חנות פרחים" | Cartão para 12 rosas → "Sugiro 24." 💐 |
+| 16 | `russian` | Many agents, many models: Orca | "matryoshka" / "מטריושקה" | Na zdorovie! Contexto dentro de contexto. 🪆 |
+| 17 | `miserables` | Writing a book | "Les Misérables" / "עלובי החיים" | ~1.500 páginas; o Claude resume em 3 linhas. 📚 |
+| 18 | `haiku` | Poetry: form, sound and image | "haiku" / "הייקו" | Haicai sobre tokens. 🌧️ |
+| 19 | `poem` | Poetry | "poem" / "שיר" | Poema "Roses are red" sobre prompts. 🌹 |
+| 20 | `boots` | Poetry | "marching boots" / "מגפיים צועדים" | Poema que termina com "o som das botas dos meus soldados". 🥾 |
+| 21 | `slimane` | Working as a professional writer | "the slow ballads" / "הבלדות האיטיות" | "Pelo menos eu não sou chato como o Slimane." 🎤 |
+
+## O único ovo que funciona digitando
+
+- **Les Misérables** (`miserables`) também é encontrado digitando "misérables", "miserables" ou "עלובי החיים" na busca da aba **Words**.
+- **Dica**: só aparece depois de 10 ovos encontrados, e só se esse ainda não foi achado. Ela fica embaixo do About:
+  - "Psst… the Words search has read a very long French novel. Ask it about the miserable ones."
+
+## Onde fica no código
+
+- Lista de IDs e lógica: `js/app.js`. Procure `const EGGS` e `function eggFound`.
+- Textos das piadas (EN/HE): `content/ui.js`. Procure `egg_` e `eggSergeant`.
+- Palavras escondidas no texto: marcadas como `{{egg:ID|texto}}` nos arquivos `content/m*.js`.
+- Cavalo e jogo da próxima palavra: `js/widgets.js`. Procure `horse-run`.
+- Vozes do robô: `assets/audio/robot/en-1.mp3` até `en-10.mp3` e `he-1.mp3` até `he-10.mp3`.
+
+## Pendente
+
+- Agendado para 2/dez: gerar com o Krea o cavalinho Carlos e o robô com pincel, para trocar o emoji 🐎 e a imagem do ovo do Sunset.
