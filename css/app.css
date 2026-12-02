@@ -940,3 +940,8 @@ body.sheet-open { overflow: hidden; }
 /* gem card: the coloured bar sits inside the card, only the robot stands outside */
 .egg-pop { padding-top: 24px; }
 .egg-pop::before { inset: 10px 16px auto 16px; height: 4px; border-radius: 4px; }
+
+/* gem card v4: the bar hugs the top edge from inside; the robot stands on that same edge, outside */
+.egg-pop { padding-top: 20px; }
+.egg-pop::before { inset: 0 18px auto 18px; height: 4px; border-radius: 0 0 4px 4px; }
+.egg-pop img { bottom: 100%; margin-bottom: 0; }
