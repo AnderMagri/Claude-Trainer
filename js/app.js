@@ -915,7 +915,7 @@
     const old = document.querySelector('.egg-pop'); if (old) old.remove();
     const oldFade = document.querySelector('.egg-fade'); if (oldFade) oldFade.remove();
     document.body.insertAdjacentHTML('beforeend', '<div class="egg-fade" aria-hidden="true"></div>');
-    const img = opts.img || 'assets/illustrations/robot/gem.webp';
+    const img = opts.img || EGG_IMG[id] || 'assets/illustrations/robot/gem.webp';
     // card: "Hidden gem found!" + the gem's short title (its first sentence), nothing else
     const short = opts.say ? String(opts.say) : '';
     const head = (opts.tag ? `<span class="ep-tag">${esc(opts.tag)}</span>` : '') + `<b>${esc(t('eggFound'))}</b>`;
@@ -929,7 +929,13 @@
     requestAnimationFrame(() => { pop.classList.add('in'); if (fade) fade.classList.add('in'); });
   }
   window.CTEgg = eggFound;
-  const EGG_IMG = { poe: 'assets/illustrations/robot/poe.webp' }; // gems with their own robot picture
+  // each gem has its own robot picture; a few reuse an existing one
+  const EGG_IMG = (() => {
+    const m = {};
+    EGGS.forEach((k) => { m[k] = 'assets/illustrations/gems/' + k + '.webp'; });
+    Object.assign(m, { poe: 'assets/illustrations/robot/poe.webp', sunset: 'assets/illustrations/robot/brush.webp', shabbat: 'assets/illustrations/robot/holiday-shabbat.webp', flowers: 'assets/illustrations/extra/robot-tulips.webp', torah: 'assets/illustrations/robot/holiday-simchat.webp' });
+    return m;
+  })();
   window.CTEggSay = (k) => t('egg_' + k);
   setTimeout(() => { if (today().getDay() === 5) eggFound('shabbat', { say: t('hol_shabbat'), img: 'assets/illustrations/robot/holiday-shabbat.webp' }); }, 2500);
   // Jewish holidays: a greeting on the home page, from a day or two before. Uses the browser's Hebrew calendar.
