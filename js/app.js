@@ -986,35 +986,22 @@
     if (++robotTaps < 5) return;
     robotTaps = 0;
     const list = ROBOT_SAYS[L] || ROBOT_SAYS.en;
-    const k0 = (robotLast + 1) % list.length; // go through the quotes in order; arrows move back and forth
-    eggFound('robot', { say: t('egg_robot') });
+    let k; do { k = Math.floor(Math.random() * list.length); } while (k === robotLast && list.length > 1);
+    robotLast = k;
+    eggFound('robot', { say: t('egg_robot'), tag: t('robotQuoteShort', { n: k + 1, of: list.length }) });
     const old = document.querySelector('.robot-say'); if (old) old.remove();
-    img.insertAdjacentHTML('afterend', `<div class="robot-say" role="status" dir="auto"><div class="rs-nav"><button type="button" class="rs-prev" aria-label="${esc(t('robotPrev'))}">‹</button><span class="rs-num tnum"></span><button type="button" class="rs-next" aria-label="${esc(t('robotNext'))}">›</button></div><p></p><small class="rs-hint">${esc(t('robotHint'))}</small></div>`);
-    const box = img.nextElementSibling;
-    // on phones the gem card and its fade cover the lower half: bring the bubble (and its arrows) to the top
-    requestAnimationFrame(() => box.scrollIntoView({ block: 'start', behavior: 'smooth' }));
-    let hideT = 0;
-    const show = async (k) => {
-      k = (k + list.length) % list.length; robotLast = k;
-      $('.rs-num', box).textContent = `${k + 1}/${list.length}`;
-      $('p', box).textContent = list[k];
-      box.classList.remove('no-sound'); $('.rs-hint', box).textContent = t('robotHint');
-      clearTimeout(hideT); hideT = setTimeout(() => box.remove(), 20000);
-      // Recorded lines (assets/audio/robot/{en|he}-{n}.mp3) play everywhere; Claude's voice is only a fallback.
-      let ok = false;
-      try {
-        stopTTS();
-        if (robotAudio) robotAudio.pause();
-        robotAudio = new Audio(`assets/audio/robot/${L === 'he' ? 'he' : 'en'}-${k + 1}.mp3`);
-        await robotAudio.play(); ok = true;
-      } catch (err) { ok = false; }
-      if (!ok && Ext.tts) { try { await Ext.tts.speak([{ text: list[k], id: 'robot' }], { language: L }); ok = true; } catch (err) { ok = false; } }
-      if (!ok && box.isConnected && robotLast === k) { box.classList.add('no-sound'); $('.rs-hint', box).textContent = t('robotNoSound'); }
-    };
-    // ‹ and › follow the reading direction: in Hebrew the arrows are mirrored, so "next" is still the one pointing forward
-    $('.rs-prev', box).addEventListener('click', () => show(robotLast - 1));
-    $('.rs-next', box).addEventListener('click', () => show(robotLast + 1));
-    show(k0);
+    img.insertAdjacentHTML('afterend', `<div class="robot-say" role="status" dir="auto"><span class="rs-num">${esc(t('robotQuote', { n: k + 1, of: list.length }))}</span><p>${esc(list[k])}</p><small class="rs-hint">${esc(t('robotHint'))}</small></div>`);
+    const box = img.nextElementSibling; setTimeout(() => box.remove(), 9000);
+    // Recorded lines (assets/audio/robot/{en|he}-{n}.mp3) play everywhere; Claude's voice is only a fallback.
+    let ok = false;
+    try {
+      stopTTS();
+      if (robotAudio) robotAudio.pause();
+      robotAudio = new Audio(`assets/audio/robot/${L === 'he' ? 'he' : 'en'}-${k + 1}.mp3`);
+      await robotAudio.play(); ok = true;
+    } catch (err) { ok = false; }
+    if (!ok && Ext.tts) { try { await Ext.tts.speak([{ text: list[k], id: 'robot' }], { language: L }); ok = true; } catch (err) { ok = false; } }
+    if (!ok && box.isConnected) { box.classList.add('no-sound'); $('.rs-hint', box).textContent = t('robotNoSound'); }
   });
   // "Open in Claude" links: copy the prompt first (claude.ai does not always fill it in), then open a new tab.
   document.addEventListener('click', async (e) => {

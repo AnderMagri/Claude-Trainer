@@ -946,4 +946,3 @@ body.sheet-open { overflow: hidden; }
 .egg-pop::before { inset: 0 18px auto 18px; height: 4px; border-radius: 0 0 4px 4px; }
 .egg-pop img { bottom: 100%; margin-bottom: 0; }
 
-.robot-say { scroll-margin-top: 72px; position: relative; z-index: 95; }
