@@ -929,6 +929,7 @@
     requestAnimationFrame(() => { pop.classList.add('in'); if (fade) fade.classList.add('in'); });
   }
   window.CTEgg = eggFound;
+  const EGG_IMG = { poe: 'assets/illustrations/robot/poe.webp' }; // gems with their own robot picture
   window.CTEggSay = (k) => t('egg_' + k);
   setTimeout(() => { if (today().getDay() === 5) eggFound('shabbat', { say: t('hol_shabbat'), img: 'assets/illustrations/robot/holiday-shabbat.webp' }); }, 2500);
   // Jewish holidays: a greeting on the home page, from a day or two before. Uses the browser's Hebrew calendar.
@@ -972,7 +973,7 @@
       setTimeout(() => { const h = document.querySelector('.horse-run'); if (h) h.remove(); }, 4200);
       eggFound('horse', { say: t('egg_horse') }); return;
     }
-    if (spot) { if (spot.dataset.egg === 'qa') spot.classList.add('fixed'); eggFound(spot.dataset.egg, { say: t('egg_' + spot.dataset.egg) }); }
+    if (spot) { if (spot.dataset.egg === 'qa') spot.classList.add('fixed'); eggFound(spot.dataset.egg, { say: t('egg_' + spot.dataset.egg), img: EGG_IMG[spot.dataset.egg] }); }
   });
   // Easter egg: tap the cover robot 5 times and it says something (out loud when Claude's voice is available).
   const ROBOT_SAYS = {
