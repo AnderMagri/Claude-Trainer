@@ -762,7 +762,8 @@
     if (doneBtn) doneBtn.addEventListener('click', () => {
       S.done[l.id] = Date.now(); persist();
       // easter egg: three lessons finished within 15 minutes
-      const fast = Object.values(S.done).filter((ts) => Date.now() - ts < 15 * 60 * 1000).length >= 3;
+      // only at the third lesson of a run, not again at the fourth, fifth…
+      const fast = Object.values(S.done).filter((ts) => Date.now() - ts < 15 * 60 * 1000).length === 3;
       const nxt = l.idx === l.mod.lessons.length - 1 ? (l.mod.extra ? l.mod.id : l.mod.id + '-quiz') : (LESSONS[l.gi + 1] && LESSONS[l.gi + 1].id);
       toast(t('lessonDoneToast'));
       if (fast) setTimeout(() => eggFound('sergeant'), 900);
