@@ -991,6 +991,8 @@
     const old = document.querySelector('.robot-say'); if (old) old.remove();
     img.insertAdjacentHTML('afterend', `<div class="robot-say" role="status" dir="auto"><div class="rs-nav"><button type="button" class="rs-prev" aria-label="${esc(t('robotPrev'))}">‹</button><span class="rs-num tnum"></span><button type="button" class="rs-next" aria-label="${esc(t('robotNext'))}">›</button></div><p></p><small class="rs-hint">${esc(t('robotHint'))}</small></div>`);
     const box = img.nextElementSibling;
+    // on phones the gem card and its fade cover the lower half: bring the bubble (and its arrows) to the top
+    requestAnimationFrame(() => box.scrollIntoView({ block: 'start', behavior: 'smooth' }));
     let hideT = 0;
     const show = async (k) => {
       k = (k + list.length) % list.length; robotLast = k;
