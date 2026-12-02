@@ -794,7 +794,7 @@
   }
   function nextwordMount(el, b, ctx) {
     const sets = (b.cfg && b.cfg.sets) || [];
-    let si = 0; let counts = {};
+    let si = 0; let counts = {}; let eggSi = -1;
     const T = $('.nw-t', el);
     function dist() {
       const s = ctx.tx(sets[si]); const tv = +T.value;
@@ -806,7 +806,8 @@
       const s = ctx.tx(sets[si]); const d = dist();
       $('.nw-pre', el).textContent = s.pre;
       el.dataset.carlos = /Carlos|קרלוס/.test(s.pre) ? '1' : '';
-      if (window.CTEgg) { if (/Carlos|קרלוס/.test(s.pre)) window.CTEgg('carlos', { onlyNew: true }); else if (/^(Winter is|החורף)$/.test(s.pre)) window.CTEgg('winter', { onlyNew: true }); }
+      // gems only when a new sentence appears, not when the slider or 'Let the model pick' repaints it
+      if (window.CTEgg && si !== eggSi) { eggSi = si; if (/Carlos|קרלוס/.test(s.pre)) window.CTEgg('carlos'); else if (/^(Winter is|החורף)$/.test(s.pre)) window.CTEgg('winter'); }
       $('.blank', el).textContent = picked || '___';
       $('.nw-tv', el).textContent = (+T.value).toFixed(1);
       $('.probs', el).innerHTML = d.map((x) => `<div class="prob${picked === x.word ? ' picked' : ''}"><b dir="auto">${esc(x.word)}</b><span class="bar"><i style="width:${(x.p * 100).toFixed(1)}%"></i></span><span class="tnum">${Math.round(x.p * 100)}%</span></div>`).join('');

@@ -583,7 +583,7 @@
     }));
   }
   const selectedOf = (el) => $$('.opt', el).filter((b) => b.getAttribute('aria-checked') === 'true').map((b) => +b.dataset.j);
-  const WRONGS = {}; let STREAK = 0;
+  let WRONG_RUN = 0; let STREAK = 0;
   function mountPracticeQ(el, q, onResult) {
     wireOptions(el, q);
     const btn = $('[data-qcheck]', el);
@@ -595,7 +595,8 @@
       if (onResult) onResult(ok);
       STREAK = ok ? STREAK + 1 : 0;
       if (STREAK === 3) eggFound('sharpshooter', { say: t('egg_sharpshooter') });
-      if (!ok && (WRONGS[q.id] = (WRONGS[q.id] || 0) + 1) === 3) { // hidden achievement
+      WRONG_RUN = ok ? 0 : WRONG_RUN + 1;
+      if (!ok && WRONG_RUN === 3) { // hidden achievement: three wrong answers in a row
         eggFound('knownothing');
         $('.fb-slot', el).insertAdjacentHTML('beforeend', `<div class="egg-badge" role="status"><b>🐺 ${esc(t('eggKnowNothing'))}</b><span>${esc(t('eggKnowNothingSub'))}</span></div>`);
       }

@@ -19,7 +19,7 @@ São 32 gems no total. No máximo 2 por lição. O contador aparece em **Setting
 | 4 | `winter` | Mesmo jogo, 3ª frase | "Winter is…" (coming 85%, …, a token 1%). |
 | 5 | `horse` | Lição **Deploying to the internet** (Linha 4): clicar em "show jumping" / "קפיצות ראווה" | O Carlos atravessa a tela pulando 3 obstáculos. "One apple = three jumps." |
 | 6 | `council` | Linha Writing with Claude, lição de estilo e voz: **copiar** o prompt "Just for fun: a royal council" | O ovo conta quando o prompt é copiado. |
-| 7 | `knownothing` | Qualquer pergunta de prática nas lições: **errar a mesma pergunta 3 vezes** | Selo "🐺 You know nothing… yet." |
+| 7 | `knownothing` | Qualquer pergunta de prática nas lições: **errar 3 perguntas seguidas** | Selo "🐺 You know nothing… yet." |
 | 8 | `bonus` | No fim de um **simulado** (linha do exame): responder à pergunta bônus | "Every answer is right. But nobody will agree with the ending." |
 | 9 | `sergeant` | Terminar **3 lições em menos de 15 minutos** | "At ease, sergeant! 🫡" / "עמדי נוח, סמלת!" |
 | 10 | `sharpshooter` | Acertar **3 perguntas seguidas** nas lições | "Three in a row. 🎯 Not everybody knows you know how to shoot." / "לא כולם יודעים שאת יודעת לירות." |
