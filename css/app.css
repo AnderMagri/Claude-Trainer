@@ -931,3 +931,12 @@ body.sheet-open { overflow: hidden; }
 /* Hidden gems box: title, diamonds, count, switch, one per line */
 .egg-card > div { display: grid; gap: 8px; justify-items: start; }
 .egg-card .egg-switch { justify-self: stretch; }
+
+/* robot bubble: ‹ 2/10 › to go through the quotes */
+.robot-say .rs-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.robot-say .rs-nav button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule); background: transparent; color: var(--ink); font-size: 1.15rem; line-height: 1; cursor: pointer; }
+.robot-say .rs-nav button:hover { background: var(--rule); }
+.robot-say .rs-num { font-size: .85rem; color: var(--ink-2); min-width: 3.2em; text-align: center; text-transform: none; letter-spacing: 0; margin: 0; }
+/* gem card: the coloured bar sits inside the card, only the robot stands outside */
+.egg-pop { padding-top: 24px; }
+.egg-pop::before { inset: 10px 16px auto 16px; height: 4px; border-radius: 4px; }
