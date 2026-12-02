@@ -946,3 +946,11 @@ body.sheet-open { overflow: hidden; }
 .egg-pop::before { inset: 0 18px auto 18px; height: 4px; border-radius: 0 0 4px 4px; }
 .egg-pop img { bottom: 100%; margin-bottom: 0; }
 
+
+/* phones: the market-map robot stands on the top edge of the card, the text uses the full width */
+@media (max-width: 640px) {
+  .market-card { grid-template-columns: 1fr 36px; margin-top: 118px; padding: 18px; overflow: visible; position: relative; }
+  .mc-robot { position: absolute; bottom: 100%; inset-inline-end: 18px; margin: 0; }
+  .mc-robot img { width: 104px; }
+}
+@media (max-width: 640px) { .market-card::before { inset: 0 18px auto 18px; border-radius: 0 0 4px 4px; } }
