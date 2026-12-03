@@ -13,7 +13,7 @@ São 32 gems no total. No máximo 2 por lição. O contador aparece em **Setting
 | # | ID | Como achar | O que acontece |
 |---|---|---|---|
 | 0 | `shabbat` | Abrir o curso numa **sexta-feira** | Aparece "Shabbat shalom! 🕯️🕯️" / "שבת שלום!", e também o cumprimento abaixo da capa. |
-| 1 | `stickers` | Settings: tocar **7 vezes** em qualquer lugar do card About | Liga os stickers. Aparece um interruptor "Show stickers" no About para desligar. |
+| 1 | `stickers` | Settings: tocar **7 vezes** em qualquer lugar do card About | Liga os stickers da Lana: todas as imagens de robô (lições, gems, feriados, market map) viram a Lana. Aparece um interruptor "Lana’s stickers" no About para desligar. Nos temas judaicos, a Lana nunca usa talit nem kipá. |
 | 2 | `robot` | Página inicial: tocar **5 vezes** no robô da capa (o da caneca) | O robô diz uma de 10 frases, com voz gravada: Liam em inglês, George em hebraico. |
 | 3 | `carlos` | Lição 1.1 (What is an LLM?): no jogo da próxima palavra, clicar em **New sentence** até chegar no Carlos (é a 2ª frase) | Frase do cavalo Carlos; "apples" é a resposta mais provável. |
 | 4 | `winter` | Mesmo jogo, 3ª frase | "Winter is…" (coming 85%, …, a token 1%). |

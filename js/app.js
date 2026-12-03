@@ -32,6 +32,8 @@
   // Both languages use the character stickers (the robot-only set stays in assets/stickers/robot/).
   // Stickers are hidden by default. A secret switch in Settings (tap the About title 7 times) turns them on.
   const showArt = () => !!S.stickers;
+  // with Lana's stickers on, every robot illustration is swapped for Lana's version (same path under assets/stickers/lana/)
+  const ill = (p) => (S.stickers && p.startsWith('assets/illustrations/') && !p.endsWith('/horse.webp') ? p.replace('assets/illustrations/', 'assets/stickers/lana/') : p);
   const artSrc = (m) => (showArt() && LINE_ART[m.id] ? `assets/stickers/lines/${LINE_ART[m.id]}.webp` : '');
   const lineArt = (m, cls) => { const src = artSrc(m); return src ? `<img class="${cls}" src="${src}" alt=""${cls === 'line-thumb' ? ' loading="lazy"' : ''}>` : ''; };
   const lineVars = (line) => `--c:var(--${line});--ci:var(--${line}-ink);--cs:var(--${line}-soft);--on-c:var(--on-${line});--accent:var(--${line});--accent-ink:var(--${line}-ink);--accent-soft:var(--${line}-soft);--on-accent:var(--on-${line})`;
@@ -325,7 +327,7 @@
   function marketCardHTML() {
     const l = LBY[MARKET_ID]; if (!l) return '';
     const n = (CT.market && CT.market.items || []).length;
-    return `<a class="market-card" href="#${l.id}"><span class="mc-robot" aria-hidden="true"><img src="assets/illustrations/robot/medal.webp" alt="" loading="lazy"></span><span class="mc-text"><span class="mc-eyebrow">${esc(t('marketEyebrow'))}</span><b>${esc(tx(l.title))}</b><span class="mc-sub">${esc(t('marketSub', { n }))}</span></span><span class="mc-go" aria-hidden="true">${icon('next', 'flip')}</span></a>`;
+    return `<a class="market-card" href="#${l.id}"><span class="mc-robot" aria-hidden="true"><img src="${ill('assets/illustrations/robot/medal.webp')}" alt="" loading="lazy"></span><span class="mc-text"><span class="mc-eyebrow">${esc(t('marketEyebrow'))}</span><b>${esc(tx(l.title))}</b><span class="mc-sub">${esc(t('marketSub', { n }))}</span></span><span class="mc-go" aria-hidden="true">${icon('next', 'flip')}</span></a>`;
   }
   function topicsHTML(m) {
     return `<ul class="topics">${m.lessons.filter((l) => l.id !== MARKET_ID).map((l) => `<li class="${S.done[l.id] ? 'done' : ''}"><a href="#${l.id}"><span class="t-dot">${S.done[l.id] ? icon('check') : ''}</span><span class="st-title">${esc(tx(l.title))}</span><span class="st-meta">${l.minutes || 5} ${esc(t('min'))}</span></a></li>`).join('')}</ul>`;
@@ -511,7 +513,7 @@
         ${m.extra ? `<p class="opt-tag">${icon('spark')}<span><b>${esc(t('extrasName'))}</b> · ${esc(t('extraNote'))}</span></p>` : ''}
         ${l.optional ? `<p class="opt-tag">${icon('flag')}<span><b>${esc(t('optional'))}</b> · ${esc(t('optionalNote'))}</span></p>` : ''}
         <div class="crumbs"><span class="linebadge"><span class="num">${badge(m)}</span></span><a href="#${m.id}">${esc(tx(m.title))}</a><span aria-hidden="true">·</span><span class="tnum">${esc(t('lessonXofY', { x: l.idx + 1, y: m.lessons.length }))}</span></div>
-        <img class="lesson-hero" src="assets/illustrations/lessons/${l.id}.webp" alt="" onerror="this.remove()">
+        <img class="lesson-hero" src="${ill(`assets/illustrations/lessons/${l.id}.webp`)}" alt="" onerror="this.remove()">
         <h1>${esc(tx(l.title))}</h1>
         <div class="row"><span class="chip">${icon('clock').replace('<svg', '<svg style="width:14px;height:14px"')}${l.minutes || 5} ${esc(t('min'))}</span>${(l.domains || []).map((d) => DOM[d] ? `<span class="chip dom" title="${esc(t('examDomain'))}">${esc(t('domainShort', { n: d.slice(1) }))} · ${esc(tx(DOM[d].short || DOM[d]))}</span>` : '').join('')}${done ? `<span class="chip" style="background:var(--good-soft);color:var(--good)">${icon('check').replace('<svg', '<svg style="width:14px;height:14px"')}${esc(t('completed'))}</span>` : ''}</div>
         <div class="lesson-tools">
@@ -915,7 +917,7 @@
     const old = document.querySelector('.egg-pop'); if (old) old.remove();
     const oldFade = document.querySelector('.egg-fade'); if (oldFade) oldFade.remove();
     document.body.insertAdjacentHTML('beforeend', '<div class="egg-fade" aria-hidden="true"></div>');
-    const img = opts.img || EGG_IMG[id] || 'assets/illustrations/robot/gem.webp';
+    const img = ill(opts.img || EGG_IMG[id] || 'assets/illustrations/robot/gem.webp');
     // card: "Hidden gem found!" + the gem's short title (its first sentence), nothing else
     const short = opts.say ? String(opts.say) : '';
     const head = (opts.tag ? `<span class="ep-tag">${esc(opts.tag)}</span>` : '') + `<b>${esc(t('eggFound'))}</b>`;
@@ -966,7 +968,7 @@
   }
   function holidayHTML() {
     const k = holidayNow(); if (!k) return '';
-    return `<section class="holiday" data-holiday="${k}"><img src="assets/illustrations/robot/holiday-${k}.webp" alt="" width="96" height="96" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><p dir="auto">${esc(t('hol_' + k))}</p></section>`;
+    return `<section class="holiday" data-holiday="${k}"><img src="${ill(`assets/illustrations/robot/holiday-${k}.webp`)}" alt="" width="96" height="96" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><p dir="auto">${esc(t('hol_' + k))}</p></section>`;
   }
 
   const eggWord = (q) => { if (/mis[eé]rables|עלובי החיים/i.test((q || '').trim())) eggFound('miserables', { say: t('egg_miserables') }); };
