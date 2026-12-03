@@ -991,7 +991,7 @@
   let robotTaps = 0, robotT = 0, robotLast = -1, robotAudio = null;
   document.addEventListener('click', async (e) => {
     const img = e.target.closest && e.target.closest('img.cover');
-    if (!img) return;
+    if (!img || S.stickers) return; // with Lana's stickers on, the robot has nothing to say
     clearTimeout(robotT); robotT = setTimeout(() => { robotTaps = 0; }, 2500);
     if (++robotTaps < 5) return;
     robotTaps = 0;
