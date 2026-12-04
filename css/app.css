@@ -976,3 +976,5 @@ body.sheet-open { overflow: hidden; }
 .mazel-say { background: var(--surface); color: var(--ink); border-radius: 16px; padding: 8px 16px; font-weight: 700; font-size: 1.3rem; box-shadow: var(--shadow); margin-bottom: 6px; }
 @keyframes mzBot { 0% { transform: translate(-50%, 105%); } 14% { transform: translate(-50%, 0); } 82% { transform: translate(-50%, 0); } 100% { transform: translate(-50%, 105%); } }
 @media (prefers-reduced-motion: reduce) { .mazel .confetti { display: none; } }
+
+.cert-style { font-size: .92rem; }

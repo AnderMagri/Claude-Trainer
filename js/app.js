@@ -1039,21 +1039,24 @@
     { id: 'exam', ok: () => bestExam('full') >= CERT_PASS, prog: () => [Math.max(0, bestExam('full')), CERT_PASS, '%'] },
   ];
   const certsEarned = () => CERTS.filter((c) => c.ok());
+  const certDir = () => (S.certStyle === 'boring' ? 'assets/certs/boring/' : 'assets/certs/');
   function certCardHTML() {
     return `<section class="card cert-card"><div><b>${esc(t('certsTitle'))} 🎓</b><p class="muted tnum">${esc(t('certsCount', { n: certsEarned().length, of: CERTS.length }))}</p></div><button type="button" class="btn" id="certsOpen">${esc(t('certsOpen'))}</button></section>`;
   }
   function certsSheet() {
-    openSheet(`<h3>${esc(t('certsTitle'))} 🎓</h3><p class="muted">${esc(t('certsIntro'))}</p><div class="cert-slots">${CERTS.map((c) => {
+    openSheet(`<h3>${esc(t('certsTitle'))} 🎓</h3><p class="muted">${esc(t('certsIntro'))}</p><label class="switch-row cert-style"><span>${esc(t('certStyleLabel'))}</span><input type="checkbox" role="switch" id="certStyleSwitch"${S.certStyle === 'boring' ? '' : ' checked'}><span class="switch" aria-hidden="true"></span></label><div class="cert-slots">${CERTS.map((c) => {
       const ok = c.ok(); const p = c.prog();
-      return `<button type="button" class="cert-slot${ok ? ' ok' : ''}" data-cert="${c.id}"${ok ? '' : ' aria-disabled="true"'}><img src="assets/certs/${c.id}.webp" alt="" loading="lazy"><span class="cs-text"><b>${esc(t('cert_' + c.id))}</b><small>${esc(t('certGoal_' + c.id, { pass: CERT_PASS }))}</small><small class="tnum cs-state">${ok ? esc(t('certTapDownload')) : esc(p[0] + (p[2] || '') + ' / ' + p[1] + (p[2] || ''))}</small></span></button>`;
+      return `<button type="button" class="cert-slot${ok ? ' ok' : ''}" data-cert="${c.id}"${ok ? '' : ' aria-disabled="true"'}><img src="${certDir()}${c.id}.webp" alt="" loading="lazy"><span class="cs-text"><b>${esc(t('cert_' + c.id))}</b><small>${esc(t('certGoal_' + c.id, { pass: CERT_PASS }))}</small><small class="tnum cs-state">${ok ? esc(t('certTapDownload')) : esc(p[0] + (p[2] || '') + ' / ' + p[1] + (p[2] || ''))}</small></span></button>`;
     }).join('')}</div><div class="row"><button type="button" class="btn" data-close>${esc(t('close'))}</button></div>`, (sh) => {
       $$('.cert-slot.ok', sh).forEach((b) => b.addEventListener('click', () => downloadCert(b.dataset.cert)));
+      const cs = $('#certStyleSwitch', sh);
+      cs.addEventListener('change', () => { S.certStyle = cs.checked ? 'lil' : 'boring'; persist(); $$('.cert-slot img', sh).forEach((im) => { im.src = certDir() + im.closest('.cert-slot').dataset.cert + '.webp'; }); });
     });
   }
   async function downloadCert(id) {
-    const filename = `claude-trainer-${id}-certificate.pdf`;
+    const filename = `claude-trainer-${id}-certificate${S.certStyle === 'boring' ? '' : '-lil'}.pdf`;
     try {
-      const blob = await (await fetch(`assets/certs/${id}.pdf`)).blob();
+      const blob = await (await fetch(`${certDir()}${id}.pdf`)).blob();
       if (Ext.downloads) { await Ext.downloads.save({ filename, data: blob }); toast(t('fileSaved')); return; }
       const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
     } catch (e) { if (!e || e.code !== 'declined') toast(t('certDlFail')); }
