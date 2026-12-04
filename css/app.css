@@ -954,3 +954,25 @@ body.sheet-open { overflow: hidden; }
   .mc-robot img { width: 104px; }
 }
 @media (max-width: 640px) { .market-card::before { inset: 0 18px auto 18px; border-radius: 0 0 4px 4px; } }
+
+/* certification box + sheet */
+.cert-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cert-card p { font-size: .9rem; margin-top: 2px; }
+.cert-slots { display: grid; gap: 12px; }
+.cert-slot { display: flex; align-items: center; gap: 14px; text-align: start; padding: 10px; border: 1px solid var(--rule); border-radius: 14px; background: transparent; color: var(--ink); font: inherit; cursor: default; }
+.cert-slot img { width: 128px; aspect-ratio: 1600 / 1131; object-fit: cover; border-radius: 8px; filter: grayscale(1); opacity: .55; flex: none; transition: filter .3s, opacity .3s; }
+.cert-slot.ok { cursor: pointer; border-color: var(--accent, var(--l1)); }
+.cert-slot.ok img { filter: none; opacity: 1; }
+.cert-slot.ok:hover { background: var(--rule); }
+.cert-slot .cs-text { display: grid; gap: 3px; }
+.cert-slot small { color: var(--ink-3); font-size: .82rem; }
+.cert-slot.ok .cs-state { color: var(--good, var(--ink)); font-weight: 600; }
+/* Mazel Tov: confetti falls from the top, the robot rises from the bottom and goes back down */
+.mazel { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+.mazel .confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; animation: mzFall linear forwards; }
+@keyframes mzFall { to { transform: translateY(110vh) rotate(var(--r)); } }
+.mazel-bot { position: absolute; left: 50%; bottom: 0; width: min(300px, 70vw); transform: translate(-50%, 105%); animation: mzBot 5.6s ease-in-out forwards; display: grid; justify-items: center; }
+.mazel-bot img { width: 100%; height: auto; display: block; }
+.mazel-say { background: var(--surface); color: var(--ink); border-radius: 16px; padding: 8px 16px; font-weight: 700; font-size: 1.3rem; box-shadow: var(--shadow); margin-bottom: 6px; }
+@keyframes mzBot { 0% { transform: translate(-50%, 105%); } 14% { transform: translate(-50%, 0); } 82% { transform: translate(-50%, 0); } 100% { transform: translate(-50%, 105%); } }
+@media (prefers-reduced-motion: reduce) { .mazel .confetti { display: none; } }

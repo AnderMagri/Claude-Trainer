@@ -1029,6 +1029,51 @@
     if (m && !window.getSelection().toString()) openHlSheet(m.dataset.hl);
   });
 
+  /* ------------------------------------------------------------- certificates */
+  // Three certificates. Each one unlocks when its goal is met; until then the thumbnail is black and white.
+  // The first time Settings is opened after one unlocks: confetti from the top and the robot pops up from the bottom saying "Mazel Tov!".
+  const CERT_PASS = 70; // % needed in the full exam simulation
+  const CERTS = [
+    { id: 'trainer', ok: () => CORE.every((l) => S.done[l.id]), prog: () => [doneCount(), CORE.length] },
+    { id: 'gems', ok: () => EGGS.every((k) => S.eggs && S.eggs[k]), prog: () => [EGGS.filter((k) => S.eggs && S.eggs[k]).length, EGGS.length] },
+    { id: 'exam', ok: () => bestExam('full') >= CERT_PASS, prog: () => [Math.max(0, bestExam('full')), CERT_PASS, '%'] },
+  ];
+  const certsEarned = () => CERTS.filter((c) => c.ok());
+  function certCardHTML() {
+    return `<section class="card cert-card"><div><b>${esc(t('certsTitle'))} 🎓</b><p class="muted tnum">${esc(t('certsCount', { n: certsEarned().length, of: CERTS.length }))}</p></div><button type="button" class="btn" id="certsOpen">${esc(t('certsOpen'))}</button></section>`;
+  }
+  function certsSheet() {
+    openSheet(`<h3>${esc(t('certsTitle'))} 🎓</h3><p class="muted">${esc(t('certsIntro'))}</p><div class="cert-slots">${CERTS.map((c) => {
+      const ok = c.ok(); const p = c.prog();
+      return `<button type="button" class="cert-slot${ok ? ' ok' : ''}" data-cert="${c.id}"${ok ? '' : ' aria-disabled="true"'}><img src="assets/certs/${c.id}.webp" alt="" loading="lazy"><span class="cs-text"><b>${esc(t('cert_' + c.id))}</b><small>${esc(t('certGoal_' + c.id, { pass: CERT_PASS }))}</small><small class="tnum cs-state">${ok ? esc(t('certTapDownload')) : esc(p[0] + (p[2] || '') + ' / ' + p[1] + (p[2] || ''))}</small></span></button>`;
+    }).join('')}</div><div class="row"><button type="button" class="btn" data-close>${esc(t('close'))}</button></div>`, (sh) => {
+      $$('.cert-slot.ok', sh).forEach((b) => b.addEventListener('click', () => downloadCert(b.dataset.cert)));
+    });
+  }
+  async function downloadCert(id) {
+    const filename = `claude-trainer-${id}-certificate.pdf`;
+    try {
+      const blob = await (await fetch(`assets/certs/${id}.pdf`)).blob();
+      if (Ext.downloads) { await Ext.downloads.save({ filename, data: blob }); toast(t('fileSaved')); return; }
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (e) { if (!e || e.code !== 'declined') toast(t('certDlFail')); }
+  }
+  function mazelTov() {
+    const old = $('.mazel'); if (old) old.remove();
+    const colors = ['#d97757', '#e8b04a', '#5a8dee', '#4fb38a', '#e05d8c', '#9b6be0'];
+    const bits = Array.from({ length: 90 }, () => `<i style="left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.4 + Math.random() * 1.8).toFixed(2)}s;--r:${Math.floor(Math.random() * 720 - 360)}deg"></i>`).join('');
+    document.body.insertAdjacentHTML('beforeend', `<div class="mazel" aria-hidden="true"><div class="confetti">${bits}</div><div class="mazel-bot"><div class="mazel-say" dir="auto">${esc(t('mazelTov'))}</div><img src="${ill('assets/illustrations/robot/mazeltov.webp')}" alt=""></div></div>`);
+    try { stopTTS(); const au = new Audio(`assets/audio/mazeltov-${L === 'he' ? 'he' : 'en'}.mp3`); au.play().catch(() => {}); } catch (e) { /* ignore */ }
+    setTimeout(() => { const m = $('.mazel'); if (m) m.remove(); }, 6000);
+  }
+  function checkNewCerts() {
+    if (!S.certSeen) S.certSeen = {};
+    const fresh = certsEarned().filter((c) => !S.certSeen[c.id]);
+    if (!fresh.length) return;
+    fresh.forEach((c) => { S.certSeen[c.id] = Date.now(); }); persist();
+    setTimeout(mazelTov, 400);
+  }
+
   /* ------------------------------------------------------------- sheets */
   function openSheet(html, mount) {
     const root = $('#sheetRoot');
@@ -1659,6 +1704,7 @@
     return `<div class="view">
       <section class="hero"><span class="eyebrow">${esc(t('tabPrefs'))}</span><h1>${esc(t('prefsTitle'))}</h1></section>
       ${statusCardHTML()}
+      ${certCardHTML()}
       <section class="card" style="display:grid;gap:12px"><b>${esc(t('language'))}</b><p class="muted" style="font-size:.94rem">${esc(t('languageD'))}</p>
         <div class="toggles"><button type="button" data-setlang="en" aria-pressed="${L === 'en'}">English</button><button type="button" data-setlang="he" aria-pressed="${L === 'he'}" lang="he">עברית — פשוט וברור</button></div></section>
       <section class="card" style="display:grid;gap:12px"><b>${esc(t('textSize'))}</b>
@@ -1688,6 +1734,8 @@
     </div>`;
   }
   MOUNT.prefs = (root) => {
+    const co = $('#certsOpen', root); if (co) co.addEventListener('click', certsSheet);
+    checkNewCerts();
     $$('[data-setlang]', root).forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setlang)));
     $$('[data-scale]', root).forEach((b) => b.addEventListener('click', () => { S.scale = +b.dataset.scale; persist(); render({ keepScroll: true }); }));
     $('#bkCopy', root).addEventListener('click', async () => { const ok = await copyText(encodeBackup()); toast(ok ? t('backupCopied') : t('copyFailed')); if (!ok) { $('#bkIn', root).value = encodeBackup(); $('#bkIn', root).select(); } });
