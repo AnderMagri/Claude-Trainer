@@ -22,7 +22,7 @@
       mcp: 'MCP setup builder', pickServers: 'Pick what Claude should connect to', config: 'Config file (example)', host: 'Claude app (host)', client: 'MCP client', mcpNote: 'Example settings for learning. Check each server\'s own docs for exact values.',
       agentloop: 'Watch an agent work', nextStep: 'Next step', restart: 'Start over', loopDone: 'Task finished. Notice how Claude checked its own work before saying it was done.',
       apibuilder: 'API request builder', model: 'Model', system: 'System prompt', message: 'User message', maxTokens: 'max_tokens', sendSim: 'Send (simulated)', response: 'Response', cost: 'Cost of this call', apiNote: 'Simulated. A real call needs an API key and should run on a server, never in the browser.',
-      costcalc: 'Monthly cost calculator', convs: 'Conversations per day', turns: 'Messages per conversation', inTok: 'Input tokens per message', outTok: 'Output tokens per message', perMonth: 'per month', perConv: 'per conversation', priceNote: 'Prices per million tokens, as listed in Nov 2026. Always check the current price list before you quote a client.', cheaper: 'Cheaper options',
+      costcalc: 'Monthly cost calculator', convs: 'Conversations per day', turns: 'Messages per conversation', inTok: 'Input tokens per message', outTok: 'Output tokens per message', perMonth: 'per month', perConv: 'per conversation', priceNote: 'Prices per million tokens, as listed in Dec 2026. Haiku 5.5 costs more ($0.50 / $2.50) for prompts over 100,000 tokens. Always check the current price list before you quote a client.', cheaper: 'Cheaper options',
       spot: 'Spot the problems', facts: 'The facts (source)', answer: 'Claude\'s draft answer — tap every sentence that is wrong or unsupported', checkIt: 'Check', found: 'Found', missed: 'Missed', falseAlarm: 'Not a problem', score: 'Score',
       sorter: 'Sort it', cardOf: 'Card {n} of {of}', right: 'Right!', wrong: 'Not quite.', next: 'Next', done: 'Done! Score: {s} of {of}', again: 'Try again',
       contrast: 'Contrast checker', textColor: 'Text', bgColor: 'Background', sample: 'Fresh bread every morning', sampleSmall: 'Small text like this must be easy to read too — for everyone.', ratioL: 'contrast ratio', aaNormal: 'Normal text · AA 4.5:1', aaLarge: 'Large text · AA 3:1', aaa: 'Enhanced · AAA 7:1', presets: 'Try these:', pGrey: 'Light grey on white', pBrand: 'Brand on cream', pYellow: 'White on yellow', pDark: 'Dark on light', contrastNote: 'Based on the WCAG contrast rules. Aim for at least 4.5:1 for normal text, 3:1 for large text and icons.',
@@ -42,7 +42,7 @@
       mcp: 'בונה הגדרות MCP', pickServers: 'בחרו למה Claude יתחבר', config: 'קובץ הגדרות (דוגמה)', host: 'אפליקציית Claude ‏(Host)', client: 'לקוח MCP', mcpNote: 'הגדרות לדוגמה, לצורך לימוד. את הערכים המדויקים בודקים בתיעוד של כל שרת.',
       agentloop: 'צפו בסוכן עובד', nextStep: 'הצעד הבא', restart: 'מההתחלה', loopDone: 'המשימה הסתיימה. שימו לב: Claude בדק את העבודה של עצמו לפני שאמר "סיימתי".',
       apibuilder: 'בונה בקשת API', model: 'מודל', system: 'הנחיית מערכת (System prompt)', message: 'הודעת המשתמש', maxTokens: 'max_tokens', sendSim: 'שלח (סימולציה)', response: 'תשובה', cost: 'עלות הקריאה', apiNote: 'סימולציה. קריאה אמיתית צריכה מפתח API, וצריכה לרוץ על שרת — אף פעם לא בדפדפן.',
-      costcalc: 'מחשבון עלות חודשית', convs: 'שיחות ביום', turns: 'הודעות בכל שיחה', inTok: 'טוקנים נכנסים להודעה', outTok: 'טוקנים יוצאים להודעה', perMonth: 'לחודש', perConv: 'לשיחה', priceNote: 'מחירים למיליון טוקנים, לפי המחירון של נובמבר 2026. תמיד בודקים מחיר עדכני לפני שנותנים הצעת מחיר ללקוח.', cheaper: 'אפשרויות זולות יותר',
+      costcalc: 'מחשבון עלות חודשית', convs: 'שיחות ביום', turns: 'הודעות בכל שיחה', inTok: 'טוקנים נכנסים להודעה', outTok: 'טוקנים יוצאים להודעה', perMonth: 'לחודש', perConv: 'לשיחה', priceNote: 'מחירים למיליון טוקנים, לפי המחירון של דצמבר 2026. ‏Haiku 5.5 עולה יותר ($0.50 / $2.50) בפרומפט ארוך מ-100,000 טוקנים. תמיד בודקים מחיר עדכני לפני שנותנים הצעת מחיר ללקוח.', cheaper: 'אפשרויות זולות יותר',
       spot: 'מצאו את הטעויות', facts: 'העובדות (המקור)', answer: 'הטיוטה של Claude — לחצו על כל משפט שגוי או שאין לו בסיס', checkIt: 'בדוק', found: 'מצאתם', missed: 'פספסתם', falseAlarm: 'זה דווקא בסדר', score: 'ציון',
       sorter: 'מיינו', cardOf: 'כרטיס {n} מתוך {of}', right: 'נכון!', wrong: 'לא בדיוק.', next: 'הבא', done: 'סיימתם! ציון: {s} מתוך {of}', again: 'שוב',
       contrast: 'בודק ניגודיות', textColor: 'טקסט', bgColor: 'רקע', sample: 'לחם טרי כל בוקר', sampleSmall: 'גם טקסט קטן כמו זה צריך להיות קריא — לכולם.', ratioL: 'יחס ניגודיות', aaNormal: 'טקסט רגיל · AA ‏4.5:1', aaLarge: 'טקסט גדול · AA ‏3:1', aaa: 'משופר · AAA ‏7:1', presets: 'נסו:', pGrey: 'אפור בהיר על לבן', pBrand: 'צבע מותג על שמנת', pYellow: 'לבן על צהוב', pDark: 'כהה על בהיר', contrastNote: 'לפי כללי הניגודיות של WCAG. מכוונים ל-4.5:1 לפחות בטקסט רגיל, ו-3:1 בטקסט גדול ובאייקונים.',
@@ -56,11 +56,12 @@
   const head = (ctx, ic, title, extra) => `<div class="w-head">${icon(ic)}<b>${esc(title)}</b>${extra || ''}</div>`;
 
   const MODELS = [
-    { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', in: 0.10, out: 0.50, tag: { en: 'fastest, lowest cost', he: 'הכי מהיר וזול' } },
-    { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', in: 2, out: 10, tag: { en: 'balanced everyday choice', he: 'בחירה מאוזנת ליום-יום' } },
-    { id: 'claude-opus-5-5', name: 'Claude Opus 5.5', in: 4, out: 20, tag: { en: 'deep reasoning, complex work', he: 'חשיבה עמוקה, עבודה מורכבת' } },
-    { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', in: 8, out: 40, tag: { en: 'most capable, hardest tasks', he: 'הכי חזק, למשימות הכי קשות' } }
+    { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', in: 0.10, out: 0.50, long: { over: 100000, in: 0.50, out: 2.50 }, tag: { en: 'fastest, lowest cost', he: 'הכי מהיר וזול' } },
+    { id: 'claude-sonnet-5-6', name: 'Claude Sonnet 5.6', in: 2, out: 10, tag: { en: 'balanced everyday choice', he: 'בחירה מאוזנת ליום-יום' } },
+    { id: 'claude-opus-5-6', name: 'Claude Opus 5.6', in: 4, out: 20, tag: { en: 'deep reasoning, complex work', he: 'חשיבה עמוקה, עבודה מורכבת' } },
+    { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', in: 8, out: 40, tag: { en: 'hardest, longest tasks', he: 'למשימות הכי קשות וארוכות' } }
   ];
+  const rate = (m, inTok) => (m.long && inTok > m.long.over ? m.long : m); // some models cost more for very long prompts
   const money = (x) => (x < 0.01 ? '$' + x.toFixed(4) : x < 1 ? '$' + x.toFixed(3) : '$' + x.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 }));
 
   /* ======================================================== TERMINAL */
@@ -1045,8 +1046,8 @@
       const cut = outT >= o.max_tokens && Math.ceil(reply.length / 3.6) > o.max_tokens;
       const res = { id: 'msg_01' + Math.random().toString(36).slice(2, 12), type: 'message', role: 'assistant', model: o.model, content: [{ type: 'text', text: cut ? reply.slice(0, o.max_tokens * 3) + '…' : reply }], stop_reason: cut ? 'max_tokens' : 'end_turn', usage: { input_tokens: inT, output_tokens: outT } };
       $('.ap-out', el).textContent = JSON.stringify(res, null, 2);
-      const cost = inT / 1e6 * m.in + outT / 1e6 * m.out;
-      $('.ap-cost', el).innerHTML = `<b>${esc(ws(ctx, 'cost'))}:</b> <span class="tnum">${money(cost)}</span> <span class="muted">(${inT} × $${m.in}/M + ${outT} × $${m.out}/M)</span>`;
+      const p = rate(m, inT); const cost = inT / 1e6 * p.in + outT / 1e6 * p.out;
+      $('.ap-cost', el).innerHTML = `<b>${esc(ws(ctx, 'cost'))}:</b> <span class="tnum">${money(cost)}</span> <span class="muted">(${inT} × $${p.in}/M + ${outT} × $${p.out}/M)</span>`;
       $('.ap-res', el).hidden = false;
     });
     paint();
@@ -1065,7 +1066,7 @@
   }
   function costcalcMount(el) {
     const v = (k) => Math.max(0, +$('.cc-' + k, el).value || 0);
-    function calc(m) { const msgs = v('convs') * v('turns') * 30; return msgs * (v('in') / 1e6 * m.in + v('out') / 1e6 * m.out); }
+    function calc(m) { const msgs = v('convs') * v('turns') * 30; const p = rate(m, v('in')); return msgs * (v('in') / 1e6 * p.in + v('out') / 1e6 * p.out); }
     function paint() {
       const m = MODELS.find((x) => x.id === $('.cc-model', el).value);
       const month = calc(m); const convs = v('convs') * 30;

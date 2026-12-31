@@ -194,13 +194,13 @@ Change them in both the light block and the two dark blocks, and keep text contr
 
 ## Accuracy notes
 
-Model names, prices and product features were checked in November 2026. The redesigned Projects (one conversation with threads, beta since September 2026) and the Ultra plan were added on 25 November 2026 from code.claude.com/docs and support.claude.com. The exam domains and weights come from public
+Claude models and prices, Claude Design, structured outputs, Claude Code commands and the AI market map were checked on 31 December 2026; everything else was checked in November 2026. Public study guides report a new exam guide (v1.1, 7 December 2026: 70 questions, six domains). It is not confirmed against Anthropic's official guide, so the exam section still teaches the earlier format. The redesigned Projects (one conversation with threads, beta since September 2026) and the Ultra plan were added on 25 November 2026 from code.claude.com/docs and support.claude.com. The exam domains and weights come from public
 2026 study guides (Prompting 14%, Output Evaluation 21%, Solution Design 16%, Model Selection 12%, Configuration 12%,
 Responsible Use 15%, Troubleshooting 10%). Check Anthropic's official certification page and docs
 (platform.claude.com/docs) before relying on them.
 
-Design and agent tools (Lines 3 and 5) move fastest. Facts used: Claude Design launched April 2026 (Anthropic Labs research preview,
-team design systems, export to PDF/URL/PPTX/Canva); Figma's official MCP server (remote and desktop; tools such as
+Design and agent tools (Lines 3 and 5) move fastest. Facts used: Claude Design launched April 2026 and moved into Claude as an artifact type in December 2026 (every plan,
+team design systems, export to PDF/PNG/ZIP; Slides decks export to PowerPoint); Figma's official MCP server (remote and desktop; tools such as
 `get_design_context`, `get_variable_defs`, `get_screenshot`, Code Connect); Paper (paper.design, HTML/CSS canvas with an
 MCP server via Paper Desktop); Orca (onorca.dev, desktop app for parallel coding agents in Git worktrees); DTCG design
 tokens format 2025.10; Cowork (launched January 2026, merged into the regular Claude app on 16 September 2026); Cursor 3 (April 2026, agent-first editor); Playwright MCP

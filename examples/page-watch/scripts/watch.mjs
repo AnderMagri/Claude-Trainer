@@ -20,7 +20,7 @@ for (const page of pages) {
   if (!before) continue; // first run: only save the snapshot
 
   const res = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     output_config: { effort: "low" },
     system:

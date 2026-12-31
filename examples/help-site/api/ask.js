@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   if (!question) return res.status(400).json({ error: "Please ask a question." });
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     output_config: { effort: "low" },
     system: [{

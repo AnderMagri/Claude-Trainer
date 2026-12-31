@@ -4,7 +4,7 @@
 window.CT = window.CT || { modules: [], exam: [], glossary: [] };
 
 // When the content was last checked. The monthly check updates this date.
-CT.meta = { lastUpdate: '2026-11-28' };
+CT.meta = { lastUpdate: '2026-12-31' };
 
 CT.domains = [
   { id: 'd1', w: 14, en: 'Prompting and Task Execution', he: 'ניסוח פרומפטים וביצוע משימות', short: { en: 'Prompting', he: 'פרומפטים' } },
@@ -98,7 +98,7 @@ CT.ui = {
     about: [
       'Claude Trainer is an independent, free study course for people who have never used AI tools, up to building simple AI solutions for small businesses.',
       'It is **not** an official Anthropic product and it does not give you a certification. It prepares you for the official exam and for real client work.',
-      'Model names, prices and product features change quickly. Facts here were checked in November 2026. When in doubt, the official docs at [platform.claude.com/docs](https://platform.claude.com/docs) and the help centre at [support.claude.com](https://support.claude.com) win.',
+      'Model names, prices and product features change quickly. Facts here were checked in December 2026. When in doubt, the official docs at [platform.claude.com/docs](https://platform.claude.com/docs) and the help centre at [support.claude.com](https://support.claude.com) win.',
       'Made by Asher. If anything is wrong, blame him, not Claude 😊'
     ],
     finishTitle: 'Completion', finishIntro: 'When you finish every station, you get a completion card to share. Then the real exam is the next step.',
@@ -192,7 +192,7 @@ CT.ui = {
     about: [
       '"מאמן Claude" הוא קורס לימוד עצמאי וחינמי: מאנשים שמעולם לא השתמשו ב-AI, ועד בניית פתרונות AI פשוטים לעסקים קטנים.',
       'זה **לא** מוצר רשמי של Anthropic, והוא לא נותן הסמכה. הוא מכין אתכם למבחן הרשמי ולעבודה אמיתית עם לקוחות.',
-      'שמות מודלים, מחירים ופיצ׳רים משתנים מהר. המידע כאן נבדק בנובמבר 2026. אם יש ספק — התיעוד הרשמי ב-[platform.claude.com/docs](https://platform.claude.com/docs) ומרכז העזרה ב-[support.claude.com](https://support.claude.com) קובעים.',
+      'שמות מודלים, מחירים ופיצ׳רים משתנים מהר. המידע כאן נבדק בדצמבר 2026. אם יש ספק — התיעוד הרשמי ב-[platform.claude.com/docs](https://platform.claude.com/docs) ומרכז העזרה ב-[support.claude.com](https://support.claude.com) קובעים.',
       'נוצר על ידי אשר. אם משהו לא נכון, תאשימו אותו, לא את Claude 😊'
     ],
     finishTitle: 'סיום', finishIntro: 'כשמסיימים את כל התחנות מקבלים תעודת סיום לשיתוף. אחר כך — המבחן האמיתי.',

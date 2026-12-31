@@ -19,7 +19,7 @@ The team-tracker and inbox-triage recipes need no code: their prompts are in the
 - Put keys in environment variables or repository secrets (`ANTHROPIC_API_KEY`, `SLACK_WEBHOOK_URL`), never in the code.
 - `page-watch/.github/workflows/watch.yml` only runs when it sits at the root of its own repository.
 - Keep private files (receipts, customer data) out of Git with `.gitignore`.
-- The examples use `claude-opus-5-5`. For high volume, test a cheaper model on real samples before switching.
+- The examples use `claude-opus-5-6`, which needs 30-day data retention on your API account. For high volume, test a cheaper model on real samples before switching.
 
 ## Changing a recipe
 
