@@ -102,6 +102,7 @@ Perto dos feriados aparece, logo abaixo da capa, um cumprimento com o robô. Ele
 | Yom Haatzmaut | 5 a 6 Iyar | Happy Independence Day / חג עצמאות שמח |
 | Shavuot | 5 a 7 Sivan | Chag Shavuot sameach / חג שבועות שמח |
 | Ano-Novo (civil) | 30 de dezembro a 16 de janeiro, todo ano (texto sem o ano, para reutilizar) | Happy New Year / שנה אזרחית טובה |
+| Aniversário da Lana | 21 de junho a 22 de julho (signo de Câncer; dia exato desconhecido), todo ano; sempre a imagem da Lana | Happy Birthday, Lana! / יום הולדת שמח, לנה! |
 | Shabat | toda sexta-feira | Shabbat shalom / שבת שלום |
 
 Imagens: `assets/illustrations/robot/holiday-<chave>.webp`. Enquanto uma imagem não existir, aparece o robô da medalha. Código: `const HOLIDAYS` em `js/app.js`; textos `hol_` em `content/ui.js`.

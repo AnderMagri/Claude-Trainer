@@ -971,8 +971,14 @@
     const mo = today().getMonth(), dd = today().getDate();
     return (mo === 11 && dd >= 30) || (mo === 0 && dd <= 16);
   }
+  // Lana's birthday: the exact day is unknown, so it runs for all of Cancer, 21 June to 22 July, every year.
+  function isBirthday() {
+    const mo = today().getMonth(), dd = today().getDate();
+    return (mo === 5 && dd >= 21) || (mo === 6 && dd <= 22);
+  }
   function holidayHTML() {
-    return [holidayNow(), isNewYear() && 'newyear'].filter(Boolean).map((k) => `<section class="holiday" data-holiday="${k}"><img src="${ill(`assets/illustrations/robot/holiday-${k}.webp`)}" alt="" width="96" height="96" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><p dir="auto">${esc(t('hol_' + k))}</p></section>`).join('');
+    const img = (k) => (k === 'birthday' ? 'assets/stickers/lana/robot/holiday-birthday.webp' : ill(`assets/illustrations/robot/holiday-${k}.webp`)); // the birthday is always Lana
+    return [isBirthday() && 'birthday', holidayNow(), isNewYear() && 'newyear'].filter(Boolean).map((k) => `<section class="holiday" data-holiday="${k}"><img src="${img(k)}" alt="" width="96" height="96" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><p dir="auto">${esc(t('hol_' + k))}</p></section>`).join('');
   }
 
   const eggWord = (q) => { if (/mis[eé]rables|עלובי החיים/i.test((q || '').trim())) eggFound('miserables', { say: t('egg_miserables') }); };
