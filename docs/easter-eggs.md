@@ -101,7 +101,7 @@ Perto dos feriados aparece, logo abaixo da capa, um cumprimento com o robô. Ele
 | Pessach | 13 a 22 Nissan | Chag Pesach sameach / חג פסח כשר ושמח |
 | Yom Haatzmaut | 5 a 6 Iyar | Happy Independence Day / חג עצמאות שמח |
 | Shavuot | 5 a 7 Sivan | Chag Shavuot sameach / חג שבועות שמח |
-| Ano-Novo (civil) | 30 de dezembro a 2 de janeiro, todo ano (texto sem o ano, para reutilizar) | Happy New Year / שנה אזרחית טובה |
+| Ano-Novo (civil) | 30 de dezembro a 16 de janeiro, todo ano (texto sem o ano, para reutilizar) | Happy New Year / שנה אזרחית טובה |
 | Shabat | toda sexta-feira | Shabbat shalom / שבת שלום |
 
 Imagens: `assets/illustrations/robot/holiday-<chave>.webp`. Enquanto uma imagem não existir, aparece o robô da medalha. Código: `const HOLIDAYS` em `js/app.js`; textos `hol_` em `content/ui.js`.

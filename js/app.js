@@ -966,10 +966,10 @@
     if (hit) return hit[0];
     return today().getDay() === 5 ? 'shabbat' : null;
   }
-  // New Year: 30 December to 2 January, every year. Shown together with Hanukkah or Shabbat when they overlap.
+  // New Year: 30 December to 16 January (15 days after New Year), every year. Shown together with Hanukkah or Shabbat when they overlap.
   function isNewYear() {
     const mo = today().getMonth(), dd = today().getDate();
-    return (mo === 11 && dd >= 30) || (mo === 0 && dd <= 2);
+    return (mo === 11 && dd >= 30) || (mo === 0 && dd <= 16);
   }
   function holidayHTML() {
     return [holidayNow(), isNewYear() && 'newyear'].filter(Boolean).map((k) => `<section class="holiday" data-holiday="${k}"><img src="${ill(`assets/illustrations/robot/holiday-${k}.webp`)}" alt="" width="96" height="96" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><p dir="auto">${esc(t('hol_' + k))}</p></section>`).join('');
