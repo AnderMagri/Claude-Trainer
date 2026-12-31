@@ -966,9 +966,13 @@
     if (hit) return hit[0];
     return today().getDay() === 5 ? 'shabbat' : null;
   }
+  // New Year: 30 December to 2 January, every year. Shown together with Hanukkah or Shabbat when they overlap.
+  function isNewYear() {
+    const mo = today().getMonth(), dd = today().getDate();
+    return (mo === 11 && dd >= 30) || (mo === 0 && dd <= 2);
+  }
   function holidayHTML() {
-    const k = holidayNow(); if (!k) return '';
-    return `<section class="holiday" data-holiday="${k}"><img src="${ill(`assets/illustrations/robot/holiday-${k}.webp`)}" alt="" width="96" height="96" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><p dir="auto">${esc(t('hol_' + k))}</p></section>`;
+    return [holidayNow(), isNewYear() && 'newyear'].filter(Boolean).map((k) => `<section class="holiday" data-holiday="${k}"><img src="${ill(`assets/illustrations/robot/holiday-${k}.webp`)}" alt="" width="96" height="96" onerror="this.onerror=null;this.src='assets/illustrations/robot/medal.webp'"><p dir="auto">${esc(t('hol_' + k))}</p></section>`).join('');
   }
 
   const eggWord = (q) => { if (/mis[eé]rables|עלובי החיים/i.test((q || '').trim())) eggFound('miserables', { say: t('egg_miserables') }); };
